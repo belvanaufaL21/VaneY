@@ -33,8 +33,8 @@ export default defineConfig(({ mode }) => ({
       includeAssets: ['icons/favicon.svg'],
       manifest: {
         id: '/',
-        name: 'Vaney — Small coins, big dreams',
-        short_name: 'Vaney',
+        name: 'VaneY — Small coins, big dreams',
+        short_name: 'VaneY',
         description: 'Aplikasi keuangan pribadi bergaya pixel art untuk Android dan Windows.',
         lang: 'id',
         dir: 'ltr',

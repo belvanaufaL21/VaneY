@@ -9,7 +9,7 @@ const { key, kind } = resolveBrowserKey({
 
 if (kind === 'forbidden') {
   // Never log the key itself.
-  console.error('[Vaney] A Supabase SECRET/service-role key was configured for the browser. It is ignored; use the publishable key.');
+  console.error('[VaneY] A Supabase SECRET/service-role key was configured for the browser. It is ignored; use the publishable key.');
 }
 
 /** True only when a real URL and a browser-safe key (publishable or legacy anon) are provided at build time. */

@@ -1,4 +1,4 @@
-# Supabase setup for Vaney
+# Supabase setup for VaneY
 
 This guide is for the project owner. Credentials stay in `.env.local`, which git ignores. Never paste a secret key (`sb_secret_…`) or the legacy `service_role` key into any `VITE_` variable: those are bundled into the browser. The app refuses to use them anyway.
 
@@ -42,7 +42,7 @@ Dashboard → **Authentication**:
 Dashboard → **Integrations → Data API → Settings**: `public` must be in the **Exposed schemas**. The migration grants table access to `authenticated` only (never `anon`) and forces RLS on every table.
 
 ## 5. Realtime
-The migration adds the Vaney tables to the `supabase_realtime` publication. Realtime respects RLS, so a device receives only its own user's changes. Realtime only nudges devices to sync; correctness never depends on it.
+The migration adds the VaneY tables to the `supabase_realtime` publication. Realtime respects RLS, so a device receives only its own user's changes. Realtime only nudges devices to sync; correctness never depends on it.
 
 ## 6. Verification
 | Check | Command / place |

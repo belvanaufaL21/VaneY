@@ -310,7 +310,7 @@ export function SyncPage() {
       </PixelCard>
       {conflicts && conflicts.length ? (
         <PixelCard title="Konflik perlu keputusan" icon="warning">
-          <p className="mb-3 text-sm text-ink-muted">Data ini diubah di dua perangkat. Pilih versi yang ingin disimpan — Vaney tidak menimpa data keuangan tanpa persetujuanmu.</p>
+          <p className="mb-3 text-sm text-ink-muted">Data ini diubah di dua perangkat. Pilih versi yang ingin disimpan — VaneY tidak menimpa data keuangan tanpa persetujuanmu.</p>
           <ul className="space-y-3">
             {conflicts.map((c) => {
               const l = c.local as unknown as Record<string, unknown>;
@@ -368,7 +368,7 @@ export function DataAccountPage() {
       </PixelCard>
       <PixelCard title={local ? 'Akhiri mode lokal' : 'Keluar'} icon="logout">
         <p className="mb-3 text-sm text-ink-muted">
-          {local ? 'Menghapus semua data Vaney dari perangkat ini. Ekspor data terlebih dahulu bila perlu.' : 'Data lokal di perangkat ini akan dihapus. Data yang sudah tersinkron tetap aman di akunmu.'}
+          {local ? 'Menghapus semua data VaneY dari perangkat ini. Ekspor data terlebih dahulu bila perlu.' : 'Data lokal di perangkat ini akan dihapus. Data yang sudah tersinkron tetap aman di akunmu.'}
         </p>
         <PixelButton variant="surface" icon="logout" onClick={() => setDialog('logout')}>{local ? 'Hapus data & keluar' : 'Keluar'}</PixelButton>
       </PixelCard>
@@ -379,7 +379,7 @@ export function DataAccountPage() {
 
       <PixelDialog
         open={dialog === 'logout'}
-        title={local ? 'Hapus data lokal?' : 'Keluar dari Vaney?'}
+        title={local ? 'Hapus data lokal?' : 'Keluar dari VaneY?'}
         danger={local || pending > 0}
         confirmLabel={local ? 'Hapus & keluar' : pending > 0 ? 'Tetap keluar' : 'Keluar'}
         loading={busy}
@@ -423,11 +423,11 @@ export function InstallPage() {
     <SettingsLayout title="Pasang Aplikasi">
       <PixelCard>
         {installed ? (
-          <p className="flex items-center gap-2"><PixelIcon name="check" size={16} /> Vaney sudah berjalan sebagai aplikasi terpasang.</p>
+          <p className="flex items-center gap-2"><PixelIcon name="check" size={16} /> VaneY sudah berjalan sebagai aplikasi terpasang.</p>
         ) : canPrompt ? (
           <div className="space-y-3">
-            <p>Pasang Vaney agar terbuka di jendela sendiri, tampil di {platform === 'android' ? 'layar utama' : 'Start Menu'}, dan bisa dipakai offline.</p>
-            <PixelButton variant="primary" icon="download" onClick={() => void install()}>Pasang Vaney</PixelButton>
+            <p>Pasang VaneY agar terbuka di jendela sendiri, tampil di {platform === 'android' ? 'layar utama' : 'Start Menu'}, dan bisa dipakai offline.</p>
+            <PixelButton variant="primary" icon="download" onClick={() => void install()}>Pasang VaneY</PixelButton>
           </div>
         ) : (
           <p className="text-sm">Tombol pasang otomatis belum tersedia di browser ini. Ikuti langkah manual di bawah.</p>
@@ -435,20 +435,20 @@ export function InstallPage() {
       </PixelCard>
       <PixelCard title="Android (Google Chrome)" icon="phone">
         <ol className="list-decimal space-y-1 pl-5 text-sm">
-          <li>Buka alamat Vaney di Chrome.</li>
+          <li>Buka alamat VaneY di Chrome.</li>
           <li>Ketuk menu ⋮ di kanan atas.</li>
           <li>Pilih <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>.</li>
-          <li>Buka Vaney dari layar utama / laci aplikasi.</li>
+          <li>Buka VaneY dari layar utama / laci aplikasi.</li>
         </ol>
       </PixelCard>
       <PixelCard title="Windows 10/11 (Chrome atau Edge)" icon="laptop">
         <ol className="list-decimal space-y-1 pl-5 text-sm">
-          <li>Buka alamat Vaney di Chrome atau Microsoft Edge.</li>
-          <li>Klik ikon pasang di bilah alamat, atau menu ⋮ / … → <strong>Instal Vaney</strong> (Edge: Aplikasi → Instal situs ini sebagai aplikasi).</li>
-          <li>Buka Vaney dari Start Menu atau pintasan desktop.</li>
+          <li>Buka alamat VaneY di Chrome atau Microsoft Edge.</li>
+          <li>Klik ikon pasang di bilah alamat, atau menu ⋮ / … → <strong>Instal VaneY</strong> (Edge: Aplikasi → Instal situs ini sebagai aplikasi).</li>
+          <li>Buka VaneY dari Start Menu atau pintasan desktop.</li>
         </ol>
       </PixelCard>
-      <p className="text-xs text-ink-muted">Catatan: Vaney adalah Progressive Web App — dipasang lewat browser, bukan file APK/EXE dari Play Store atau Microsoft Store.</p>
+      <p className="text-xs text-ink-muted">Catatan: VaneY adalah Progressive Web App — dipasang lewat browser, bukan file APK/EXE dari Play Store atau Microsoft Store.</p>
     </SettingsLayout>
   );
 }

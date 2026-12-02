@@ -1,4 +1,4 @@
--- RLS & integrity tests for Vaney. Run with: supabase test db  (local stack or --linked).
+-- RLS & integrity tests for VaneY. Run with: supabase test db  (local stack or --linked).
 -- Dashboard variant with the same assertions: rls.dashboard.sql (executed on the VaneY project: 14/14).
 -- Two synthetic users; asserts that neither can read or write the other's financial data.
 begin;

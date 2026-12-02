@@ -1,4 +1,4 @@
-// Generates Vaney's original pixel-art app icon (Koin, the lavender heart mascot) as PNG and SVG.
+// Generates VaneY's original pixel-art app icon (Koin, the lavender heart mascot) as PNG and SVG.
 // Pure Node (zlib) PNG encoder — no image dependencies. Output: public/icons/*
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

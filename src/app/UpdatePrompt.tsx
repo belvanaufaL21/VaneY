@@ -22,7 +22,7 @@ export function UpdatePrompt() {
   return (
     <div className="fixed inset-x-3 bottom-24 z-[58] mx-auto max-w-md lg:bottom-6 lg:right-6 lg:left-auto" role="status">
       <div className="pixel-box flex flex-wrap items-center gap-3 p-3 pl-5">
-        <p className="flex-1 text-sm font-semibold">{needRefresh ? 'Versi baru Vaney tersedia.' : 'Vaney siap digunakan offline.'}</p>
+        <p className="flex-1 text-sm font-semibold">{needRefresh ? 'Versi baru VaneY tersedia.' : 'VaneY siap digunakan offline.'}</p>
         {needRefresh ? <PixelButton size="sm" variant="primary" onClick={() => void updateServiceWorker(true)}>Perbarui</PixelButton> : null}
         <PixelButton size="sm" variant="secondary" onClick={() => { setNeedRefresh(false); setOfflineReady(false); }}>Nanti</PixelButton>
       </div>

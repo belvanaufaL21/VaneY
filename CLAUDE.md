@@ -1,6 +1,6 @@
-# CLAUDE.md — working on Vaney
+# CLAUDE.md — working on VaneY
 
-Vaney is a pixel-art personal finance PWA targeting **Android mobile and Windows desktop only**, built from one React + TypeScript codebase. The UI is in Bahasa Indonesia, money is IDR as integer Rupiah, and the timezone is Asia/Jakarta (fixed UTC+7).
+VaneY is a pixel-art personal finance PWA targeting **Android mobile and Windows desktop only**, built from one React + TypeScript codebase. The UI is in Bahasa Indonesia, money is IDR as integer Rupiah, and the timezone is Asia/Jakarta (fixed UTC+7).
 
 ## Commands
 - `npm run dev`: port 5173, Mode Lokal when there is no `.env.local`

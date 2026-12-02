@@ -34,7 +34,7 @@ async function addExpense(page: Page, title: string, amount: string) {
   await expect(page.getByRole('radiogroup', { name: 'Jenis transaksi' })).toBeHidden();
 }
 
-test.describe('Vaney core journeys (Local Mode)', () => {
+test.describe('VaneY core journeys (Local Mode)', () => {
   test('login → onboarding → period → expense updates balance and auto-categorizes', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));

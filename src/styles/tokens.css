@@ -1,5 +1,5 @@
 /*
- * Vaney design tokens — "Elegant White & Pastel Pixel" (Lavender Bliss).
+ * VaneY design tokens — "Elegant White & Pastel Pixel" (Lavender Bliss).
  * Values are RGB triplets so Tailwind can apply alpha (`bg-primary/40`).
  * Rule of thumb: ~70 % white/neutral, ~20 % lavender, ~10 % pastel accents.
  * Pastel backgrounds always carry dark text (the *-fg tokens or --ink), never white.

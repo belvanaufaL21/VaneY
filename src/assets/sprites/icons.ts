@@ -1,6 +1,6 @@
 /**
- * Original Vaney pixel icons (10×10, monochrome). '#' = filled pixel drawn in currentColor.
- * Hand-authored for Vaney; not derived from any existing game sprite sheet.
+ * Original VaneY pixel icons (10×10, monochrome). '#' = filled pixel drawn in currentColor.
+ * Hand-authored for VaneY; not derived from any existing game sprite sheet.
  */
 export const ICONS: Record<string, string[]> = {
   home: ['....##....', '...####...', '..######..', '.########.', '##########', '.##....##.', '.##.##.##.', '.##.##.##.', '.##.##.##.', '.########.'],

@@ -1,4 +1,4 @@
-# Product Requirements — Vaney v1.0
+# Product Requirements — VaneY v1.0
 
 **Tagline:** *Small coins, big dreams.*
 **Problem:** Young Indonesian earners want to know "how much can I still spend this month?" without spreadsheets. Existing apps feel like banking tools.

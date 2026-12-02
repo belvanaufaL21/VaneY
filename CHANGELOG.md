@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Vaney are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
+All notable changes to VaneY are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
 
 ## [1.0.0] — 2026-12-02 (unreleased, deployment-ready)
 

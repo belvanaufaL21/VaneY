@@ -79,7 +79,7 @@ TC-DB-01…12: own-row visibility, duplicate month 23505, VERSION_CONFLICT, next
 | TC-DEV-A2 | Android | Scan a real minimarket receipt with the camera | Total correct or flagged "Cek lagi" |
 | TC-DEV-A3 | Android | Airplane mode → add transaction → reconnect | Syncs; indicator "Tersinkron" |
 | TC-DEV-A4 | Android | Keyboard (numeric) on Nominal; back gesture closes the sheet | ✓ |
-| TC-DEV-W1 | Windows 11, Edge | Address bar "Install Vaney" → Start menu entry | Standalone window, WCO title bar |
+| TC-DEV-W1 | Windows 11, Edge | Address bar "Install VaneY" → Start menu entry | Standalone window, WCO title bar |
 | TC-DEV-W2 | Windows | Keyboard only: Tab through dashboard, N, S, Esc | Visible focus, shortcuts work |
 | TC-DEV-W3 | Windows | Webcam scan + drag-drop image | OCR runs locally |
 | TC-DEV-W4 | Windows + Android | Edit the same transaction on both while one is offline | Conflict card shown; chosen version wins |

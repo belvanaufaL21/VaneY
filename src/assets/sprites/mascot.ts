@@ -1,5 +1,5 @@
 /**
- * "Koin" — Vaney's original mascot: a small lavender pixel heart with soft pink cheeks,
+ * "Koin" — VaneY's original mascot: a small lavender pixel heart with soft pink cheeks,
  * little mint hands and a purple-grey outline. Multi-colour pixel grid: each char maps to a
  * palette colour, '.' is transparent. Faces are overlays on one shared 16×18 body.
  */

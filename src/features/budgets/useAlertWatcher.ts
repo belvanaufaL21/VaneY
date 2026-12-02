@@ -42,8 +42,8 @@ export function useAlertWatcher(): void {
           try {
             const reg = await navigator.serviceWorker?.getRegistration();
             const opts = { body: a.body, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: a.key };
-            if (reg) await reg.showNotification(`Vaney · ${a.title}`, opts);
-            else new Notification(`Vaney · ${a.title}`, opts);
+            if (reg) await reg.showNotification(`VaneY · ${a.title}`, opts);
+            else new Notification(`VaneY · ${a.title}`, opts);
           } catch {
             /* best effort */
           }

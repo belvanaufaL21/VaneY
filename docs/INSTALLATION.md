@@ -2,21 +2,21 @@
 
 ## For users — install the PWA
 
-> Vaney is a web app you install from the browser. It is **not** an APK (Android) or EXE (Windows) and is not in any app store. Installing requires the site to be served over HTTPS.
+> VaneY is a web app you install from the browser. It is **not** an APK (Android) or EXE (Windows) and is not in any app store. Installing requires the site to be served over HTTPS.
 
 ### Android (Chrome)
-1. Open the Vaney URL in **Chrome**.
-2. Tap the banner **"Instal Vaney"**, or tap **⋮ → Instal aplikasi / Tambahkan ke Layar utama**.
-3. Confirm. Vaney appears on the home screen and in the app drawer, and opens full-screen.
+1. Open the VaneY URL in **Chrome**.
+2. Tap the banner **"Instal VaneY"**, or tap **⋮ → Instal aplikasi / Tambahkan ke Layar utama**.
+3. Confirm. VaneY appears on the home screen and in the app drawer, and opens full-screen.
 4. Camera access is requested only when you tap "Kamera" on Scan Struk.
 5. To uninstall: long-press the icon → Uninstall (or Chrome → Settings → Apps).
 
 ### Windows 10/11 (Microsoft Edge or Chrome)
-1. Open the Vaney URL in **Edge** (or Chrome).
-2. Click the **install icon** in the address bar (a monitor with a down arrow), or **⋯ → Apps → Install Vaney**.
-3. Vaney opens in its own window and appears in the Start menu. You can pin it to the taskbar.
+1. Open the VaneY URL in **Edge** (or Chrome).
+2. Click the **install icon** in the address bar (a monitor with a down arrow), or **⋯ → Apps → Install VaneY**.
+3. VaneY opens in its own window and appears in the Start menu. You can pin it to the taskbar.
 4. Shortcuts: **N** new transaction, **S** scan receipt, **Esc** close dialogs.
-5. To uninstall: Start → right-click Vaney → Uninstall, or `edge://apps`.
+5. To uninstall: Start → right-click VaneY → Uninstall, or `edge://apps`.
 
 The in-app page **Pengaturan → Pasang Aplikasi** shows the same steps and a one-click install button when the browser supports it.
 

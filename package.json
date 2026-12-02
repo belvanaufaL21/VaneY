@@ -2,7 +2,7 @@
   "name": "vaney",
   "private": true,
   "version": "1.0.0",
-  "description": "Vaney — Small coins, big dreams. Pixel-art personal finance PWA for Android & Windows.",
+  "description": "VaneY — Small coins, big dreams. Pixel-art personal finance PWA for Android & Windows.",
   "type": "module",
   "engines": {
     "node": "22.x"

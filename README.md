@@ -1,6 +1,6 @@
-# Vaney — *Small coins, big dreams.*
+# VaneY — *Small coins, big dreams.*
 
-Vaney is a pixel-art personal finance **Progressive Web App** (PWA) for **Android phones** and **Windows desktops**. You plan a monthly budget, record income, expenses and savings, scan receipts on the device (OCR), and get warned before you overspend. Koin, a small coin mascot, keeps you company.
+VaneY is a pixel-art personal finance **Progressive Web App** (PWA) for **Android phones** and **Windows desktops**. You plan a monthly budget, record income, expenses and savings, scan receipts on the device (OCR), and get warned before you overspend. Koin, a small lavender pixel heart, keeps you company.
 
 - UI language: Bahasa Indonesia · Currency: IDR (whole Rupiah) · Timezone: Asia/Jakarta (WIB)
 - One codebase, installed from the browser. **No APK, EXE or app-store builds.** A PWA installed from Chrome or Edge is *not* an APK or EXE.

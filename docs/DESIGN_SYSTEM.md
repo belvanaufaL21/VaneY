@@ -1,6 +1,6 @@
 # Design System: "Elegant White & Pastel Pixel"
 
-Vaney's look is clean white space with a calm lavender brand colour. Pastel accents are used sparingly, and pixel art appears only where it adds charm.
+VaneY's look is clean white space with a calm lavender brand colour. Pastel accents are used sparingly, and pixel art appears only where it adds charm.
 
 - **Pixel art is for character:** the mascot Koin, the logo, icons, badges, coins, the chest, progress, empty states, loading and celebrations.
 - **The UI chrome stays quiet:** white cards, hairline borders and soft shadows. There are no thick dark frames.

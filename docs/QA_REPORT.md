@@ -1,4 +1,4 @@
-# QA Report — Vaney v1.0
+# QA Report — VaneY v1.0
 
 **Date:** 2026-12-02 · **Environment:** Windows 11, Node 22.11, Microsoft Edge (Playwright `msedge` channel), local only.
 **Verdict:** Automated suites green, including the real Supabase backend (project VaneY). **Not release-certified:** email-auth UAT and real-device installs have **not been executed** (see "Not executed").
@@ -82,7 +82,7 @@ Breakdown of the 201 tests: domain (money, dates, calculations, thresholds, aler
 | D-03 | P3 | E2E timeouts: the cold Vite dev server plus up to 10 parallel browsers starved the CPU (tests took about 60 s each instead of about 8 s) | E2E now runs on the production preview; 4 local workers; 10 s expect timeout | 2 consecutive green runs |
 | D-04 | P2 | Dashboard actions truncated at 375 px; the pixel font made "5" look like "S" in the balance | Layout change; Inter for amounts | Manual (browser at 375 px) |
 | D-05 | P3 | `<a><button>` invalid interactive nesting | `PixelLinkButton` | Lint/visual |
-| D-06 | P2 | On first visit on mobile, the "Vaney siap digunakan offline" banner stayed fixed above the bottom nav until dismissed and could cover buttons (onboarding/login). Most likely cause of intermittent e2e click timeouts on `android-mobile` in cold runs | The offline-ready notice auto-hides after 4 s (`UpdatePrompt.tsx`); the "new version" prompt still waits for the user | 3 consecutive green e2e runs (root cause inferred, not traced frame-by-frame) |
+| D-06 | P2 | On first visit on mobile, the "VaneY siap digunakan offline" banner stayed fixed above the bottom nav until dismissed and could cover buttons (onboarding/login). Most likely cause of intermittent e2e click timeouts on `android-mobile` in cold runs | The offline-ready notice auto-hides after 4 s (`UpdatePrompt.tsx`); the "new version" prompt still waits for the user | 3 consecutive green e2e runs (root cause inferred, not traced frame-by-frame) |
 
 | D-07 | **P1** | `vaney_check_refs` read `NEW.period_id`/`NEW.category_id` on tables without those columns → every write to `financial_periods`, `merchant_category_rules`, `notifications` failed (42703). Invisible to the in-memory double, which has no triggers | Fields read via `to_jsonb(NEW)` (migration `20261202075713_fix_check_refs`) | pgTAP #2, live suite |
 | D-08 | P2 | `classifyError` mapped `FOREIGN_OWNER` (42501) and RLS violations to "auth" → sync stopped with "Sesi berakhir" and could sign the user out after a single failed parent push | `FOREIGN_OWNER` → fk (retry), RLS violation → validation; only permission-denied/JWT errors are auth | `tests/integration/sync.test.ts` classifyError cases |
