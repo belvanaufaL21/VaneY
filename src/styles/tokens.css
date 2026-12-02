@@ -1,44 +1,52 @@
 /*
  * Vaney semantic design tokens (RGB triplets for Tailwind alpha support).
- * Brand: Forest Black #182820 · Moss Green #395443 · Soft Green #A8CB83
- *        Coin Gold #F4D17A · Warm Cream #F6EFDA · Warning Red #D97070
- * Contrast: ink on bg/surface ≥ 7:1 in both themes; muted ink ≥ 4.5:1.
+ * Palette "Cotton Candy":
+ *   Background #FFF7FC · Surface #F2DEF0 · Primary #D3BCEB · Accent #BBDFF2 · Alert #F3BCC6 · Text #594760
+ * Contrast (WCAG): ink on bg 8.0:1, on surface 6.6:1; ink-muted ≥ 4.5:1 on both; ink on primary 4.9:1,
+ * on accent 6.0:1, on alert 5.1:1. Status text colours (success/warning/danger) ≥ 4.5:1 on bg and surface.
+ * Pastels are used as fills only; text on them is always ink.
  */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: 246 239 218; /* warm cream */
-  --surface: 255 251 238;
-  --surface-2: 236 226 196;
-  --border: 24 40 32; /* forest */
-  --shadow: 57 84 67; /* moss */
-  --ink: 24 40 32;
-  --ink-muted: 74 90 78;
-  --action: 57 84 67; /* moss */
-  --action-ink: 246 239 218;
-  --accent: 244 209 122; /* coin gold */
-  --success: 63 122 70;
-  --warning: 176 120 20;
-  --danger: 180 72 72; /* darker red for text contrast on cream */
+  --bg: 255 247 252; /* #FFF7FC */
+  --surface: 242 222 240; /* #F2DEF0 */
+  --surface-2: 233 207 231; /* deeper surface for hovers/insets */
+  --raised: 255 255 255; /* inputs, sheets, floating bars */
+  --border: 211 188 235; /* primary, used as soft outline */
+  --shadow: 89 71 96; /* plum, always used with low alpha */
+  --ink: 89 71 96; /* #594760 */
+  --ink-muted: 114 94 123;
+  --action: 211 188 235; /* #D3BCEB */
+  --action-2: 187 223 242; /* gradient partner (#BBDFF2) */
+  --action-ink: 89 71 96;
+  --accent: 187 223 242; /* #BBDFF2 */
+  --alert: 243 188 198; /* #F3BCC6 */
+  --success: 39 106 122;
+  --warning: 138 90 31;
+  --danger: 163 57 86;
   --danger-ink: 255 255 255;
-  --focus: 214 160 40;
+  --focus: 155 123 196;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: 18 30 24;
-  --surface: 28 44 35;
-  --surface-2: 38 58 47;
-  --border: 168 203 131; /* soft green */
-  --shadow: 6 12 9;
-  --ink: 246 239 218;
-  --ink-muted: 190 200 180;
-  --action: 168 203 131;
-  --action-ink: 24 40 32;
-  --accent: 244 209 122;
-  --success: 168 203 131;
-  --warning: 244 209 122;
-  --danger: 230 138 138;
-  --danger-ink: 24 40 32;
-  --focus: 244 209 122;
+  --bg: 36 27 42; /* #241B2A, deep plum */
+  --surface: 52 39 60;
+  --surface-2: 68 52 78;
+  --raised: 61 46 70;
+  --border: 211 188 235;
+  --shadow: 0 0 0;
+  --ink: 255 247 252;
+  --ink-muted: 214 196 220;
+  --action: 211 188 235;
+  --action-2: 187 223 242;
+  --action-ink: 89 71 96;
+  --accent: 187 223 242;
+  --alert: 243 188 198;
+  --success: 187 223 242;
+  --warning: 246 214 160;
+  --danger: 243 188 198;
+  --danger-ink: 89 71 96;
+  --focus: 211 188 235;
 }

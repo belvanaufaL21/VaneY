@@ -134,7 +134,7 @@ function PeriodForm({ existing, periods }: { existing: FinancialPeriod | null; p
                   <p>Saldo {periodLabel(fromPeriod.year, fromPeriod.month)} sudah pernah dibawa ke periode lain.</p>
                 ) : (
                   <label className="flex items-start gap-2">
-                    <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[#395443]" checked={useCarry} onChange={(e) => setUseCarry(e.target.checked)} />
+                    <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[#8C74A3]" checked={useCarry} onChange={(e) => setUseCarry(e.target.checked)} />
                     <span>Bawa sisa saldo {periodLabel(fromPeriod.year, fromPeriod.month)} sebesar <strong>{formatRupiah(carryAmount)}</strong> sebagai saldo awal. (Tidak dipindahkan otomatis tanpa persetujuanmu.)</span>
                   </label>
                 )}
@@ -162,7 +162,7 @@ function PeriodForm({ existing, periods }: { existing: FinancialPeriod | null; p
         <PixelCard title="Budget per Kategori (opsional)" icon="target">
           {!existing && periods.length > 0 ? (
             <label className="mb-3 flex items-center gap-2 text-sm">
-              <input type="checkbox" className="h-5 w-5 accent-[#395443]" checked={reuseBudgets} onChange={(e) => { setReuseBudgets(e.target.checked); setBudgetsInit(false); if (!e.target.checked) setCatBudgets({}); }} />
+              <input type="checkbox" className="h-5 w-5 accent-[#8C74A3]" checked={reuseBudgets} onChange={(e) => { setReuseBudgets(e.target.checked); setBudgetsInit(false); if (!e.target.checked) setCatBudgets({}); }} />
               Gunakan budget kategori dari periode sebelumnya
             </label>
           ) : null}

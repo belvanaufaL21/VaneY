@@ -1,6 +1,6 @@
 import {
   addDays, daysInMonth, elapsedDaysInPeriod, formatDateId, isLeapYear, jakartaToUtcIso, nextMonth, prevMonth,
-  remainingDaysInPeriod, toJakartaDate, weekStart,
+  jakartaGreeting, remainingDaysInPeriod, toJakartaDate, weekStart,
 } from '@/domain/finance/dates';
 
 describe('Asia/Jakarta date handling', () => {
@@ -39,5 +39,18 @@ describe('Asia/Jakarta date handling', () => {
     expect(formatDateId('2026-12-01', { withWeekday: true })).toBe('Selasa, 1 Desember 2026');
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
     expect(weekStart('2026-12-06')).toBe('2026-11-30'); // Sunday → previous Monday
+  });
+});
+
+describe('jakartaGreeting', () => {
+  it.each([
+    ['2026-12-01T21:00:00Z', 'Selamat pagi'], // 04:00 WIB
+    ['2026-12-02T03:59:00Z', 'Selamat pagi'], // 10:59 WIB
+    ['2026-12-02T04:00:00Z', 'Selamat siang'], // 11:00 WIB
+    ['2026-12-02T08:00:00Z', 'Selamat sore'], // 15:00 WIB
+    ['2026-12-02T11:00:00Z', 'Selamat malam'], // 18:00 WIB
+    ['2026-12-02T20:30:00Z', 'Selamat malam'], // 03:30 WIB
+  ])('%s -> %s', (iso, expected) => {
+    expect(jakartaGreeting(iso)).toBe(expected);
   });
 });

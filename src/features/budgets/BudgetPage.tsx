@@ -81,7 +81,7 @@ export function BudgetPage() {
       </PixelCard>
 
       <PixelCard title="Riwayat periode" icon="calendar">
-        <ul className="divide-y-2 divide-border/10">
+        <ul className="divide-y divide-border/25">
           {(periods ?? []).map((p) => {
             const s = allTx ? summarizePeriod(p, allTx, today) : null;
             return (

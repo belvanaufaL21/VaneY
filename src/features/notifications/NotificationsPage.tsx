@@ -22,7 +22,7 @@ export function NotificationsPage() {
         {notifs.length === 0 ? (
           <PixelEmptyState icon="bell" title="Belum ada notifikasi" body="Koin akan memberi tahu saat budget perlu perhatian." />
         ) : (
-          <ul className="divide-y-2 divide-border/10">
+          <ul className="divide-y divide-border/25">
             {notifs.map((n) => (
               <li key={n.id}>
                 <button

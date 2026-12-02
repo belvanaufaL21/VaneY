@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
-const THEME = '#182820';
+const THEME = '#FFF7FC';
 
 /** `vite preview` serves the same security headers as production (vercel.json) so the CSP is testable locally. */
 function productionHeaders(): Record<string, string> {

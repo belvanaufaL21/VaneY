@@ -118,3 +118,12 @@ export function weekStart(date: ISODate): ISODate {
   const diff = wd === 0 ? -6 : 1 - wd;
   return addDays(date, diff);
 }
+
+/** Time-of-day greeting for the Jakarta wall clock (pagi 04–10, siang 11–14, sore 15–17, malam otherwise). */
+export function jakartaGreeting(d: Date | string | number = Date.now()): 'Selamat pagi' | 'Selamat siang' | 'Selamat sore' | 'Selamat malam' {
+  const { hour } = jakartaParts(d);
+  if (hour >= 4 && hour < 11) return 'Selamat pagi';
+  if (hour >= 11 && hour < 15) return 'Selamat siang';
+  if (hour >= 15 && hour < 18) return 'Selamat sore';
+  return 'Selamat malam';
+}

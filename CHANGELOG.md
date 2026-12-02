@@ -33,6 +33,22 @@ All notable changes to Vaney are documented here. Format: [Keep a Changelog](htt
 - Invalid `<a><button>` nesting was replaced by `PixelLinkButton`.
 - On mobile, the "siap digunakan offline" banner could permanently cover buttons on first visit. It now hides itself after 4 seconds.
 
+### Changed: "Cotton Candy" redesign (2026-12-02, not yet deployed)
+- New palette: background #FFF7FC, surface #F2DEF0, primary #D3BCEB, accent #BBDFF2, alert #F3BCC6, text #594760. The light and dark themes are contrast-checked. App icons, theme colour, category colours and chart colours were updated to match.
+- The boxy pixel frames are replaced by rounded glass cards, pill buttons and chips, rounded inputs with a focus glow, and smooth gradient progress bars.
+- Lighter layout:
+  - A floating glass sidebar and mobile dock with a sliding active pill.
+  - Frameless stat tiles and soft sections.
+  - Hairline dividers.
+  - Drifting pastel background blobs.
+  - A time-of-day greeting (`jakartaGreeting`) on the dashboard.
+- Motion and micro-interactions:
+  - Staggered entrances and spring page transitions.
+  - Hover lift and press squish, plus a sheen on gradient buttons.
+  - Chip pop, field-error shake, wiggling notification bell, and spring toasts and sheets.
+  - Shimmer skeletons and candy confetti.
+  - All of it respects reduced motion.
+
 ### Deployed
 - Production: https://vaney.vercel.app (Vercel, from GitHub `main`, Node 22.x).
 

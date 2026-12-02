@@ -10,15 +10,16 @@ const outDir = join(root, 'public', 'icons');
 mkdirSync(outDir, { recursive: true });
 
 const C = {
-  bg: [24, 40, 32, 255],
-  wallet: [57, 84, 67, 255],
-  walletDark: [34, 56, 43, 255],
-  leaf: [168, 203, 131, 255],
+  // Cotton Candy: lavender tile, deep-lavender wallet, sky strap; the coin stays gold.
+  bg: [211, 188, 235, 255],
+  wallet: [126, 102, 144, 255],
+  walletDark: [89, 71, 96, 255],
+  leaf: [187, 223, 242, 255],
   gold: [244, 209, 122, 255],
   goldDark: [201, 150, 46, 255],
   goldLight: [255, 244, 196, 255],
-  outline: [12, 22, 16, 255],
-  cream: [246, 239, 218, 255],
+  outline: [89, 71, 96, 255],
+  cream: [255, 247, 252, 255],
 };
 
 /** 32×32 content grid (null = transparent). */

@@ -57,7 +57,7 @@ export function SettingsHubPage() {
       </PixelCard>
       <nav className="grid gap-3 sm:grid-cols-2" aria-label="Menu pengaturan">
         {[...LINKS, { to: '/savings', label: 'Tabungan', icon: 'chest', desc: 'Target & peti harta' }, { to: '/achievements', label: 'Pencapaian', icon: 'trophy', desc: 'Koleksi lencana' }, { to: '/budget', label: 'Budget & periode', icon: 'target', desc: 'Rencana bulanan & riwayat' }].map((l) => (
-          <Link key={l.to} to={l.to} className={cn('pixel-box-thin flex items-center gap-3 bg-surface p-3 hover:bg-surface-2', ['/savings', '/achievements', '/budget'].includes(l.to) && 'lg:hidden')}>
+          <Link key={l.to} to={l.to} className={cn('group flex items-center gap-3 rounded-2xl bg-raised/70 p-3 ring-1 ring-border/40 transition-[transform,background-color] duration-300 ease-spring hover:-translate-y-0.5 hover:bg-surface', ['/savings', '/achievements', '/budget'].includes(l.to) && 'lg:hidden')}>
             <PixelIcon name={l.icon} size={20} />
             <span className="min-w-0"><span className="block font-semibold">{l.label}</span><span className="block truncate text-xs text-ink-muted">{l.desc}</span></span>
           </Link>
@@ -96,8 +96,8 @@ function Toggle({ label, desc, checked, onChange }: { label: string; desc?: stri
     <label className="flex cursor-pointer items-center justify-between gap-4 py-3">
       <span><span className="block font-semibold">{label}</span>{desc ? <span className="block text-xs text-ink-muted">{desc}</span> : null}</span>
       <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-      <span aria-hidden className={cn('pixel-box-thin relative h-7 w-12 shrink-0 transition-colors peer-focus-visible:outline peer-focus-visible:outline-[3px]', checked ? 'bg-leaf' : 'bg-surface-2')}>
-        <span className={cn('absolute top-1 h-5 w-5 bg-forest transition-all', checked ? 'left-6' : 'left-1')} />
+      <span aria-hidden className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300 peer-focus-visible:outline peer-focus-visible:outline-[3px]', checked ? 'candy-gradient' : 'bg-surface-2 ring-1 ring-border')}>
+        <span className={cn('absolute top-1 h-5 w-5 rounded-full bg-white shadow-soft ring-1 ring-plum/30 transition-all duration-300 ease-spring', checked ? 'left-6' : 'left-1')} />
       </span>
     </label>
   );
@@ -122,7 +122,7 @@ export function PreferencesPage() {
           <PixelSelect label="Bahasa" value="id" disabled hint="Bahasa lain akan hadir kemudian."><option value="id">Bahasa Indonesia</option></PixelSelect>
           <PixelSelect label="Mata uang" value="IDR" disabled><option value="IDR">Rupiah (IDR)</option></PixelSelect>
         </div>
-        <div className="mt-2 divide-y-2 divide-border/10">
+        <div className="mt-2 divide-y divide-border/25">
           <Toggle label="Sembunyikan nominal" desc="Tampilkan Rp••••• di layar (berguna di tempat umum)." checked={prefs.hide_amounts} onChange={(v) => void set({ hide_amounts: v })} />
           <Toggle label="Efek suara 8-bit" desc="Nonaktif secara bawaan." checked={prefs.sound_enabled} onChange={(v) => void set({ sound_enabled: v })} />
         </div>
@@ -146,7 +146,7 @@ export function PreferencesPage() {
         <p className="text-xs text-ink-muted">Pusat notifikasi di aplikasi selalu aktif. Setiap peringatan hanya dikirim sekali.</p>
       </PixelCard>
       <PixelCard title="Struk & Kategori" icon="receipt">
-        <div className="divide-y-2 divide-border/10">
+        <div className="divide-y divide-border/25">
           <Toggle
             label="Simpan gambar struk di cloud"
             desc={user?.mode === 'cloud' ? 'Gambar disimpan di penyimpanan privat akunmu. Nonaktif = gambar tidak disimpan.' : 'Hanya tersedia untuk akun cloud.'}
@@ -171,7 +171,7 @@ export function CategoriesPage() {
   for (const t of txs ?? []) if (t.category_id) usage.set(t.category_id, (usage.get(t.category_id) ?? 0) + 1);
   const section = (kind: 'expense' | 'income', title: string) => (
     <PixelCard title={title} icon={kind === 'expense' ? 'minus' : 'plus'} action={<PixelButton size="sm" icon="plus" onClick={() => setEditing(kind === 'expense' ? 'new-expense' : 'new-income')}>Baru</PixelButton>}>
-      <ul className="divide-y-2 divide-border/10">
+      <ul className="divide-y divide-border/25">
         {categories.filter((c) => c.kind === kind).map((c) => (
           <li key={c.id} className="flex items-center justify-between gap-2 py-2">
             <CategoryChip name={c.name} icon={c.icon} color={c.color} archived={c.archived} />
@@ -214,7 +214,7 @@ function CategoryModal({ value, onClose }: { value: Category | 'new-expense' | '
           <legend className="mb-1.5 text-sm font-semibold">Ikon</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup">
             {CATEGORY_ICON_CHOICES.map((i) => (
-              <button key={i} type="button" role="radio" aria-checked={icon === i} aria-label={i} onClick={() => setValue('icon', i)} className={cn('pixel-box-thin flex h-11 w-11 items-center justify-center', icon === i ? 'bg-coin text-forest' : 'bg-surface')}>
+              <button key={i} type="button" role="radio" aria-checked={icon === i} aria-label={i} onClick={() => setValue('icon', i)} className={cn('flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-200 ease-spring hover:scale-110', icon === i ? 'bg-lavender on-pastel ring-2 ring-moss' : 'bg-surface')}>
                 <PixelIcon name={i} size={18} />
               </button>
             ))}
@@ -224,7 +224,7 @@ function CategoryModal({ value, onClose }: { value: Category | 'new-expense' | '
           <legend className="mb-1.5 text-sm font-semibold">Warna</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup">
             {CATEGORY_COLOR_CHOICES.map((c) => (
-              <button key={c} type="button" role="radio" aria-checked={color === c} aria-label={`Warna ${c}`} onClick={() => setValue('color', c)} className={cn('pixel-box-thin h-9 w-9', color === c && 'outline outline-[3px] outline-offset-2 outline-[rgb(var(--focus))]')} style={{ background: c }} />
+              <button key={c} type="button" role="radio" aria-checked={color === c} aria-label={`Warna ${c}`} onClick={() => setValue('color', c)} className={cn('h-9 w-9 rounded-full ring-1 ring-plum/20 transition-transform duration-200 ease-spring hover:scale-110', color === c && 'scale-110 outline outline-[3px] outline-offset-2 outline-[rgb(var(--focus))]')} style={{ background: c }} />
             ))}
           </div>
         </fieldset>
@@ -268,7 +268,7 @@ export function MerchantRulesPage() {
       </PixelCard>
       <PixelCard title="Aturan tersimpan" icon="list">
         {rules.length === 0 ? <p className="text-sm text-ink-muted">Belum ada aturan. Aturan juga dibuat otomatis saat kamu mengoreksi kategori saran.</p> : (
-          <ul className="divide-y-2 divide-border/10">
+          <ul className="divide-y divide-border/25">
             {rules.map((r) => {
               const c = lookup?.get(r.category_id);
               return (
@@ -318,7 +318,7 @@ export function SyncPage() {
               const label = String(l.title ?? l.name ?? l.pattern ?? c.table);
               const keys = Object.keys(l).filter((k) => !['updated_at', 'version', 'created_at', 'user_id'].includes(k) && JSON.stringify(l[k]) !== JSON.stringify(r[k]));
               return (
-                <li key={c.id} className="pixel-box-thin space-y-2 bg-surface-2 p-3 text-sm">
+                <li key={c.id} className="space-y-2 rounded-2xl bg-surface-2/70 p-3 text-sm">
                   <p className="font-semibold">{label} <PixelBadge tone="muted">{c.table}</PixelBadge></p>
                   <table className="w-full text-xs"><thead><tr><th className="text-left">Kolom</th><th className="text-left">Perangkat ini</th><th className="text-left">Server</th></tr></thead>
                     <tbody>{keys.map((k) => <tr key={k}><td>{k}</td><td>{String(l[k] ?? '—')}</td><td>{String(r[k] ?? '—')}</td></tr>)}</tbody></table>

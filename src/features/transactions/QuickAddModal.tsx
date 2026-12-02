@@ -54,7 +54,7 @@ export function QuickAddModal() {
             }}
             extraFields={
               existing ? (
-                <div className="border-t-[3px] border-dashed border-border/20 pt-3">
+                <div className="border-t-2 border-dashed border-border/40 pt-3">
                   <PixelButton variant="danger" size="sm" icon="trash" onClick={() => setConfirmDelete(true)}>Hapus transaksi</PixelButton>
                 </div>
               ) : null

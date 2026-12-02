@@ -9,20 +9,22 @@ import { cn } from '@/lib/cn';
 export function Toasts() {
   const toasts = useUiStore((s) => s.toasts);
   const dismiss = useUiStore((s) => s.dismissToast);
-  const tone = { info: 'bg-surface text-ink', success: 'bg-leaf text-forest', attention: 'bg-coin text-forest', warning: 'bg-[#F0A960] text-forest', danger: 'bg-alert text-forest' };
+  const tone = { info: 'bg-raised text-ink', success: 'bg-sky on-pastel', attention: 'bg-lavender on-pastel', warning: 'bg-peach on-pastel', danger: 'bg-rose on-pastel' };
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] flex flex-col items-center gap-2 p-3 safe-top lg:items-end lg:pr-6" aria-live="polite">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div
             key={t.id}
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            className={cn('pixel-box pointer-events-auto flex w-full max-w-sm items-start gap-2 p-3', tone[t.level])}
+            layout
+            initial={{ opacity: 0, y: -24, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 40, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 460, damping: 30 }}
+            className={cn('pointer-events-auto flex w-full max-w-sm items-start gap-2.5 rounded-3xl p-3 shadow-lift ring-1 ring-white/60 backdrop-blur', tone[t.level])}
             role={t.level === 'danger' ? 'alert' : 'status'}
           >
-            <PixelIcon name={t.level === 'success' ? 'check' : t.level === 'danger' || t.level === 'warning' ? 'warning' : 'info'} size={16} className="mt-0.5 shrink-0" />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/60" aria-hidden><PixelIcon name={t.level === 'success' ? 'check' : t.level === 'danger' || t.level === 'warning' ? 'warning' : 'info'} size={14} /></span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold">{t.title}</p>
               {t.body ? <p className="text-xs opacity-90">{t.body}</p> : null}
@@ -30,7 +32,7 @@ export function Toasts() {
             {t.action ? (
               <button className="text-sm font-bold underline" onClick={() => { t.action!.onClick(); dismiss(t.id); }}>{t.action.label}</button>
             ) : null}
-            <button aria-label="Tutup notifikasi" onClick={() => dismiss(t.id)} className="shrink-0 p-1">
+            <button aria-label="Tutup notifikasi" onClick={() => dismiss(t.id)} className="shrink-0 rounded-full p-2 transition-colors hover:bg-white/50">
               <PixelIcon name="x" size={10} />
             </button>
           </motion.div>
@@ -40,7 +42,7 @@ export function Toasts() {
   );
 }
 
-const CONFETTI_COLORS = ['#F4D17A', '#A8CB83', '#D97070', '#F6EFDA', '#7FB7E0', '#C77DBA'];
+const CONFETTI_COLORS = ['#D3BCEB', '#BBDFF2', '#F3BCC6', '#F8D3B8', '#F5E1A4', '#B5E2C9', '#EE9DB2'];
 
 /** Celebration overlay: coins rain on income, coins fly out on expense, chest + confetti on milestones. */
 export function CelebrationLayer() {
@@ -65,7 +67,7 @@ export function CelebrationLayer() {
     if (celebration.kind === 'coins-in' || celebration.kind === 'coins-out') return null;
     return (
       <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[55] flex justify-center lg:bottom-8">
-        <div className="pixel-box bg-coin px-4 py-2 font-pixel font-bold text-forest">{celebration.label ?? 'Hore!'}</div>
+        <div className="candy-gradient on-pastel rounded-full px-5 py-2 font-pixel font-bold shadow-glow">{celebration.label ?? 'Hore!'}</div>
       </div>
     );
   }
@@ -88,16 +90,16 @@ export function CelebrationLayer() {
         pieces.map((p, i) => (
           <motion.span
             key={i}
-            className="absolute top-0 block h-2.5 w-2.5"
+            className={cn('absolute top-0 block', i % 3 === 0 ? 'h-3 w-3 rounded-full' : i % 3 === 1 ? 'h-2 w-3.5 rounded-full' : 'h-2.5 w-2.5 rounded-[3px]')}
             style={{ left: `${p.x}%`, background: p.color }}
-            initial={{ y: -20, rotate: 0 }}
-            animate={{ y: '105vh', rotate: p.rot + 360 }}
-            transition={{ duration: 2.2, delay: p.delay, ease: 'linear' }}
+            initial={{ y: -20, x: 0, rotate: 0 }}
+            animate={{ y: '105vh', x: [0, (i % 2 ? 1 : -1) * 24, 0, (i % 2 ? -1 : 1) * 16], rotate: p.rot + 360 }}
+            transition={{ duration: 2.4, delay: p.delay, ease: 'easeIn' }}
           />
         ))}
       {(celebration.kind === 'chest' || celebration.kind === 'achievement' || celebration.kind === 'confetti') && (
-        <motion.div className="absolute inset-0 flex items-center justify-center" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: [0.6, 1.1, 1], opacity: 1 }} transition={{ duration: 0.5 }}>
-          <div className="pixel-box flex flex-col items-center gap-2 bg-surface px-6 py-4 text-center">
+        <motion.div className="absolute inset-0 flex items-center justify-center" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 16 }}>
+          <div className="flex flex-col items-center gap-2 rounded-[2rem] bg-raised/90 px-8 py-5 text-center shadow-lift ring-1 ring-border/40 backdrop-blur">
             {celebration.kind === 'chest' ? <SavingsChest pct={100} size={96} celebrate /> : <Mascot mood="celebrate" size={88} />}
             <p className="font-pixel text-xl font-bold">{celebration.label ?? 'Hore!'}</p>
           </div>

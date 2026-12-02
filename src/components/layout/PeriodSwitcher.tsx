@@ -11,7 +11,7 @@ export function PeriodSwitcher() {
   const navigate = useNavigate();
   if (!periods?.length || !period) return null;
   return (
-    <label className="flex min-w-0 items-center gap-1 text-sm font-semibold">
+    <label className="flex min-w-0 items-center gap-1.5 rounded-full bg-surface/70 pl-3 pr-1 text-sm font-semibold transition-colors focus-within:ring-2 focus-within:ring-[rgb(var(--focus))] hover:bg-surface">
       <PixelIcon name="calendar" size={14} className="shrink-0" />
       <span className="sr-only">Periode keuangan</span>
       <select

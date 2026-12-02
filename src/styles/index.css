@@ -22,35 +22,83 @@
   }
   :focus-visible {
     outline: 3px solid rgb(var(--focus));
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 0.75rem;
   }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
   ::selection {
-    background: #f4d17a;
-    color: #182820;
+    background: #d3bceb;
+    color: #594760;
   }
 }
 
 @layer components {
   /*
-   * Stepped "pixel" frame: four offset box-shadows draw a 3px border with notched (stepped)
-   * corners, plus a hard offset drop shadow. Pure CSS, no images, content never clipped.
+   * Soft "cotton candy" surfaces. The class names are kept from the pixel-frame era so every
+   * screen picks up the new look; --pb (outline colour) can still be overridden per element.
    */
   .pixel-box {
-    --pb: rgb(var(--border));
-    --ps: rgb(var(--shadow));
-    background: rgb(var(--surface));
-    box-shadow: 0 -3px 0 0 var(--pb), 0 3px 0 0 var(--pb), -3px 0 0 0 var(--pb), 3px 0 0 0 var(--pb), 6px 6px 0 0 var(--ps);
+    --pb: rgb(var(--border) / 0.45);
+    border-radius: 1.5rem;
+    background: rgb(var(--raised) / 0.78);
+    box-shadow: 0 0 0 1px var(--pb), 0 1px 2px rgb(var(--shadow) / 0.05), 0 12px 32px -16px rgb(var(--shadow) / 0.3);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
   .pixel-box-flat {
-    --pb: rgb(var(--border));
-    box-shadow: 0 -3px 0 0 var(--pb), 0 3px 0 0 var(--pb), -3px 0 0 0 var(--pb), 3px 0 0 0 var(--pb);
+    --pb: rgb(var(--border) / 0.45);
+    border-radius: 1.25rem;
+    box-shadow: 0 0 0 1px var(--pb);
   }
   .pixel-box-thin {
-    --pb: rgb(var(--border));
-    box-shadow: 0 -2px 0 0 var(--pb), 0 2px 0 0 var(--pb), -2px 0 0 0 var(--pb), 2px 0 0 0 var(--pb);
+    --pb: rgb(var(--border) / 0.6);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 1.5px var(--pb);
+  }
+  /* Soft section: no frame at all, just a gentle tint. Used to break up long pages without boxes. */
+  .soft-section {
+    border-radius: 1.75rem;
+    background: linear-gradient(160deg, rgb(var(--surface) / 0.75), rgb(var(--surface) / 0.35));
+  }
+  .candy-gradient {
+    background-image: linear-gradient(135deg, #d3bceb 0%, #e9cdef 45%, #bbdff2 100%);
+  }
+  .candy-gradient-warm {
+    background-image: linear-gradient(135deg, #f3bcc6 0%, #f2def0 50%, #d3bceb 100%);
+  }
+  /* Fixed pastel fills keep plum text in both themes: re-point the ink tokens inside them. */
+  .on-pastel {
+    --ink: 89 71 96;
+    --ink-muted: 89 71 96;
+    color: rgb(var(--ink));
+  }
+  .candy-text {
+    background-image: linear-gradient(90deg, #8c74a3, #594760 60%, #6f8fb0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Sheen that sweeps across primary buttons and the hero card. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .sheen:hover::after,
+  .sheen-auto::after {
+    animation: shine 3.2s ease-in-out infinite;
   }
   .pixel-render {
     image-rendering: pixelated;
@@ -65,14 +113,33 @@
   .safe-top {
     padding-top: env(safe-area-inset-top);
   }
+  /* Skeleton shimmer (name kept for existing call sites). */
   .checker {
-    background-image: linear-gradient(45deg, rgb(var(--surface-2)) 25%, transparent 25%),
-      linear-gradient(-45deg, rgb(var(--surface-2)) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, rgb(var(--surface-2)) 75%),
-      linear-gradient(-45deg, transparent 75%, rgb(var(--surface-2)) 75%);
-    background-size: 16px 16px;
-    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-image: linear-gradient(90deg, rgb(var(--surface-2)) 0%, rgb(var(--raised) / 0.9) 50%, rgb(var(--surface-2)) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
   }
+  /* Ambient background: slow drifting pastel blobs behind the app. */
+  .ambient-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: 0.55;
+    pointer-events: none;
+    will-change: transform;
+  }
+  [data-theme='dark'] .ambient-blob {
+    opacity: 0.16;
+  }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

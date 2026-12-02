@@ -6,7 +6,7 @@ import { useMotionReduced } from '@/hooks/usePreferences';
 
 const AXIS = { fontSize: 11, fill: 'rgb(var(--ink-muted))', fontFamily: 'Inter, sans-serif' };
 const tooltipStyle = {
-  contentStyle: { background: 'rgb(var(--surface))', border: '3px solid rgb(var(--border))', borderRadius: 0, fontSize: 12, color: 'rgb(var(--ink))' },
+  contentStyle: { background: 'rgb(var(--raised))', border: 'none', borderRadius: 16, boxShadow: '0 12px 28px -12px rgb(var(--shadow) / 0.35)', fontSize: 12, color: 'rgb(var(--ink))' },
   labelStyle: { fontWeight: 700 },
 };
 const money = (v: unknown) => formatRupiah(Number(v));
@@ -17,14 +17,14 @@ export function CategoryDonut({ data, lookup, height = 220 }: { data: CategorySp
     .filter((d) => d.spent > 0)
     .map((d) => {
       const c = d.categoryId ? lookup?.get(d.categoryId) : undefined;
-      return { name: c?.name ?? 'Tanpa kategori', value: d.spent, color: c?.color ?? '#9A9A8A' };
+      return { name: c?.name ?? 'Tanpa kategori', value: d.spent, color: c?.color ?? '#DCD3E0' };
     });
   const total = rows.reduce((s, r) => s + r.value, 0);
   return (
     <figure className="relative" aria-label={`Diagram donat pengeluaran per kategori, total ${formatRupiah(total)}`}>
       <ResponsiveContainer width="100%" height={height}>
         <PieChart>
-          <Pie data={rows} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="88%" stroke="rgb(var(--border))" strokeWidth={2} paddingAngle={1} isAnimationActive={!reduced}>
+          <Pie data={rows} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="88%" stroke="rgb(var(--bg))" strokeWidth={3} paddingAngle={2} cornerRadius={6} isAnimationActive={!reduced}>
             {rows.map((r) => <Cell key={r.name} fill={r.color} />)}
           </Pie>
           <Tooltip formatter={money} {...tooltipStyle} />
@@ -48,9 +48,9 @@ export function IncomeExpenseBars({ data, height = 260 }: { data: { label: strin
         <YAxis tick={AXIS} tickFormatter={(v) => formatRupiahCompact(v)} width={64} />
         <Tooltip formatter={money} {...tooltipStyle} cursor={{ fill: 'rgb(var(--surface-2))' }} />
         <Legend wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="income" name="Pemasukan" fill="#A8CB83" stroke="#182820" strokeWidth={1} isAnimationActive={!reduced} />
-        <Bar dataKey="expense" name="Pengeluaran" fill="#D97070" stroke="#182820" strokeWidth={1} isAnimationActive={!reduced} />
-        {data.some((d) => d.savings) ? <Bar dataKey="savings" name="Tabungan" fill="#F4D17A" stroke="#182820" strokeWidth={1} isAnimationActive={!reduced} /> : null}
+        <Bar dataKey="income" name="Pemasukan" fill="#BBDFF2" stroke="#594760" strokeWidth={1} radius={[8, 8, 0, 0]} isAnimationActive={!reduced} />
+        <Bar dataKey="expense" name="Pengeluaran" fill="#F3BCC6" stroke="#594760" strokeWidth={1} radius={[8, 8, 0, 0]} isAnimationActive={!reduced} />
+        {data.some((d) => d.savings) ? <Bar dataKey="savings" name="Tabungan" fill="#D3BCEB" stroke="#594760" strokeWidth={1} radius={[8, 8, 0, 0]} isAnimationActive={!reduced} /> : null}
       </BarChart>
     </ResponsiveContainer>
   );
@@ -66,8 +66,8 @@ export function SpendingPaceLine({ data, height = 260 }: { data: { label: string
         <YAxis tick={AXIS} tickFormatter={(v) => formatRupiahCompact(v)} width={64} />
         <Tooltip formatter={money} {...tooltipStyle} />
         <Legend wrapperStyle={{ fontSize: 12 }} />
-        <Line type="stepAfter" dataKey="ideal" name="Batas ideal" stroke="#395443" strokeDasharray="6 4" strokeWidth={2} dot={false} isAnimationActive={!reduced} />
-        <Line type="stepAfter" dataKey="actual" name="Pengeluaran kumulatif" stroke="#D97070" strokeWidth={3} dot={false} connectNulls={false} isAnimationActive={!reduced} />
+        <Line type="monotone" dataKey="ideal" name="Batas ideal" stroke="#8C74A3" strokeDasharray="6 4" strokeWidth={2} dot={false} isAnimationActive={!reduced} />
+        <Line type="monotone" dataKey="actual" name="Pengeluaran kumulatif" stroke="#C2577A" strokeWidth={3} dot={false} connectNulls={false} isAnimationActive={!reduced} />
       </LineChart>
     </ResponsiveContainer>
   );

@@ -54,7 +54,7 @@ function LocalModeForm() {
   if (!allowLocalMode) return null;
   return (
     <form
-      className="mt-6 space-y-3 border-t-[3px] border-dashed border-border/30 pt-4"
+      className="mt-6 space-y-3 border-t-2 border-dashed border-border/40 pt-4"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);

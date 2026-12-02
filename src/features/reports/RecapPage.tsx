@@ -57,11 +57,11 @@ export function RecapPage() {
     <div className="mx-auto max-w-3xl space-y-5">
       <motion.div initial={reduced ? false : { scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
         <PixelCard tone="forest" className="text-center">
-          <p className="font-pixel text-sm uppercase tracking-widest text-leaf">Rekap Bulanan {inProgress ? '(sementara)' : ''}</p>
-          <h1 className="font-pixel text-3xl font-bold text-coin">{periodLabel(period.year, period.month)}</h1>
+          <p className="font-pixel text-sm uppercase tracking-widest">Rekap Bulanan {inProgress ? '(sementara)' : ''}</p>
+          <h1 className="font-pixel text-3xl font-bold">{periodLabel(period.year, period.month)}</h1>
           <div className="my-4 flex justify-center"><Mascot mood={recap.rank.id === 'room_to_improve' ? 'concerned' : 'celebrate'} size={110} /></div>
           <p className="font-pixel text-2xl font-bold">{recap.rank.title}</p>
-          <p className="mx-auto mt-1 max-w-md text-sm text-cream/85">{recap.rank.description}</p>
+          <p className="mx-auto mt-1 max-w-md text-sm">{recap.rank.description}</p>
         </PixelCard>
       </motion.div>
 

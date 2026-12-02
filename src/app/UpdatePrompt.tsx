@@ -21,7 +21,7 @@ export function UpdatePrompt() {
   if (!needRefresh && !offlineReady) return null;
   return (
     <div className="fixed inset-x-3 bottom-24 z-[58] mx-auto max-w-md lg:bottom-6 lg:right-6 lg:left-auto" role="status">
-      <div className="pixel-box flex flex-wrap items-center gap-3 bg-surface p-3">
+      <div className="pixel-box flex flex-wrap items-center gap-3 p-3 pl-5">
         <p className="flex-1 text-sm font-semibold">{needRefresh ? 'Versi baru Vaney tersedia.' : 'Vaney siap digunakan offline.'}</p>
         {needRefresh ? <PixelButton size="sm" variant="gold" onClick={() => void updateServiceWorker(true)}>Perbarui</PixelButton> : null}
         <PixelButton size="sm" variant="ghost" onClick={() => { setNeedRefresh(false); setOfflineReady(false); }}>Nanti</PixelButton>

@@ -137,7 +137,7 @@ export function TransactionForm({ existing, initialType = 'expense', prefill, re
             role="radio"
             aria-checked={type === t.type}
             onClick={() => { setValue('type', t.type); setValue('category_id', null); setCategoryTouched(false); }}
-            className={cn('pixel-box-thin min-h-11 px-1 text-xs font-bold sm:text-sm', type === t.type ? 'bg-coin text-forest [--pb:rgb(24_40_32)]' : 'bg-surface')}
+            className={cn('min-h-11 rounded-full px-1 text-xs font-bold transition-[background-color,transform,box-shadow] duration-300 ease-spring active:scale-95 sm:text-sm', type === t.type ? 'candy-gradient on-pastel shadow-glow' : 'bg-surface hover:bg-surface-2')}
           >
             {t.label}
           </button>
@@ -179,7 +179,7 @@ export function TransactionForm({ existing, initialType = 'expense', prefill, re
           {errors.category_id ? <p role="alert" className="mt-1 text-sm text-danger">{errors.category_id.message}</p> : null}
           {userCorrected && prefs?.remember_merchant_rules !== false && merchantSource ? (
             <label className="mt-2 flex items-center gap-2 text-sm">
-              <input type="checkbox" className="h-5 w-5 accent-[#395443]" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+              <input type="checkbox" className="h-5 w-5 accent-[#8C74A3]" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
               Ingat kategori ini untuk “{merchantPattern(merchantSource) ?? merchantSource}”
             </label>
           ) : null}

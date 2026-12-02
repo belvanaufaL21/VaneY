@@ -45,9 +45,9 @@ export function SavingsPage() {
           <div className="flex items-center gap-4">
             <SavingsChest pct={null} size={88} />
             <div>
-              <p className="text-sm text-cream/80">Total tabungan (semua periode)</p>
-              <p className="font-pixel text-3xl font-bold text-coin">{formatRupiah(total, { hidden })}</p>
-              <p className="text-xs text-cream/70">Hanya bertambah saat kamu mencatat alokasi tabungan.</p>
+              <p className="text-sm font-medium">Total tabungan (semua periode)</p>
+              <p className="font-pixel text-3xl font-bold">{formatRupiah(total, { hidden })}</p>
+              <p className="text-xs">Hanya bertambah saat kamu mencatat alokasi tabungan.</p>
             </div>
           </div>
         </PixelCard>
@@ -105,7 +105,7 @@ function GoalCard({ goal, txs, onEdit, onArchive }: { goal: SavingsGoal; txs: Pa
     if (!reached && goal.completed_at) void updateRecord('savings_goals', goal.id, { completed_at: null });
   }, [reached, goal.completed_at, goal.id]);
   return (
-    <div className="pixel-box-thin space-y-3 bg-surface p-3">
+    <div className="space-y-3 rounded-3xl bg-raised/70 p-4 ring-1 ring-border/40">
       <div className="flex items-center gap-3">
         <SavingsChest pct={p.pct} size={48} />
         <div className="min-w-0">

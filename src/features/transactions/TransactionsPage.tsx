@@ -131,7 +131,7 @@ export function TransactionsPage() {
             {grouped.map((g) => (
               <section key={g.date ?? 'all'}>
                 {g.date ? <h2 className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-ink-muted"><PixelIcon name="calendar" size={10} />{formatDateId(g.date, { withWeekday: true })}</h2> : null}
-                <div className="divide-y-2 divide-border/10">
+                <div className="divide-y divide-border/25">
                   {g.rows.map((t) => (
                     <TransactionCard key={t.id} tx={t} category={t.category_id ? lookup?.get(t.category_id) : undefined} pending={pendingIds.has(t.id)} onClick={() => openQuickAdd(t.type, t.id)} />
                   ))}

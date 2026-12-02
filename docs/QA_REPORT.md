@@ -8,11 +8,20 @@
 |---|---|---|
 | ESLint | `npm run lint` | ✅ 0 problems |
 | TypeScript (strict) | `npm run typecheck` | ✅ 0 errors |
-| Unit + component + integration | `npm test` | ✅ **207 / 207** tests, 12 files |
+| Unit + component + integration | `npm test` | ✅ **213 / 213** tests, 12 files (re-run after the Cotton Candy redesign, 2026-12-02) |
 | Production build | `npm run build` | ✅ PWA precache 68 entries (1,918 KiB); OCR engine excluded from precache |
-| E2E (Playwright, prod build via `vite preview`) | `npm run test:e2e` | ✅ **12 / 12** (6 journeys × android-mobile + windows-desktop). Three consecutive clean runs after fix D-06 (before it, 2 of 4 runs had 1–4 timeouts) |
+| E2E (Playwright, prod build via `vite preview`) | `npm run test:e2e` | ✅ **12 / 12** (also re-run after the redesign: 12/12) (6 journeys × android-mobile + windows-desktop). Three consecutive clean runs after fix D-06 (before it, 2 of 4 runs had 1–4 timeouts) |
 | CSP + on-device OCR (manual, TC-SEC-01) | `npm run preview` + browser | ✅ 0 CSP violations; synthetic receipt read in ~3–4 s, 94% confidence, total Rp36.300 correct (SUBTOTAL/TUNAI/KEMBALI ignored), amount/date/time/merchant pre-filled, nothing auto-saved |
 | Secrets in bundle (TC-SEC-02) | grep `dist` for `sb_secret_…` keys | ✅ none (only the public publishable key and the prefix check in code) |
+
+## Cotton Candy redesign check (2026-12-02, local only)
+- Lint, typecheck, 213 tests, build and e2e 12/12 all green after the redesign.
+- Visual check in Mode Lokal (dev server, built-in browser):
+  - Dashboard, period form and the add-transaction sheet.
+  - Desktop (sidebar) and 375×812 mobile (dock).
+  - Light and dark themes. 0 console errors.
+- Fixed during the check: the "Tabung" button was truncated, the alert check bubble was squashed, and the period picker was truncated on 375 px phones (the compact logo text now hides below 400 px).
+- **Not executed:** a Lighthouse rerun, a real-device look, and the redesign on the production URL (not deployed yet).
 
 ## Real backend (Supabase project VaneY, 2026-12-02)
 | Suite | How | Result |

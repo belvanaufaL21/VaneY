@@ -151,7 +151,7 @@ export function ScanPage() {
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={(e) => { e.preventDefault(); setDragOver(false); void handleFile(e.dataTransfer.files?.[0]); }}
-            className={`flex flex-col items-center gap-4 border-[3px] border-dashed p-6 text-center transition-colors ${dragOver ? 'border-coin bg-coin/20' : 'border-border/40'}`}
+            className={`flex flex-col items-center gap-4 rounded-[1.75rem] border-2 border-dashed p-6 text-center transition-[background-color,border-color,transform] duration-300 ease-spring ${dragOver ? 'scale-[1.01] border-moss bg-lavender/30' : 'border-border/60 bg-raised/40'}`}
           >
             <Mascot mood="happy" size={72} />
             <p className="max-w-md text-sm text-ink-muted">
@@ -204,7 +204,7 @@ export function ScanPage() {
                   {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
                     <label key={side} className="flex flex-col">
                       <span className="text-xs text-ink-muted">{{ top: 'Atas', bottom: 'Bawah', left: 'Kiri', right: 'Kanan' }[side]} {crop[side]}%</span>
-                      <input type="range" min={0} max={45} value={crop[side]} onChange={(e) => setCrop((c) => ({ ...c, [side]: Number(e.target.value) }))} className="accent-[#395443]" />
+                      <input type="range" min={0} max={45} value={crop[side]} onChange={(e) => setCrop((c) => ({ ...c, [side]: Number(e.target.value) }))} className="accent-[#8C74A3]" />
                     </label>
                   ))}
                 </fieldset>
@@ -270,7 +270,7 @@ function ReviewPanel({ parsed, ocrConfidence, ocrText }: { parsed: ParsedReceipt
   if (!parsed) return null;
   return (
     <PixelCard title="Hasil pembacaan" icon="magnifier">
-      <ul className="divide-y-2 divide-border/10">
+      <ul className="divide-y divide-border/25">
         <ConfidenceRow label="Merchant" value={parsed.merchant.value} confidence={parsed.merchant.confidence} />
         <ConfidenceRow label="Tanggal" value={parsed.date.value} confidence={parsed.date.confidence} />
         <ConfidenceRow label="Jam" value={parsed.time.value} confidence={parsed.time.confidence} />

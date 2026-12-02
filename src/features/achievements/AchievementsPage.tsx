@@ -22,7 +22,7 @@ export function AchievementsPage() {
             <motion.div key={a.key} initial={reduced ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.05 }}>
               <PixelCard className={cn('h-full text-center', !u && 'opacity-70')} tone={u ? 'gold' : 'surface'}>
                 <div className="flex flex-col items-center gap-2">
-                  <span className={cn('pixel-box-thin flex h-14 w-14 items-center justify-center', u ? 'bg-forest text-coin' : 'bg-surface-2 text-ink-muted')}>
+                  <span className={cn('flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 ease-spring hover:-rotate-6 hover:scale-110', u ? 'candy-gradient on-pastel shadow-glow' : 'bg-surface-2 text-ink-muted grayscale')}>
                     <PixelIcon name={u ? a.sprite : 'lock'} size={28} />
                   </span>
                   <p className="font-pixel text-lg font-bold leading-tight">{a.title}</p>
