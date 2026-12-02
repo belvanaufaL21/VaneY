@@ -49,4 +49,6 @@ All money columns are `bigint` holding whole Rupiah, limited to 0…1,000,000,00
 All owned tables are added to the `supabase_realtime` publication. Realtime respects RLS, and events only nudge a sync; the payload isn't trusted.
 
 ## Tests
-`supabase/tests/rls.test.sql` (pgTAP, 12 assertions): cross-user read/write isolation, foreign-owner references, the version guard, duplicate months, the Jakarta date constraint, zero amounts, and no anon access. **Status: written, not executed** (needs `supabase start` + `supabase test db`).
+`supabase/tests/rls.test.sql` (pgTAP, 14 assertions): cross-user read/write isolation, foreign-owner references, the version guard, duplicate months, the Jakarta date constraint, zero amounts, and no anon access. Dashboard variant: `supabase/tests/rls.dashboard.sql` (14 assertions, auto-rollback). Status: **14/14 passed** on the VaneY project (2026-12-02).
+
+Migrations applied to the VaneY project: `20261202000000_init_vaney` (via SQL Editor), `20261202075713_fix_check_refs`, `20261202080232_index_foreign_keys` (via MCP). The init migration is not recorded in `supabase_migrations` because it was run in the SQL Editor; before using `supabase db push`, run `npx supabase migration repair --status applied 20261202000000`.

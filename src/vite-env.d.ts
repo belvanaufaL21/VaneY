@@ -3,6 +3,8 @@
 
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string;
+  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
+  /** Legacy name; still read as a fallback. */
   readonly VITE_SUPABASE_ANON_KEY?: string;
   readonly VITE_ENABLE_GOOGLE_AUTH?: string;
   readonly VITE_ALLOW_LOCAL_MODE?: string;

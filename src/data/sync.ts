@@ -44,8 +44,12 @@ export function classifyError(err: PgLikeError | null | undefined): 'conflict' |
   const msg = `${err?.message ?? ''} ${err?.details ?? ''}`;
   if (msg.includes('VERSION_CONFLICT')) return 'conflict';
   if (err?.code === '23505') return 'duplicate';
-  if (err?.code === '23503') return 'fk';
-  if (err?.code === '42501' || err?.code === 'PGRST301' || /jwt|permission|row-level security/i.test(msg)) return 'auth';
+  // A parent row (period/category/goal/receipt) not on the server yet: retry after it syncs, never "logged out".
+  if (err?.code === '23503' || msg.includes('FOREIGN_OWNER')) return 'fk';
+  // RLS rejecting a row while signed in is a data problem, not a lost session.
+  if (/row-level security/i.test(msg)) return 'validation';
+  // Lost/expired session: JWT errors, or PostgREST falling back to `anon`, which has no table grants.
+  if (err?.code === '42501' || err?.code === 'PGRST301' || err?.code === 'PGRST303' || /jwt|permission denied/i.test(msg)) return 'auth';
   if (err?.code?.startsWith('22') || err?.code === '23514' || err?.code === '23502') return 'validation';
   return 'network';
 }

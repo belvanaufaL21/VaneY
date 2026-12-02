@@ -21,7 +21,7 @@ function productionHeaders(): Record<string, string> {
   );
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -98,7 +98,8 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
-    include: ['tests/unit/**/*.test.{ts,tsx}', 'tests/integration/**/*.test.{ts,tsx}'],
+    // Live tests hit the real Supabase project and only run via `npm run test:live` (vitest --mode live).
+    include: mode === 'live' ? ['tests/live/**/*.live.test.ts'] : ['tests/unit/**/*.test.{ts,tsx}', 'tests/integration/**/*.test.{ts,tsx}'],
     css: false,
   },
-});
+}));

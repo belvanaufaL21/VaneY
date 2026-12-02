@@ -1,18 +1,30 @@
 # QA Report — Vaney v1.0
 
 **Date:** 2026-12-02 · **Environment:** Windows 11, Node 22.11, Microsoft Edge (Playwright `msedge` channel), local only.
-**Verdict:** Automated suites green. **Not release-certified.** The database RLS suite, live-backend sync and real-device installs have **not been executed** (see "Not executed").
+**Verdict:** Automated suites green, including the real Supabase backend (project VaneY). **Not release-certified:** email-auth UAT and real-device installs have **not been executed** (see "Not executed").
 
 ## Executed results
 | Suite | Command | Result |
 |---|---|---|
 | ESLint | `npm run lint` | ✅ 0 problems |
 | TypeScript (strict) | `npm run typecheck` | ✅ 0 errors |
-| Unit + component + integration | `npm test` | ✅ **201 / 201** tests, 11 files |
+| Unit + component + integration | `npm test` | ✅ **207 / 207** tests, 12 files |
 | Production build | `npm run build` | ✅ PWA precache 68 entries (1,918 KiB); OCR engine excluded from precache |
 | E2E (Playwright, prod build via `vite preview`) | `npm run test:e2e` | ✅ **12 / 12** (6 journeys × android-mobile + windows-desktop). Three consecutive clean runs after fix D-06 (before it, 2 of 4 runs had 1–4 timeouts) |
 | CSP + on-device OCR (manual, TC-SEC-01) | `npm run preview` + browser | ✅ 0 CSP violations; synthetic receipt read in ~3–4 s, 94% confidence, total Rp36.300 correct (SUBTOTAL/TUNAI/KEMBALI ignored), amount/date/time/merchant pre-filled, nothing auto-saved |
-| Secrets in bundle (TC-SEC-02) | `grep -r service_role dist` | ✅ no matches |
+| Secrets in bundle (TC-SEC-02) | grep `dist` for `sb_secret_…` keys | ✅ none (only the public publishable key and the prefix check in code) |
+
+## Real backend (Supabase project VaneY, 2026-12-02)
+| Suite | How | Result |
+|---|---|---|
+| Schema inventory | SQL via Supabase MCP | ✅ 12 tables (11 with forced RLS + read-only `achievements`), 45 RLS policies, 4 storage policies, 16 triggers, 38 indexes, 53 checks; `anon` has 0 grants; `authenticated` only S/I/U/D; private `receipts` bucket (10 MB, webp/jpeg/png); 11 realtime tables |
+| pgTAP RLS + integrity | `supabase/tests/rls.dashboard.sql` in the SQL Editor (auto-rollback) | ✅ **14 / 14**; rollback verified (0 users, 0 rows, pgTAP not installed afterwards) |
+| Live integration | `npm run test:live` (anonymous users, real Data API / Storage / Realtime, the app's own sync engine) | ✅ **21 / 21**, two consecutive runs |
+| Security advisor | MCP `get_advisors` | ⚠️ 1 accepted (`delete_my_account` SECURITY DEFINER, intentional); "anonymous access" warnings caused by anonymous sign-ins being ON for testing |
+| Performance advisor | MCP `get_advisors` | ✅ 2 unindexed FKs fixed; "unused index" ignored (brand-new database) |
+| Test data cleanup | SQL counts after the runs | ✅ 0 auth users, 0 sessions, 0 rows in all 11 user tables, 0 storage objects |
+
+The live suite covers: anonymous sign-in for two users; device 1 seeds, creates a period and a transaction, and pushes with no failures; user B cannot read, update, delete, insert-as-A, or reference A's rows; ownership cannot be transferred; stale versions are rejected; duplicate months are rejected; the Jakarta date check; zero and negative amounts; private storage (owner read/write, other user and signed-out denied, no public URL, wrong MIME rejected); device 2 pulls everything; an edit on device 2 reaches device 1; concurrent edits create a conflict that the user resolves; tombstones propagate; the same month created on two devices is merged, not duplicated; a realtime INSERT event reaches the other device.
 
 Breakdown of the 201 tests: domain (money, dates, calculations, thresholds, alerts, recap, savings), receipt parser and image preprocessing, categorizer, Zod validation, CSV exporter, sprite integrity (all icons, 4 mascot moods, chest, coin), components (StatusBadge, PixelProgressBar, MoneyInput), and 23 sync-engine integration tests against an in-memory Supabase double.
 
@@ -26,14 +38,20 @@ Breakdown of the 201 tests: domain (money, dates, calculations, thresholds, aler
 | D-05 | P3 | `<a><button>` invalid interactive nesting | `PixelLinkButton` | Lint/visual |
 | D-06 | P2 | On first visit on mobile, the "Vaney siap digunakan offline" banner stayed fixed above the bottom nav until dismissed and could cover buttons (onboarding/login). Most likely cause of intermittent e2e click timeouts on `android-mobile` in cold runs | The offline-ready notice auto-hides after 4 s (`UpdatePrompt.tsx`); the "new version" prompt still waits for the user | 3 consecutive green e2e runs (root cause inferred, not traced frame-by-frame) |
 
+| D-07 | **P1** | `vaney_check_refs` read `NEW.period_id`/`NEW.category_id` on tables without those columns → every write to `financial_periods`, `merchant_category_rules`, `notifications` failed (42703). Invisible to the in-memory double, which has no triggers | Fields read via `to_jsonb(NEW)` (migration `20261202075713_fix_check_refs`) | pgTAP #2, live suite |
+| D-08 | P2 | `classifyError` mapped `FOREIGN_OWNER` (42501) and RLS violations to "auth" → sync stopped with "Sesi berakhir" and could sign the user out after a single failed parent push | `FOREIGN_OWNER` → fk (retry), RLS violation → validation; only permission-denied/JWT errors are auth | `tests/integration/sync.test.ts` classifyError cases |
+| D-09 | P2 | Account deletion could fail: `ON DELETE RESTRICT` on category references fires mid-cascade | `NO ACTION` (checked at statement end); found in pre-apply review | pgTAP #14, live cleanup |
+| D-10 | P3 | `vaney_check_refs` was SECURITY DEFINER without need; `authenticated` kept default extras (TRUNCATE etc.) | SECURITY INVOKER; revoke all then grant S/I/U/D | Schema inventory |
+| D-11 | P3 | Realtime test flaked in the full run: Supabase reports SUBSCRIBED slightly before postgres_changes is active | Test waits 2 s after SUBSCRIBED. App impact: none (realtime only nudges; 60 s interval + visibility sync) | Live suite 2× green |
+
 Observation (not a defect): the service worker serves precached `index.html` with the headers it was cached with. A headers-only deploy (for example a CSP tweak without code changes) reaches installed clients only after `index.html` changes. Documented in ARCHITECTURE.md.
 
 ## Not executed (honest gaps)
 | Item | Why | How to run |
 |---|---|---|
-| pgTAP RLS suite (`supabase/tests/rls.test.sql`, 12 assertions) | No Docker/Supabase stack or project credentials in this environment | `npx supabase start && npx supabase test db` |
-| Sync against a live Supabase project | No credentials | Configure `.env.local`, two browsers, follow TC-DEV-W4 |
-| Google OAuth, email confirmation, password reset email | No Supabase project | Staging |
+| Real email sign-up, confirmation, login, logout, password reset | Requires the owner's mailbox | docs/SUPABASE_SETUP.md §7 (UAT checklist) |
+| Two real browsers/devices syncing through the UI | Engine verified with two simulated devices; UI pass not done | TC-DEV-W4 |
+| Google OAuth | Provider not configured (optional) | Staging |
 | **Real Android device install / camera OCR** | No device available | TEST_CASES TC-DEV-A1…A4 |
 | **Real Windows install (Edge/Chrome app window, WCO)** | Not performed; only emulated viewports were tested | TEST_CASES TC-DEV-W1…W4 |
 | Lighthouse audit | Needs the deployed HTTPS URL | DEPLOYMENT §3 |

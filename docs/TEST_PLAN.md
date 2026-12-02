@@ -7,7 +7,8 @@
 | Component | Vitest + Testing Library (jsdom) | `tests/unit/components.test.tsx` | ✅ |
 | Integration (Dexie + sync engine) | Vitest + fake-indexeddb + `FakeServer` Supabase double | `tests/integration/sync.test.ts` | ✅ |
 | E2E journeys | Playwright on the production build (`vite preview`), Mode Lokal, projects `android-mobile` (Pixel 7 emulation) and `windows-desktop` (1366×768) | `tests/e2e` | ✅ (bundled Chromium) |
-| Database / RLS | pgTAP via `supabase test db` | `supabase/tests/rls.test.sql` | ❌ needs a local Supabase stack |
+| Database / RLS | pgTAP via `supabase test db`, or `rls.dashboard.sql` in the SQL Editor | `supabase/tests/` | ❌ manual (needs DB access) |
+| Live backend | Vitest (node) against the real project, anonymous users | `tests/live` (`npm run test:live`) | ❌ manual (needs credentials + anonymous sign-ins) |
 | Security headers / CSP | Manual: `npm run preview` + browser CSP violation listener + OCR run | — | ❌ manual |
 | Real devices | Manual checklist | TEST_CASES §Devices | ❌ manual, **pending** |
 

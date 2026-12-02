@@ -13,7 +13,7 @@
 │  OCR (src/features/receipts) — Tesseract.js WASM worker, self-hosted /tesseract, lazy chunk                           │
 │  Service worker (Workbox, generateSW) — precache app shell; CacheFirst for OCR engine                                 │
 └───────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────┘
-                                                                │ HTTPS (anon key + user JWT)
+                                                                │ HTTPS (publishable key + user JWT)
                                      ┌──────────────────────────▼──────────────────────────┐
                                      │ Supabase: Postgres (RLS forced) · Auth · Storage     │
                                      │ (private "receipts") · Realtime (RLS-filtered)        │

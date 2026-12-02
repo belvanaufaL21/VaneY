@@ -1,8 +1,9 @@
--- RLS & integrity tests for Vaney. Run with: supabase test db  (requires local Supabase + pgTAP)
+-- RLS & integrity tests for Vaney. Run with: supabase test db  (local stack or --linked).
+-- Dashboard variant with the same assertions: rls.dashboard.sql (executed on the VaneY project: 14/14).
 -- Two synthetic users; asserts that neither can read or write the other's financial data.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(14);
 
 insert into auth.users (id, email) values
   ('11111111-1111-1111-1111-111111111111', 'a@test.local'),
@@ -20,7 +21,11 @@ insert into public.transactions (id, user_id, period_id, type, title, amount, ca
 values ('aaaaaaaa-0000-0000-0000-000000000003', '11111111-1111-1111-1111-111111111111', 'aaaaaaaa-0000-0000-0000-000000000002',
         'expense', 'Kopi', 25000, 'aaaaaaaa-0000-0000-0000-000000000001', '2026-12-02T03:00:00Z', '2026-12-02');
 
+insert into public.notifications (id, user_id, dedupe_key, level, title, body)
+values ('aaaaaaaa-0000-0000-0000-000000000004', '11111111-1111-1111-1111-111111111111', 'k', 'info', 't', 'b');
+
 select is((select count(*)::int from public.transactions), 1, 'A sees own transaction');
+select is((select count(*)::int from public.notifications), 1, 'tables without period/category columns accept writes (check_refs fix)');
 
 select throws_ok(
   $$insert into public.financial_periods (id, user_id, year, month, starting_balance, spending_budget)
@@ -78,6 +83,13 @@ select is((select title from public.transactions where id = 'aaaaaaaa-0000-0000-
 reset role;
 set local role anon;
 select throws_ok($$select count(*) from public.transactions$$, '42501', null, 'anon has no table access');
+
+-- account deletion cascades through every table (regression for ON DELETE RESTRICT)
+reset role;
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}';
+select lives_ok($$select public.delete_my_account()$$, 'delete_my_account cascades');
+reset role;
 
 select * from finish();
 rollback;

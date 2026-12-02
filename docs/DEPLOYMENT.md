@@ -22,7 +22,7 @@
 1. Import the GitHub repo; the framework preset is Vite (settings are already in `vercel.json`).
 2. Environment variables (Production + Preview):
    - `VITE_SUPABASE_URL` = `https://<ref>.supabase.co`
-   - `VITE_SUPABASE_ANON_KEY` = the anon **public** key
+   - `VITE_SUPABASE_PUBLISHABLE_KEY` = the **publishable** key (`sb_publishable_…`). Never a secret key.
    - `VITE_ENABLE_GOOGLE_AUTH` = `true|false`
    - `VITE_ALLOW_LOCAL_MODE` = `false` for production
    - ⚠️ **Never** add the `service_role` key. Every `VITE_*` value is shipped to browsers.
@@ -38,7 +38,7 @@
 - [ ] Run the real-device checklist (TEST_CASES §Devices).
 
 ## 4. CI/CD
-`.github/workflows/ci.yml` runs lint → typecheck → unit/integration → build → e2e on every PR and push to `main`. Vercel's Git integration deploys previews per PR and production from `main`. Optionally set repo **variables** (not secrets — they're public anyway) `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` for CI builds.
+`.github/workflows/ci.yml` runs lint → typecheck → unit/integration → build → e2e on every PR and push to `main`. Vercel's Git integration deploys previews per PR and production from `main`. Optionally set repo **variables** (not secrets — they're public anyway) `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` for CI builds.
 
 ## 5. Rollback
 Vercel → Deployments → pick the previous deployment → "Promote to Production". Clients get the old service worker on the next visit and see the update prompt. Database migrations are additive; write a down-migration before any destructive change.

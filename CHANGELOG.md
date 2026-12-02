@@ -20,8 +20,11 @@ All notable changes to Vaney are documented here. Format: [Keep a Changelog](htt
 - Local-first sync engine: Dexie outbox, optimistic versioning, conflict resolution UI, duplicate-period merge, realtime nudges, exponential backoff.
 - Supabase migration: 12 tables, forced RLS, ownership triggers, version guard, private receipts bucket, `delete_my_account()` RPC.
 - Security headers and CSP (`vercel.json`), also applied by `vite preview`.
-- Tests: Vitest unit and integration (sync engine with an in-memory Supabase double), Testing Library components, Playwright journeys on emulated Android and Windows viewports, pgTAP RLS tests (written, not yet executed).
+- Tests: Vitest unit and integration (sync engine with an in-memory Supabase double), Testing Library components, Playwright journeys on emulated Android and Windows viewports, pgTAP RLS tests (14/14 on the real project), and a live backend suite (`npm run test:live`, 21 tests).
 - CI: GitHub Actions (lint, typecheck, tests, build, e2e).
+- Supabase **publishable keys** (`sb_publishable_…`) via `VITE_SUPABASE_PUBLISHABLE_KEY`; the legacy `VITE_SUPABASE_ANON_KEY` is still read as a fallback. Secret/service-role keys are refused at startup.
+- Migrations `20261202075713_fix_check_refs` and `20261202080232_index_foreign_keys`.
+- `docs/SUPABASE_SETUP.md`: dashboard configuration and email-auth UAT checklist.
 
 ### Fixed (found during QA)
 - OCR preprocessing turned sparse receipts (text under 2% of pixels) completely black, giving 0% confidence. The contrast stretch now falls back to the true min/max. Regression test added.
@@ -29,3 +32,10 @@ All notable changes to Vaney are documented here. Format: [Keep a Changelog](htt
 - Dashboard actions were truncated at 375px width, and the pixel font made "5" look like "S" in the hero balance. The layout changed and the balance now uses Inter.
 - Invalid `<a><button>` nesting was replaced by `PixelLinkButton`.
 - On mobile, the "siap digunakan offline" banner could permanently cover buttons on first visit. It now hides itself after 4 seconds.
+
+### Fixed (found during real-backend integration, 2026-12-02)
+- **P1:** the `vaney_check_refs` trigger read `NEW.period_id` / `NEW.category_id` on tables without those columns, so every write to `financial_periods`, `merchant_category_rules` and `notifications` failed with 42703. Periods could not sync at all. It now reads optional columns through `to_jsonb(NEW)`.
+- **P2:** sync classified `FOREIGN_OWNER` (a child pushed before its parent reached the server) and RLS violations as "session ended", which could sign the user out. They are now retried or marked failed.
+- Account deletion could fail because category references used `ON DELETE RESTRICT` during the cascade; they now use `NO ACTION`.
+- `vaney_check_refs` no longer runs as `SECURITY DEFINER`; `authenticated` lost default extras such as TRUNCATE (only select/insert/update/delete remain).
+- Two foreign keys without a covering index (performance advisor).

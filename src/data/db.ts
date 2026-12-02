@@ -36,8 +36,9 @@ export class VaneyDB extends Dexie {
   meta!: Table<MetaRow, string>;
   receipt_blobs!: Table<ReceiptBlob, string>;
 
-  constructor(public readonly userId: string) {
-    super(`vaney-${userId}`);
+  /** `dbName` defaults to `vaney-<userId>`; tests pass another name to simulate a second device of the same user. */
+  constructor(public readonly userId: string, dbName = `vaney-${userId}`) {
+    super(dbName);
     this.version(1).stores({
       profiles: 'id',
       financial_periods: 'id, [year+month], updated_at',
@@ -83,6 +84,11 @@ export function openUserDb(userId: string): VaneyDB {
   current?.close();
   current = new VaneyDB(userId);
   return current;
+}
+
+/** Test-only: make `db` the database the repository writes to (simulates switching between two devices). */
+export function activateDbForTesting(db: VaneyDB): void {
+  current = db;
 }
 
 export function getDb(): VaneyDB {

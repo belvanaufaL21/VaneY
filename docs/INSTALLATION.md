@@ -32,7 +32,7 @@ npm run dev                # http://localhost:5173 (Mode Lokal; no backend neede
 Connect a Supabase project (optional):
 ```bash
 cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
-# fill VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (public anon key only)
+# fill VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (sb_publishable_…, never a secret key)
 ```
 Apply `supabase/migrations` (see DEPLOYMENT.md §1) and restart `npm run dev`.
 

@@ -32,7 +32,7 @@ npm ci
 npm run dev          # http://localhost:5173 — runs in Mode Lokal until Supabase is configured
 ```
 
-To connect Supabase, copy `.env.example` to `.env.local` and fill in the **public** URL and anon key. Then apply `supabase/migrations/`. See [docs/INSTALLATION.md](docs/INSTALLATION.md).
+To connect Supabase, copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key (`VITE_SUPABASE_PUBLISHABLE_KEY`, `sb_publishable_…`). Then apply `supabase/migrations/`. See [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md).
 
 ## Scripts
 

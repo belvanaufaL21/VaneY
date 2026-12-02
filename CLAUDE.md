@@ -34,6 +34,9 @@ Vaney is a pixel-art personal finance PWA targeting **Android mobile and Windows
 - Respect reduced motion through `useMotionReduced()`.
 
 ## Where things are
-- Schema, RLS and storage: `supabase/migrations/`. RLS tests (pgTAP): `supabase/tests/rls.test.sql`.
+- Schema, RLS and storage: `supabase/migrations/` (applied to the VaneY project; see docs/SUPABASE_SETUP.md). RLS tests (pgTAP): `supabase/tests/rls.test.sql` (CLI) and `rls.dashboard.sql` (SQL Editor, auto-rolls back).
+- Supabase key: `VITE_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`); legacy `VITE_SUPABASE_ANON_KEY` is a fallback. `src/lib/supabaseKey.ts` refuses secret/service-role keys.
+- `npm run test:live`: real-backend suite (`tests/live`), needs anonymous sign-ins ON temporarily; deletes its users afterwards. Never part of `npm test`/CI.
+- PL/pgSQL triggers shared by several tables must read optional columns via `to_jsonb(NEW)`; `NEW.missing_column` fails at run time (42703).
 - Tests: `tests/unit`, `tests/integration` (sync engine against `tests/fixtures/fakeSupabase.ts`), `tests/e2e`.
 - Docs: `docs/`. Keep `docs/PROJECT_STATUS.md` and this file updated when behavior changes.

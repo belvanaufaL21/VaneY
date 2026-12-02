@@ -35,7 +35,7 @@ jobs:
           # Public, non-secret values only. Set them as GitHub repository variables if you want CI builds
           # to point at your Supabase project; never put the service-role key here.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
   e2e:
     runs-on: ubuntu-latest

@@ -120,7 +120,8 @@ create table public.category_budgets (
   id uuid primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
   period_id uuid not null references public.financial_periods (id) on delete cascade,
-  category_id uuid not null references public.categories (id) on delete restrict,
+  -- NO ACTION (checked at statement end) instead of RESTRICT so account deletion can cascade.
+  category_id uuid not null references public.categories (id),
   amount bigint not null check (amount between 0 and 1000000000000),
   version integer not null default 1 check (version >= 1),
   created_at timestamptz not null default now(),
@@ -188,7 +189,7 @@ create table public.transactions (
   type text not null check (type in ('income', 'expense', 'savings_allocation', 'savings_withdrawal')),
   title text not null check (char_length(btrim(title)) between 1 and 80),
   amount bigint not null check (amount between 1 and 1000000000000),
-  category_id uuid references public.categories (id) on delete restrict,
+  category_id uuid references public.categories (id),
   savings_goal_id uuid references public.savings_goals (id) on delete set null,
   occurred_at timestamptz not null,
   -- Asia/Jakarta calendar date, used for period grouping (WIB = UTC+7, no DST).
@@ -275,22 +276,23 @@ begin
     execute format('create policy %I on public.%I for insert to authenticated with check (user_id = (select auth.uid()))', t || '_insert_own', t);
     execute format('create policy %I on public.%I for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))', t || '_update_own', t);
     execute format('create policy %I on public.%I for delete to authenticated using (user_id = (select auth.uid()))', t || '_delete_own', t);
-    execute format('revoke all on public.%I from anon', t);
+    execute format('revoke all on public.%I from anon, authenticated', t);
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
   end loop;
 end $$;
 
 alter table public.achievements enable row level security;
 create policy achievements_read on public.achievements for select to authenticated using (true);
-revoke all on public.achievements from anon;
+revoke all on public.achievements from anon, authenticated;
 grant select on public.achievements to authenticated;
 
 -- Cross-row ownership checks: a user may only reference their own parent rows.
 -- (FKs alone would allow pointing at another user's period/category by guessing a UUID.)
+-- SECURITY INVOKER: it only needs to see the caller's own rows, which RLS already allows.
 create or replace function public.vaney_check_refs()
 returns trigger
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 declare

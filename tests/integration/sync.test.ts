@@ -237,7 +237,11 @@ describe('classifyError', () => {
     [{ message: 'VERSION_CONFLICT' }, 'conflict'],
     [{ code: '23505', message: 'dup' }, 'duplicate'],
     [{ code: '23503', message: 'fk' }, 'fk'],
-    [{ code: '42501', message: 'rls' }, 'auth'],
+    [{ code: '42501', message: 'permission denied for table transactions' }, 'auth'],
+    [{ code: 'PGRST303', message: 'JWT expired' }, 'auth'],
+    // Real Postgres errors seen in live testing must not look like a lost session:
+    [{ code: '42501', message: 'FOREIGN_OWNER' }, 'fk'],
+    [{ code: '42501', message: 'new row violates row-level security policy for table "categories"' }, 'validation'],
     [{ code: '23514', message: 'check' }, 'validation'],
     [{ message: 'Failed to fetch' }, 'network'],
   ] as const)('%o -> %s', (err, kind) => {
