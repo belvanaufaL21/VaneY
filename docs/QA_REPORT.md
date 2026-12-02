@@ -37,7 +37,7 @@ Breakdown of the 201 tests: domain (money, dates, calculations, thresholds, aler
 | Login page | ✅ email form (no Mode Lokal) |
 | Supabase reachability under production CSP | ✅ Auth and Realtime endpoints reached (unauthenticated probes answered by the server), 0 CSP violations |
 | Service worker / manifest | ✅ activated; standalone, 4 icons, `lang: id` |
-| Lighthouse 12.8.2 (Edge headless, `/login`) | Mobile: Performance 87 · Accessibility 100 · Best Practices 100 · SEO 91 (FCP/LCP 3.2 s, TBT 0, CLS 0). Desktop: 99 · 100 · 100 · 91 (LCP 0.7 s). SEO deduction = missing `robots.txt` (D-13, fixed; re-measure after the next deploy) |
+| Lighthouse 12.8.2 (Edge headless, `/login`) | Mobile: Performance 87 · Accessibility 100 · Best Practices 100 · SEO 91 (FCP/LCP 3.2 s, TBT 0, CLS 0). Desktop: 99 · 100 · 100 · 91 (LCP 0.7 s). SEO deduction was the missing `robots.txt` (D-13); after the fix deployed: **SEO 100, Best Practices 100** |
 | Sign-up / login / reset against production | ⏳ Owner UAT (SUPABASE_SETUP §7) |
 
 ## Defects found and fixed during QA
@@ -57,7 +57,7 @@ Breakdown of the 201 tests: domain (money, dates, calculations, thresholds, aler
 | D-11 | P3 | Realtime test flaked in the full run: Supabase reports SUBSCRIBED slightly before postgres_changes is active | Test waits 2 s after SUBSCRIBED. App impact: none (realtime only nudges; 60 s interval + visibility sync) | Live suite 2× green |
 
 | D-12 | P1 (config) | First production deploy had no `VITE_SUPABASE_*` variables, so the live app silently offered only Mode Lokal (device-only data) | Owner set the variables in Vercel and redeployed; DEPLOYMENT.md now stresses build-time inlining | Bundle scan + login page check |
-| D-13 | P3 | No `robots.txt`; the SPA rewrite served `index.html` there (Lighthouse SEO 91) | `public/robots.txt` | Re-run Lighthouse after deploy |
+| D-13 | P3 | No `robots.txt`; the SPA rewrite served `index.html` there (Lighthouse SEO 91) | `public/robots.txt` | Lighthouse SEO 100 on production |
 
 Observation (not a defect): the service worker serves precached `index.html` with the headers it was cached with. A headers-only deploy (for example a CSP tweak without code changes) reaches installed clients only after `index.html` changes. Documented in ARCHITECTURE.md.
 
