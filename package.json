@@ -5,7 +5,7 @@
   "description": "Vaney — Small coins, big dreams. Pixel-art personal finance PWA for Android & Windows.",
   "type": "module",
   "engines": {
-    "node": ">=20.19"
+    "node": "22.x"
   },
   "scripts": {
     "prepare-assets": "node scripts/generate-icons.mjs && node scripts/copy-tesseract.mjs",
