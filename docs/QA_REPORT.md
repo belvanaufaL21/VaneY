@@ -28,6 +28,18 @@ The live suite covers: anonymous sign-in for two users; device 1 seeds, creates 
 
 Breakdown of the 201 tests: domain (money, dates, calculations, thresholds, alerts, recap, savings), receipt parser and image preprocessing, categorizer, Zod validation, CSV exporter, sprite integrity (all icons, 4 mascot moods, chest, coin), components (StatusBadge, PixelProgressBar, MoneyInput), and 23 sync-engine integration tests against an in-memory Supabase double.
 
+## Production deployment (https://vaney.vercel.app, 2026-12-02)
+| Check | Result |
+|---|---|
+| Security headers | ✅ CSP, HSTS (2 years, includeSubDomains), X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy (`camera=(self)`), COOP, matching `vercel.json` |
+| SPA routes, manifest, `sw.js`, OCR assets under `/tesseract/` (worker, core, eng/ind data) | ✅ 200 with correct types |
+| Supabase config baked into the bundle | ✅ URL + publishable key present; no `sb_secret_` key (first deploy had **no env vars** and fell back to Mode Lokal; fixed by setting them in Vercel and redeploying, see D-12) |
+| Login page | ✅ email form (no Mode Lokal) |
+| Supabase reachability under production CSP | ✅ Auth and Realtime endpoints reached (unauthenticated probes answered by the server), 0 CSP violations |
+| Service worker / manifest | ✅ activated; standalone, 4 icons, `lang: id` |
+| Lighthouse 12.8.2 (Edge headless, `/login`) | Mobile: Performance 87 · Accessibility 100 · Best Practices 100 · SEO 91 (FCP/LCP 3.2 s, TBT 0, CLS 0). Desktop: 99 · 100 · 100 · 91 (LCP 0.7 s). SEO deduction = missing `robots.txt` (D-13, fixed; re-measure after the next deploy) |
+| Sign-up / login / reset against production | ⏳ Owner UAT (SUPABASE_SETUP §7) |
+
 ## Defects found and fixed during QA
 | ID | Severity | Defect | Fix | Regression test |
 |---|---|---|---|---|
@@ -43,6 +55,9 @@ Breakdown of the 201 tests: domain (money, dates, calculations, thresholds, aler
 | D-09 | P2 | Account deletion could fail: `ON DELETE RESTRICT` on category references fires mid-cascade | `NO ACTION` (checked at statement end); found in pre-apply review | pgTAP #14, live cleanup |
 | D-10 | P3 | `vaney_check_refs` was SECURITY DEFINER without need; `authenticated` kept default extras (TRUNCATE etc.) | SECURITY INVOKER; revoke all then grant S/I/U/D | Schema inventory |
 | D-11 | P3 | Realtime test flaked in the full run: Supabase reports SUBSCRIBED slightly before postgres_changes is active | Test waits 2 s after SUBSCRIBED. App impact: none (realtime only nudges; 60 s interval + visibility sync) | Live suite 2× green |
+
+| D-12 | P1 (config) | First production deploy had no `VITE_SUPABASE_*` variables, so the live app silently offered only Mode Lokal (device-only data) | Owner set the variables in Vercel and redeployed; DEPLOYMENT.md now stresses build-time inlining | Bundle scan + login page check |
+| D-13 | P3 | No `robots.txt`; the SPA rewrite served `index.html` there (Lighthouse SEO 91) | `public/robots.txt` | Re-run Lighthouse after deploy |
 
 Observation (not a defect): the service worker serves precached `index.html` with the headers it was cached with. A headers-only deploy (for example a CSP tweak without code changes) reaches installed clients only after `index.html` changes. Documented in ARCHITECTURE.md.
 

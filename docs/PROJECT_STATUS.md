@@ -1,6 +1,6 @@
 # Project Status
 
-**As of 2026-12-02 · v1.0.0 · Status: BACKEND INTEGRATED AND VERIFIED · NOT DEPLOYED**
+**As of 2026-12-02 · v1.0.0 · Status: DEPLOYED to https://vaney.vercel.app (production) · email-auth UAT and real-device checks pending**
 
 | Area | State |
 |---|---|
@@ -8,7 +8,7 @@
 | Lint / typecheck / 207 unit+integration tests / build / 12 e2e | ✅ Passing locally (see QA_REPORT) |
 | Supabase schema + RLS + storage | ✅ Applied to project VaneY (3 migrations) · ✅ pgTAP 14/14 · ✅ advisors reviewed |
 | Live sync with Supabase | ✅ `npm run test:live` 21/21 (2 runs): auth, CRUD, offline/conflict/tombstone/duplicate-month sync, realtime, RLS, storage · ⏳ email-auth UAT pending |
-| Vercel deployment | ⛔ Not deployed: no credentials or authorization. `vercel.json` ready |
+| Vercel deployment | ✅ https://vaney.vercel.app, deployed by the owner from GitHub `main`; env vars set; headers/CSP, Supabase connectivity, service worker and Lighthouse verified (QA_REPORT) |
 | CI | ✅ Workflow written · ⏳ First run triggered by the initial push; result not yet checked here (no `gh` CLI) |
 | Real Android install | ⏳ **Pending verification** |
 | Real Windows install | ⏳ **Pending verification** |
@@ -23,7 +23,7 @@
 ## Next engineering steps
 - Lazy-load the dashboard donut (≈141 kB gzip off the first load).
 - Record the init migration in history before using the CLI: `npx supabase migration repair --status applied 20261202000000`.
-- Lighthouse on the deployed URL.
+- Improve mobile FCP/LCP (3.2 s on Lighthouse's slow-4G emulation): lazy-load the dashboard charts chunk.
 - Measure OCR on 20 real Indonesian receipts (Indomaret, Alfamart, restaurants) and tune the parser.
 
 ## Change log pointer

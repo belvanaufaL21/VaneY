@@ -32,7 +32,7 @@ Check it worked: Dashboard → **Table Editor** lists 12 tables, each showing "R
 Dashboard → **Authentication**:
 1. **Sign In / Providers → Email**: enabled. Keep **Confirm email** ON for production.
 2. **URL Configuration**:
-   - **Site URL**: `http://localhost:5173` for now. Change it to the Vercel URL after deployment.
+   - **Site URL**: `https://vaney.vercel.app` (set by the owner after deployment).
    - **Redirect URLs**: add `http://localhost:5173/**` and `http://localhost:4173/**`. Add `https://<your-vercel-domain>/**` later.
 3. **Emails** (optional): translate the confirmation and reset templates to Bahasa Indonesia.
 4. **Google** (optional): enable the provider with a Google OAuth client, then set `VITE_ENABLE_GOOGLE_AUTH=true`.
@@ -55,7 +55,7 @@ The migration adds the Vaney tables to the `supabase_realtime` publication. Real
 `npm run test:live` creates two throwaway anonymous users, exercises sync from two simulated devices of the same user, cross-user RLS, the version guard, duplicate months, the Jakarta date rule, private storage and realtime. It then deletes both users and their rows with `delete_my_account()`.
 
 ## 7. Manual UAT: real email authentication
-Do this on `npm run dev` (http://localhost:5173) in Microsoft Edge on Windows, and once on Chrome on an Android phone if available, using **your own** email address. Turn anonymous sign-ins OFF first. Record each result in QA_REPORT.
+Do this on **https://vaney.vercel.app** (confirmation/reset links point there) in Microsoft Edge on Windows, and once on Chrome on an Android phone if available, using **your own** email address. Turn anonymous sign-ins OFF first. Record each result in QA_REPORT.
 
 | # | Step | Expected |
 |---|---|---|

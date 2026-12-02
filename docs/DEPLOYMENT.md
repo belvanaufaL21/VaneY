@@ -23,6 +23,8 @@
 2. Environment variables (Production + Preview):
    - `VITE_SUPABASE_URL` = `https://<ref>.supabase.co`
    - `VITE_SUPABASE_PUBLISHABLE_KEY` = the **publishable** key (`sb_publishable_…`). Never a secret key.
+   - `VITE_ALLOW_LOCAL_MODE` = `false`
+   - Vite inlines `VITE_*` values **at build time**: after adding or changing them, **Redeploy**. A build without them silently runs in Mode Lokal (check that `/login` shows the email form).
    - `VITE_ENABLE_GOOGLE_AUTH` = `true|false`
    - `VITE_ALLOW_LOCAL_MODE` = `false` for production
    - ⚠️ **Never** add the `service_role` key. Every `VITE_*` value is shipped to browsers.

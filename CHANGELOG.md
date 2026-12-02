@@ -33,9 +33,13 @@ All notable changes to Vaney are documented here. Format: [Keep a Changelog](htt
 - Invalid `<a><button>` nesting was replaced by `PixelLinkButton`.
 - On mobile, the "siap digunakan offline" banner could permanently cover buttons on first visit. It now hides itself after 4 seconds.
 
+### Deployed
+- Production: https://vaney.vercel.app (Vercel, from GitHub `main`, Node 22.x).
+
 ### Fixed (found during real-backend integration, 2026-12-02)
 - **P1:** the `vaney_check_refs` trigger read `NEW.period_id` / `NEW.category_id` on tables without those columns, so every write to `financial_periods`, `merchant_category_rules` and `notifications` failed with 42703. Periods could not sync at all. It now reads optional columns through `to_jsonb(NEW)`.
 - **P2:** sync classified `FOREIGN_OWNER` (a child pushed before its parent reached the server) and RLS violations as "session ended", which could sign the user out. They are now retried or marked failed.
 - Account deletion could fail because category references used `ON DELETE RESTRICT` during the cascade; they now use `NO ACTION`.
 - `vaney_check_refs` no longer runs as `SECURITY DEFINER`; `authenticated` lost default extras such as TRUNCATE (only select/insert/update/delete remain).
 - Two foreign keys without a covering index (performance advisor).
+- Missing `robots.txt` (the SPA rewrite served `index.html`), found by Lighthouse on the deployed site.
