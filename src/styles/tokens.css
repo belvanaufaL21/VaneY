@@ -1,0 +1,44 @@
+/*
+ * Vaney semantic design tokens (RGB triplets for Tailwind alpha support).
+ * Brand: Forest Black #182820 · Moss Green #395443 · Soft Green #A8CB83
+ *        Coin Gold #F4D17A · Warm Cream #F6EFDA · Warning Red #D97070
+ * Contrast: ink on bg/surface ≥ 7:1 in both themes; muted ink ≥ 4.5:1.
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: 246 239 218; /* warm cream */
+  --surface: 255 251 238;
+  --surface-2: 236 226 196;
+  --border: 24 40 32; /* forest */
+  --shadow: 57 84 67; /* moss */
+  --ink: 24 40 32;
+  --ink-muted: 74 90 78;
+  --action: 57 84 67; /* moss */
+  --action-ink: 246 239 218;
+  --accent: 244 209 122; /* coin gold */
+  --success: 63 122 70;
+  --warning: 176 120 20;
+  --danger: 180 72 72; /* darker red for text contrast on cream */
+  --danger-ink: 255 255 255;
+  --focus: 214 160 40;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: 18 30 24;
+  --surface: 28 44 35;
+  --surface-2: 38 58 47;
+  --border: 168 203 131; /* soft green */
+  --shadow: 6 12 9;
+  --ink: 246 239 218;
+  --ink-muted: 190 200 180;
+  --action: 168 203 131;
+  --action-ink: 24 40 32;
+  --accent: 244 209 122;
+  --success: 168 203 131;
+  --warning: 244 209 122;
+  --danger: 230 138 138;
+  --danger-ink: 24 40 32;
+  --focus: 244 209 122;
+}

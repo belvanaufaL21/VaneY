@@ -1,0 +1,89 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/pixelify-sans/500.css';
+@import '@fontsource/pixelify-sans/700.css';
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: #f4d17a;
+    color: #182820;
+  }
+}
+
+@layer components {
+  /*
+   * Stepped "pixel" frame: four offset box-shadows draw a 3px border with notched (stepped)
+   * corners, plus a hard offset drop shadow. Pure CSS, no images, content never clipped.
+   */
+  .pixel-box {
+    --pb: rgb(var(--border));
+    --ps: rgb(var(--shadow));
+    background: rgb(var(--surface));
+    box-shadow: 0 -3px 0 0 var(--pb), 0 3px 0 0 var(--pb), -3px 0 0 0 var(--pb), 3px 0 0 0 var(--pb), 6px 6px 0 0 var(--ps);
+  }
+  .pixel-box-flat {
+    --pb: rgb(var(--border));
+    box-shadow: 0 -3px 0 0 var(--pb), 0 3px 0 0 var(--pb), -3px 0 0 0 var(--pb), 3px 0 0 0 var(--pb);
+  }
+  .pixel-box-thin {
+    --pb: rgb(var(--border));
+    box-shadow: 0 -2px 0 0 var(--pb), 0 2px 0 0 var(--pb), -2px 0 0 0 var(--pb), 2px 0 0 0 var(--pb);
+  }
+  .pixel-render {
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+  }
+  .font-pixel {
+    letter-spacing: 0.02em;
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .checker {
+    background-image: linear-gradient(45deg, rgb(var(--surface-2)) 25%, transparent 25%),
+      linear-gradient(-45deg, rgb(var(--surface-2)) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgb(var(--surface-2)) 75%),
+      linear-gradient(-45deg, transparent 75%, rgb(var(--surface-2)) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+[data-motion='reduced'] *, [data-motion='reduced'] *::before, [data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
