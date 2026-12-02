@@ -131,31 +131,81 @@ export const PixelButton = forwardRef<HTMLButtonElement, PixelButtonProps>(funct
 const TILE_TONE = { lavender: 'bg-lavender', mint: 'bg-mint', butter: 'bg-butter', peach: 'bg-peach', pink: 'bg-pink', baby: 'bg-baby', coral: 'bg-coral' } as const;
 export type TileTone = keyof typeof TILE_TONE;
 
+// ───────────────────────── Icon-only action key ─────────────────────────
+
+type KeyTone = 'primary' | 'neutral' | TileTone;
+const KEY_SIZE = { sm: 'h-9 w-9 rounded-xl', md: 'h-12 w-12 rounded-2xl', lg: 'h-14 w-14 rounded-2xl' };
+const KEY_ICON = { sm: 14, md: 18, lg: 22 };
+const KEY_PRIMARY = 'border border-primary-strong/25 bg-primary text-action-ink shadow-key hover:-translate-y-px hover:bg-primary-hover hover:shadow-key-hover active:translate-y-[3px] active:shadow-none';
+const KEY_NEUTRAL = 'border border-border bg-raised text-ink shadow-key-soft hover:-translate-y-px hover:border-primary hover:text-primary-strong active:translate-y-[2px] active:shadow-none';
+const KEY_PASTEL = 'on-pastel border border-charcoal/10 shadow-tile hover:-translate-y-0.5 hover:shadow-tile-hover active:translate-y-[2px] active:shadow-none';
+const TOOLTIP_SIDE = {
+  top: 'bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0',
+  bottom: 'top-full left-1/2 mt-2 -translate-x-1/2 -translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0',
+  right: 'left-full top-1/2 ml-3 -translate-y-1/2 -translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0',
+};
+
 /**
- * A pastel "pixel key" for secondary quick actions (Scan Struk, Laporan, Tabung, Ambil).
- * The accessible name is the label only; the hint is decorative.
+ * Icon-only pixel key for quick actions and toolbars. The label is the accessible name and
+ * appears as a tooltip on hover/keyboard focus (with an optional shortcut). Form submits and
+ * confirmations keep text labels (PixelButton) — an icon alone is too ambiguous there.
  */
-export function ActionTile({ icon, label, hint, tone = 'lavender', to, onClick, className, title }: { icon: string; label: string; hint?: string; tone?: TileTone; to?: string; onClick?: () => void; className?: string; title?: string }) {
+export function ActionKey({
+  icon, label, tone = 'primary', size = 'md', to, onClick, className, shortcut, tooltip = 'top', mirror, loading, disabled,
+}: {
+  icon: string; label: string; tone?: KeyTone; size?: 'sm' | 'md' | 'lg'; to?: string; onClick?: () => void; className?: string;
+  shortcut?: string; tooltip?: keyof typeof TOOLTIP_SIDE | false; mirror?: boolean; loading?: boolean; disabled?: boolean;
+}) {
   const cls = cn(
-    'on-pastel group relative flex min-h-[52px] min-w-0 select-none items-center gap-2.5 rounded-2xl border border-charcoal/10 py-2 pl-2 pr-3.5 text-left',
-    'shadow-tile transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-tile-hover active:translate-y-[2px] active:shadow-none active:duration-75',
-    TILE_TONE[tone],
+    'group relative inline-flex shrink-0 select-none items-center justify-center',
+    'transition-[transform,box-shadow,background-color,border-color,color] duration-150 ease-out active:duration-75',
+    'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0',
+    KEY_SIZE[size],
+    tone === 'primary' ? KEY_PRIMARY : tone === 'neutral' ? KEY_NEUTRAL : cn(KEY_PASTEL, TILE_TONE[tone]),
     className,
   );
   const inner = (
     <>
-      <span aria-hidden className="pixel-corners-sm flex h-9 w-9 shrink-0 items-center justify-center bg-white/70 transition-transform duration-200 ease-spring group-hover:-rotate-6 group-hover:scale-110">
-        <PixelIcon name={icon} size={16} />
-      </span>
-      <span className="min-w-0">
-        <span className="block truncate text-[15px] font-semibold leading-tight">{label}</span>
-        {hint ? <span aria-hidden className="block truncate text-xs leading-tight opacity-80">{hint}</span> : null}
-      </span>
+      {tone === 'primary' && size !== 'sm' ? (
+        <span aria-hidden className="pointer-events-none absolute left-1.5 top-[5px] flex gap-[2px]">
+          <span className="h-[3px] w-2 bg-white/70" />
+          <span className="h-[3px] w-[3px] bg-white/70" />
+        </span>
+      ) : null}
+      {loading ? (
+        <PixelSpinner size={KEY_ICON[size]} />
+      ) : (
+        <span aria-hidden className={cn('inline-flex transition-transform duration-200 ease-spring group-hover:scale-110', tone === 'primary' ? 'group-hover:rotate-90' : 'group-hover:-rotate-6')}>
+          <span className={cn('inline-flex', mirror && '-scale-x-100')}><PixelIcon name={icon} size={KEY_ICON[size]} /></span>
+        </span>
+      )}
+      {tooltip ? (
+        <span
+          aria-hidden
+          className={cn(
+            'pointer-events-none absolute z-50 flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-charcoal px-2.5 py-1 text-xs font-medium text-white opacity-0 ring-1 ring-white/10 shadow-card',
+            'transition-[opacity,transform] duration-150 group-hover:opacity-100 group-focus-visible:opacity-100',
+            TOOLTIP_SIDE[tooltip],
+          )}
+        >
+          {label}
+          {shortcut ? <span className="rounded bg-white/20 px-1 text-[10px] font-bold">{shortcut}</span> : null}
+        </span>
+      ) : null}
     </>
   );
-  if (to) return <Link to={to} className={cls} title={title}>{inner}</Link>;
+  if (to) {
+    return <Link to={to} className={cls} aria-label={label}>{inner}</Link>;
+  }
   return (
-    <button type="button" className={cls} title={title} onClick={() => { playSfx('click'); onClick?.(); }}>
+    <button
+      type="button"
+      className={cls}
+      aria-label={label}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      onClick={() => { playSfx('click'); onClick?.(); }}
+    >
       {inner}
     </button>
   );
@@ -524,7 +574,7 @@ export function PixelTooltip({ label, children }: { label: string; children: Rea
       {children}
       <span
         role="tooltip"
-        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-medium text-bg opacity-0 shadow-card transition-[opacity,transform] duration-150 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
+        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-charcoal px-2.5 py-1 text-xs font-medium text-white opacity-0 ring-1 ring-white/10 shadow-card transition-[opacity,transform] duration-150 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
       >
         {label}
       </span>

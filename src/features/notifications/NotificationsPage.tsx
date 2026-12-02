@@ -1,6 +1,6 @@
 import { useNotifications } from '@/data/hooks';
 import { updateRecord } from '@/data/repo';
-import { PixelButton, PixelCard, PixelEmptyState, PixelIcon, PixelSkeleton } from '@/components/pixel';
+import { ActionKey, PixelCard, PixelEmptyState, PixelIcon, PixelSkeleton } from '@/components/pixel';
 import { formatDateId, jakartaTimeString, toJakartaDate } from '@/domain/finance/dates';
 import { cn } from '@/lib/cn';
 
@@ -13,9 +13,7 @@ export function NotificationsPage() {
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Notifikasi</h1>
         {unread.length ? (
-          <PixelButton size="sm" variant="secondary" icon="check" onClick={async () => { const t = new Date().toISOString(); for (const n of unread) await updateRecord('notifications', n.id, { read_at: t }); }}>
-            Tandai semua dibaca
-          </PixelButton>
+          <ActionKey tone="neutral" icon="check" label="Tandai semua dibaca" tooltip="bottom" onClick={async () => { const t = new Date().toISOString(); for (const n of unread) await updateRecord('notifications', n.id, { read_at: t }); }} />
         ) : null}
       </div>
       <PixelCard>

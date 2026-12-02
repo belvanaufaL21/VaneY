@@ -4,7 +4,7 @@ import { useActivePeriod, useAllTransactions, useBudgets, useCategoryLookup, use
 import { spendingByCategory, summarizePeriod } from '@/domain/finance/calculations';
 import { formatRupiah } from '@/domain/finance/money';
 import { periodLabel } from '@/domain/finance/dates';
-import { PixelButton, PixelLinkButton, PixelCard, PixelEmptyState, PixelIcon, PixelProgressBar, PixelSkeleton, StatusBadge } from '@/components/pixel';
+import { ActionKey, PixelLinkButton, PixelCard, PixelEmptyState, PixelIcon, PixelProgressBar, PixelSkeleton, StatusBadge } from '@/components/pixel';
 import { BudgetWarningCard, StatTile } from '@/components/finance';
 import { useActiveAlerts } from './useAlertWatcher';
 import { useUiStore } from '@/stores/uiStore';
@@ -35,8 +35,8 @@ export function BudgetPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Budget · {periodLabel(period.year, period.month)}</h1>
         <div className="flex gap-2">
-          <PixelLinkButton to={`/periods/${period.id}/edit`} variant="surface" icon="edit">Ubah rencana</PixelLinkButton>
-          <PixelLinkButton to="/periods/new" variant="primary" icon="plus">Periode baru</PixelLinkButton>
+          <ActionKey tone="neutral" icon="edit" label="Ubah rencana" to={`/periods/${period.id}/edit`} />
+          <ActionKey icon="calendar" label="Periode baru" to="/periods/new" />
         </div>
       </div>
 
@@ -91,10 +91,10 @@ export function BudgetPage() {
                   <p className="font-semibold">{periodLabel(p.year, p.month)} {p.id === period.id ? <span className="text-xs text-ink-muted">(dipilih)</span> : null}</p>
                   {s ? <p className="text-xs tabular text-ink-muted">Keluar {formatRupiah(s.expense, { hidden })} / {formatRupiah(p.spending_budget, { hidden })} · saldo {formatRupiah(s.availableBalance, { hidden })}</p> : null}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
                   {s ? <StatusBadge status={s.budgetStatus} /> : null}
-                  <PixelButton size="sm" variant="secondary" onClick={() => setSelected(p.id)}>Buka</PixelButton>
-                  <PixelLinkButton to={`/recap/${p.id}`} size="sm" variant="secondary">Rekap</PixelLinkButton>
+                  <ActionKey size="sm" tone="neutral" icon="eye" label="Buka periode" onClick={() => setSelected(p.id)} />
+                  <ActionKey size="sm" tone="neutral" icon="trophy" label="Rekap" to={`/recap/${p.id}`} />
                 </div>
               </li>
             );

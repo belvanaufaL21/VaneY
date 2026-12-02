@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { TransactionType } from '@/types/models';
 import { useActivePeriod, useAllTransactions, useCategories, useCategoryLookup, useOutbox } from '@/data/hooks';
-import { PixelButton, PixelCard, PixelEmptyState, PixelIcon, PixelInput, PixelSelect, PixelSkeleton } from '@/components/pixel';
+import { ActionKey, PixelButton, PixelCard, PixelEmptyState, PixelIcon, PixelInput, PixelSelect, PixelSkeleton } from '@/components/pixel';
 import { TransactionCard, TX_TYPE_LABEL } from '@/components/finance';
 import { useUiStore } from '@/stores/uiStore';
 import { formatDateId, periodLabel } from '@/domain/finance/dates';
@@ -81,7 +81,7 @@ export function TransactionsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Transaksi</h1>
-        <PixelButton variant="primary" icon="plus" onClick={() => openQuickAdd('expense')}>Tambah</PixelButton>
+        <ActionKey icon="plus" label="Tambah transaksi" shortcut="N" onClick={() => openQuickAdd('expense')} />
       </div>
 
       <PixelCard>

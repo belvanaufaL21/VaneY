@@ -3,7 +3,7 @@ import { useActivePeriod, useAllTransactions, useBudgets, useCategories, useCate
 import { averageDailySpending, computeTotals, spendingByCategory, summarizePeriod } from '@/domain/finance/calculations';
 import { addDays, daysInMonth, formatDateId, periodBounds, periodLabel, prevMonth, weekStart } from '@/domain/finance/dates';
 import { formatRupiah } from '@/domain/finance/money';
-import { PixelButton, PixelLinkButton, PixelCard, PixelEmptyState, PixelIcon, PixelProgressBar, PixelSelect, PixelSkeleton, StatusBadge } from '@/components/pixel';
+import { ActionKey, PixelCard, PixelEmptyState, PixelIcon, PixelProgressBar, PixelSelect, PixelSkeleton, StatusBadge } from '@/components/pixel';
 import { StatTile } from '@/components/finance';
 import { CategoryDonut, IncomeExpenseBars, SpendingPaceLine } from './charts';
 import { useToday } from '@/hooks/useToday';
@@ -87,9 +87,9 @@ export function ReportsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Laporan</h1>
         <div className="flex flex-wrap gap-2">
-          <PixelButton size="sm" variant="surface" icon="download" onClick={() => void exportCsv(txs ?? [], lookup, `vaney-${period.year}-${String(period.month).padStart(2, '0')}.csv`)}>CSV</PixelButton>
-          <PixelButton size="sm" variant="surface" icon="download" onClick={() => void exportJsonBackup()}>Backup JSON</PixelButton>
-          <PixelLinkButton to={`/recap/${period.id}`} size="sm" variant="primary" icon="trophy">Rekap bulanan</PixelLinkButton>
+          <ActionKey tone="neutral" icon="download" label="Ekspor CSV" onClick={() => void exportCsv(txs ?? [], lookup, `vaney-${period.year}-${String(period.month).padStart(2, '0')}.csv`)} />
+          <ActionKey tone="neutral" icon="shield" label="Backup JSON" onClick={() => void exportJsonBackup()} />
+          <ActionKey icon="trophy" label="Rekap bulanan" to={`/recap/${period.id}`} />
         </div>
       </div>
 

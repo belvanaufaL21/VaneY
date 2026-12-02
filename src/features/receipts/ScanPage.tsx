@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { PixelBadge, PixelButton, PixelCard, PixelIcon } from '@/components/pixel';
+import { ActionKey, PixelBadge, PixelButton, PixelCard, PixelIcon } from '@/components/pixel';
 import { Mascot } from '@/components/finance';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import { useAfterSave } from '@/features/transactions/useAfterSave';
@@ -196,8 +196,8 @@ export function ScanPage() {
             {stage === 'adjust' ? (
               <div className="mt-4 space-y-3">
                 <div className="flex flex-wrap gap-2">
-                  <PixelButton size="sm" variant="surface" icon="rotate" onClick={() => setRotation((r) => r - 90)}>Putar kiri</PixelButton>
-                  <PixelButton size="sm" variant="surface" icon="rotate" onClick={() => setRotation((r) => r + 90)}>Putar kanan</PixelButton>
+                  <ActionKey size="sm" tone="neutral" icon="rotate" mirror label="Putar kiri" onClick={() => setRotation((r) => r - 90)} />
+                  <ActionKey size="sm" tone="neutral" icon="rotate" label="Putar kanan" onClick={() => setRotation((r) => r + 90)} />
                 </div>
                 <fieldset className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                   <legend className="mb-1 flex items-center gap-1 font-semibold"><PixelIcon name="crop" size={12} /> Potong tepi</legend>

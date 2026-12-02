@@ -14,6 +14,23 @@
 | CSP + on-device OCR (manual, TC-SEC-01) | `npm run preview` + browser | ✅ 0 CSP violations; synthetic receipt read in ~3–4 s, 94% confidence, total Rp36.300 correct (SUBTOTAL/TUNAI/KEMBALI ignored), amount/date/time/merchant pre-filled, nothing auto-saved |
 | Secrets in bundle (TC-SEC-02) | grep `dist` for `sb_secret_…` keys | ✅ none (only the public publishable key and the prefix check in code) |
 
+## Icon-only action keys and collapsible sidebar (2026-12-03, local only)
+| Check | Result |
+|---|---|
+| `npm run check` | 0 lint problems, 0 type errors, **299 / 299** tests (3 new icon tests) |
+| `npm run test:e2e` | **12 / 12** |
+| `npm run screenshots` | Regenerated |
+
+**Interactive check:** built-in browser, Mode Lokal, 1366×768 and 375×812, light and dark.
+- Collapse and expand through the toggle and through the **[** key.
+- The rail shows a tooltip on hover.
+- The scan and withdraw key tooltips work.
+- No console errors.
+
+**Defect found and fixed:** tooltips on pastel keys were dark-on-dark in dark mode, because `.on-pastel` re-points `--ink`. Tooltips now use fixed charcoal with white text.
+
+**Not executed:** real devices; a screen reader pass (labels were checked through the code and the accessibility names only).
+
 ## Sidebar and action-button refresh (2026-12-03, local only)
 - `npm run check`: 0 lint problems, 0 type errors, 296 / 296 tests.
 - `npm run test:e2e`: 12 / 12.

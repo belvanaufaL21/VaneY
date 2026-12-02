@@ -11,7 +11,7 @@ import { useSyncStore } from '@/stores/syncStore';
 import { getEngine, retryFailedSync, syncNow } from '@/data/syncController';
 import { categorySchema } from '@/domain/validation';
 import { CATEGORY_COLOR_CHOICES, CATEGORY_ICON_CHOICES } from '@/domain/categories/defaults';
-import { CategoryChip, PixelAvatar, PixelBadge, PixelButton, PixelCard, PixelDialog, PixelIcon, PixelInput, PixelModal, PixelSelect, PixelSkeleton } from '@/components/pixel';
+import { ActionKey, CategoryChip, PixelAvatar, PixelBadge, PixelButton, PixelCard, PixelDialog, PixelIcon, PixelInput, PixelModal, PixelSelect, PixelSkeleton } from '@/components/pixel';
 import { exportCsv, exportJsonBackup } from './exporters';
 import { detectPlatform, usePwaInstall } from '@/hooks/usePwa';
 import { formatDateId, jakartaTimeString, toJakartaDate } from '@/domain/finance/dates';
@@ -170,14 +170,14 @@ export function CategoriesPage() {
   const usage = new Map<string, number>();
   for (const t of txs ?? []) if (t.category_id) usage.set(t.category_id, (usage.get(t.category_id) ?? 0) + 1);
   const section = (kind: 'expense' | 'income', title: string) => (
-    <PixelCard title={title} icon={kind === 'expense' ? 'minus' : 'plus'} action={<PixelButton size="sm" icon="plus" onClick={() => setEditing(kind === 'expense' ? 'new-expense' : 'new-income')}>Baru</PixelButton>}>
+    <PixelCard title={title} icon={kind === 'expense' ? 'minus' : 'plus'} action={<ActionKey size="sm" icon="plus" label={kind === 'expense' ? 'Kategori pengeluaran baru' : 'Kategori pemasukan baru'} onClick={() => setEditing(kind === 'expense' ? 'new-expense' : 'new-income')} />}>
       <ul className="divide-y divide-border/25">
         {categories.filter((c) => c.kind === kind).map((c) => (
           <li key={c.id} className="flex items-center justify-between gap-2 py-2">
             <CategoryChip name={c.name} icon={c.icon} color={c.color} archived={c.archived} />
             <span className="flex items-center gap-2">
               <span className="text-xs text-ink-muted">{usage.get(c.id) ?? 0} trx</span>
-              <PixelButton size="sm" variant="secondary" onClick={() => setEditing(c)}>Ubah</PixelButton>
+              <ActionKey size="sm" tone="neutral" icon="edit" label={`Ubah ${c.name}`} onClick={() => setEditing(c)} />
             </span>
           </li>
         ))}

@@ -20,6 +20,9 @@ interface UiState {
   quickAddOpen: boolean;
   quickAddType: 'income' | 'expense' | 'savings_allocation' | 'savings_withdrawal';
   editingTxId: string | null;
+  /** Desktop sidebar collapsed to an icon rail (remembered per device). */
+  sidebarCollapsed: boolean;
+  toggleSidebar: () => void;
   setSelectedPeriod: (id: string | null) => void;
   toast: (t: Omit<Toast, 'id'>) => void;
   dismissToast: (id: number) => void;
@@ -42,6 +45,8 @@ export const useUiStore = create<UiState>()(
       quickAddOpen: false,
       quickAddType: 'expense',
       editingTxId: null,
+      sidebarCollapsed: false,
+      toggleSidebar: () => set({ sidebarCollapsed: !get().sidebarCollapsed }),
       setSelectedPeriod: (id) => set({ selectedPeriodId: id }),
       toast: (t) => {
         const id = ++toastId;
@@ -55,6 +60,6 @@ export const useUiStore = create<UiState>()(
       openQuickAdd: (type = 'expense', editingTxId = null) => set({ quickAddOpen: true, quickAddType: type, editingTxId }),
       closeQuickAdd: () => set({ quickAddOpen: false, editingTxId: null }),
     }),
-    { name: 'vaney-ui', partialize: (s) => ({ selectedPeriodId: s.selectedPeriodId }) },
+    { name: 'vaney-ui', partialize: (s) => ({ selectedPeriodId: s.selectedPeriodId, sidebarCollapsed: s.sidebarCollapsed }) },
   ),
 );

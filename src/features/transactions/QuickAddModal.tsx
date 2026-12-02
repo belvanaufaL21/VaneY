@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
-import { PixelButton, PixelDialog, PixelModal } from '@/components/pixel';
+import { ActionKey, PixelButton, PixelDialog, PixelModal } from '@/components/pixel';
 import { useUiStore } from '@/stores/uiStore';
 import { peekDb } from '@/data/db';
 import { deleteRecord } from '@/data/repo';
@@ -30,9 +30,7 @@ export function QuickAddModal() {
       <PixelModal open={open && !confirmDelete} onClose={close} title={editingId ? 'Detail Transaksi' : 'Tambah Transaksi'}>
         {!editingId ? (
           <div className="mb-4 flex">
-            <PixelButton variant="surface" size="sm" icon="camera" onClick={() => { close(); navigate('/scan'); }}>
-              Scan struk
-            </PixelButton>
+            <ActionKey tone="baby" icon="camera" label="Scan struk" tooltip="right" onClick={() => { close(); navigate('/scan'); }} />
           </div>
         ) : existing ? (
           <div className="mb-4 space-y-2 bg-surface-2 p-3 text-xs text-ink-muted">

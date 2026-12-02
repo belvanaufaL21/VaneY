@@ -33,7 +33,18 @@ All notable changes to VaneY are documented here. Format: [Keep a Changelog](htt
 - Invalid `<a><button>` nesting was replaced by `PixelLinkButton`.
 - On mobile, the "siap digunakan offline" banner could permanently cover buttons on first visit. It now hides itself after 4 seconds.
 
-### Changed: sidebar and action buttons (2026-12-03, not yet deployed)
+### Changed: icon-only actions and collapsible sidebar (2026-12-03, not yet deployed)
+- **Icon-only `ActionKey`.** Quick actions and toolbar buttons are now icon-only pixel keys, each with a tooltip and an accessible label:
+  - Tambah, Scan, Laporan, Tabung, Ambil
+  - Ubah rencana, Periode baru, CSV, Backup, Rekap
+  - Target baru, category edit, rotate, mark-all-read
+- **Kept text:** forms, confirmations and empty-state first actions.
+- **New pixel icons:** archive, panel-open, panel-close.
+- **Collapsible desktop sidebar:** an icon rail with tooltips. Toggle it with the button or the **[** key; the choice is remembered per device.
+- **Tooltips:** fixed charcoal with white text, so they stay readable on pastel keys in dark mode.
+- **Removed:** `ActionTile`, replaced by `ActionKey`.
+
+### Changed: sidebar and action buttons (2026-12-03, deployed 2026-12-03)
 - Desktop sidebar is now a floating panel:
   - nav grouped under "Menu" and "Lainnya"
   - a pastel icon tile per item, a pixel chevron on the active item

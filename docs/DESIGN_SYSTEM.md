@@ -121,7 +121,31 @@ Status backgrounds become deep tints with light pastel text. Fixed pastel fills 
 
 The legacy names `ink`, `gold`, `ghost` and `glass` are kept as aliases.
 
-**ActionTile** is a pastel quick-action key: a white pixel-corner icon box, a label and a short decorative hint, with a charcoal stepped drop (`shadow-tile`). The icon tilts on hover. Tones: baby (Scan Struk), butter (Laporan), mint (Tabung), peach (Ambil). The accessible name is the label only. Use it for secondary quick actions next to one primary key, never for the main action.
+**ActionKey** is an icon-only pixel key for quick actions and toolbars.
+- **Tones:** `primary` (lavender with a glint; the "+" spins a quarter turn on hover), `neutral` (white keycap), or a pastel tone (`baby`, `butter`, `mint`, `peach`, …).
+- **Sizes:** `sm` 36 px, `md` 48 px, `lg` 56 px.
+- **Label:** the `label` is the accessible name. It also appears as a charcoal tooltip on hover and keyboard focus, with an optional shortcut (N, S, [).
+- **Icons used:**
+
+  | Icon | Action |
+  |---|---|
+  | plus | Tambah |
+  | camera | Scan Struk |
+  | chart | Laporan |
+  | piggy | Tabung |
+  | wallet | Ambil |
+  | edit | Ubah |
+  | calendar | Periode baru |
+  | download | Ekspor CSV |
+  | shield | Backup JSON |
+  | trophy | Rekap |
+  | archive | Arsip |
+  | eye | Buka |
+  | check | Tandai dibaca |
+  | rotate | Putar |
+
+- **Keep text** on form submits, cancels, confirmations, onboarding steps, empty-state first actions and destructive actions (PixelButton). An icon alone is too ambiguous there.
+- **Tooltip colours:** always charcoal `#3F3F4A` with white text, never `bg-ink`. `.on-pastel` re-points `--ink`, so `bg-ink` would make the tooltip invisible on pastel keys in dark mode.
 
 **Other components:**
 - IconButton.
@@ -171,10 +195,15 @@ Expressions:
   - white top bar with a hairline
   - white bottom nav with a lavender active pill and a raised lavender "+" FAB
   - safe-area insets; touch targets ≥44 px
-- **Windows (≥1024 px):** a floating white sidebar panel (272 px column, `rounded-3xl`, pixel-dot texture behind the logo). Max content width 1200 px.
-  - Nav is grouped under "Menu" and "Lainnya". Each item has its own pastel icon tile, which fills on hover (the icon tilts) and while active.
-  - The active item gets a sliding lavender pill and an animated pixel chevron.
-  - At the bottom: a lavender card with Koin ("Catat yuk!"), the "Tambah Transaksi" key, N/S shortcuts shown as keycaps, and a profile row.
+- **Windows (≥1024 px):** a floating white sidebar panel (`rounded-3xl`, pixel-dot texture behind the logo). Max content width 1200 px.
+  - **Collapsible:** use the panel toggle next to the logo, or press **[**. Expanded it is a 272 px column; collapsed it is a 92 px icon rail.
+    - The grid column animates; reduced motion makes it instant.
+    - The state is remembered per device (`vaney-ui` → `sidebarCollapsed`).
+    - In the rail, labels are `sr-only`, and each item shows a tooltip to the right on hover and focus.
+  - **Navigation:** grouped under "Menu" and "Lainnya". Each item has its own pastel icon tile, which fills on hover and while active. The active item gets a sliding lavender pill and, when expanded, an animated pixel chevron.
+  - **Bottom of the panel:**
+    - Expanded: a Koin "Catat yuk!" card with the "+" key and N / S / [ keycaps, plus a profile row.
+    - Collapsed: the "+" key and the avatar.
 - **Dashboard order:**
   1. Lavender hero: balance, health with Koin, budget progress, quick actions.
   2. Savings.

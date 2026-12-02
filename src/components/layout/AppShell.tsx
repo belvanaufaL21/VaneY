@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect } from 'react';
-import { PixelAvatar, PixelButton, PixelIcon } from '@/components/pixel';
+import { ActionKey, PixelAvatar, PixelIcon } from '@/components/pixel';
 import { useUiStore } from '@/stores/uiStore';
 import { useAuthStore } from '@/stores/authStore';
 import { useNotifications, useProfile } from '@/data/hooks';
@@ -51,6 +51,18 @@ function PixelChevron() {
     <svg width="6" height="10" viewBox="0 0 3 5" shapeRendering="crispEdges" aria-hidden>
       <path d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z" fill="currentColor" />
     </svg>
+  );
+}
+
+/** Label shown to the right of an icon-rail item on hover/focus (the item keeps its own accessible name). */
+function RailTooltip({ label }: { label: string }) {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-lg bg-charcoal px-2.5 py-1 text-xs font-medium text-white opacity-0 ring-1 ring-white/10 shadow-card transition-[opacity,transform] duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+    >
+      {label}
+    </span>
   );
 }
 
@@ -105,12 +117,14 @@ export function AppShell() {
   const online = useOnline();
   const shake = useUiStore((s) => s.shake);
   const openQuickAdd = useUiStore((s) => s.openQuickAdd);
+  const collapsed = useUiStore((s) => s.sidebarCollapsed);
+  const toggleSidebar = useUiStore((s) => s.toggleSidebar);
   const user = useAuthStore((s) => s.user);
   const profile = useProfile();
   useAlertWatcher();
   useAchievementWatcher();
 
-  // Global keyboard shortcuts (desktop): N = new transaction, S = scan receipt.
+  // Global keyboard shortcuts (desktop): N = new transaction, S = scan receipt, [ = collapse/expand sidebar.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
@@ -118,40 +132,54 @@ export function AppShell() {
       if (document.querySelector('[role="dialog"]')) return;
       if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openQuickAdd('expense'); }
       if (e.key === 's' || e.key === 'S') { e.preventDefault(); navigate('/scan'); }
+      if (e.key === '[' && window.matchMedia('(min-width: 1024px)').matches) { e.preventDefault(); toggleSidebar(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [openQuickAdd, navigate]);
+  }, [openQuickAdd, navigate, toggleSidebar]);
 
   const pillTransition = reduced ? { duration: 0 } : PILL_SPRING;
 
   return (
-    <div className="relative isolate min-h-dvh lg:grid lg:grid-cols-[272px_1fr]">
+    <div className={cn('relative isolate min-h-dvh lg:grid lg:transition-[grid-template-columns] lg:duration-200 lg:ease-out', collapsed ? 'lg:grid-cols-[92px_1fr]' : 'lg:grid-cols-[272px_1fr]')}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-action-ink">Lewati ke konten</a>
 
-      {/* Desktop sidebar (Windows): a floating white panel with pastel icon tiles and a pixel chevron on the active item */}
-      <aside className="sticky top-0 hidden h-dvh p-3 pr-0 lg:block">
-        <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-card">
-          <span className="pixel-dots pointer-events-none absolute inset-x-0 top-0 h-28 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
-          <div className="relative px-5 pb-3 pt-5">
-            <Logo />
+      {/* Desktop sidebar (Windows): floating white panel; collapses to an icon rail ([ or the toggle). */}
+      <aside id="app-sidebar" className="sticky top-0 hidden h-dvh p-3 pr-0 lg:block">
+        <div className={cn('relative flex h-full flex-col rounded-3xl border border-border bg-surface shadow-card', collapsed ? 'overflow-visible' : 'overflow-hidden')}>
+          <span className="pixel-dots pointer-events-none absolute inset-x-0 top-0 h-28 rounded-t-3xl [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
+          <div className={cn('relative flex items-center pb-3 pt-5', collapsed ? 'flex-col gap-3 px-2' : 'justify-between px-5')}>
+            <Logo iconOnly={collapsed} />
+            <ActionKey
+              size="sm"
+              tone="neutral"
+              icon={collapsed ? 'panel-open' : 'panel-close'}
+              label={collapsed ? 'Buka sidebar' : 'Tutup sidebar'}
+              shortcut="["
+              tooltip={collapsed ? 'right' : 'bottom'}
+              onClick={toggleSidebar}
+            />
           </div>
 
-          <nav aria-label="Navigasi utama" className="relative flex-1 overflow-y-auto px-3 py-2">
+          <nav aria-label="Navigasi utama" className={cn('relative flex-1 py-2', collapsed ? 'overflow-visible px-2' : 'overflow-y-auto px-3')}>
             {SIDEBAR_SECTIONS.map((section, si) => (
               <div key={section.title} className={cn(si > 0 && 'mt-4')}>
-                <p className="mb-1 flex items-center gap-2 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                  <span className="h-1 w-1 bg-primary-strong/60" aria-hidden />
-                  {section.title}
-                </p>
+                {collapsed ? (
+                  si > 0 ? <span className="mx-auto mb-3 block h-[2px] w-6 bg-border" aria-hidden /> : null
+                ) : (
+                  <p className="mb-1 flex items-center gap-2 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                    <span className="h-1 w-1 bg-primary-strong/60" aria-hidden />
+                    {section.title}
+                  </p>
+                )}
                 <ul className="flex flex-col gap-0.5">
                   {section.items.map((item) => (
                     <li key={item.to}>
-                      <NavLink to={item.to} end={item.end} className="group relative flex min-h-11 items-center rounded-2xl px-2 py-1 text-[15px] font-medium">
+                      <NavLink to={item.to} end={item.end} className={cn('group relative flex min-h-11 items-center rounded-2xl py-1 text-[15px] font-medium', collapsed ? 'justify-center px-1' : 'px-2')}>
                         {({ isActive }) => (
                           <>
                             {isActive ? <motion.span layoutId="sidebar-pill" transition={pillTransition} className="absolute inset-0 rounded-2xl bg-primary-soft ring-1 ring-primary/50" /> : null}
-                            <span className="relative flex flex-1 items-center gap-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5">
+                            <span className={cn('relative flex items-center gap-3 transition-transform duration-200 ease-out', !collapsed && 'flex-1 group-hover:translate-x-0.5')}>
                               <span
                                 className={cn(
                                   'pixel-corners-sm flex h-9 w-9 shrink-0 items-center justify-center transition-[background-color,transform] duration-200 ease-spring',
@@ -160,8 +188,8 @@ export function AppShell() {
                               >
                                 <PixelIcon name={item.icon} size={16} />
                               </span>
-                              <span className={cn('transition-colors', isActive ? 'font-semibold text-ink' : 'text-ink-muted group-hover:text-ink')}>{item.label}</span>
-                              {isActive ? (
+                              <span className={cn(collapsed ? 'sr-only' : 'transition-colors', !collapsed && (isActive ? 'font-semibold text-ink' : 'text-ink-muted group-hover:text-ink'))}>{item.label}</span>
+                              {isActive && !collapsed ? (
                                 <motion.span
                                   className="ml-auto mr-1.5 text-primary-strong"
                                   initial={reduced ? false : { opacity: 0, x: -4 }}
@@ -172,6 +200,7 @@ export function AppShell() {
                                 </motion.span>
                               ) : null}
                             </span>
+                            {collapsed ? <RailTooltip label={item.label} /> : null}
                           </>
                         )}
                       </NavLink>
@@ -182,31 +211,39 @@ export function AppShell() {
             ))}
           </nav>
 
-          <div className="relative space-y-2.5 p-3">
-            <div className="relative overflow-hidden rounded-2xl border border-primary/40 bg-primary-soft p-3">
-              <span className="pixel-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_left,black,transparent_70%)]" aria-hidden />
-              <div className="relative flex items-center gap-2">
-                <Mascot mood="happy" size={34} bubble={false} />
-                <p className="font-pixel text-sm leading-tight text-primary-strong">Ada jajan baru?<br />Catat yuk!</p>
-              </div>
-              <PixelButton block icon="plus" className="relative mt-3" onClick={() => openQuickAdd('expense')} title="Tambah transaksi (N)">
-                Tambah Transaksi
-              </PixelButton>
-              <p className="relative mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-ink">
-                <Kbd>N</Kbd> tambah <span className="mx-0.5 h-1 w-1 bg-ink/30" aria-hidden /> <Kbd>S</Kbd> scan
-              </p>
+          {collapsed ? (
+            <div className="relative flex flex-col items-center gap-3 p-3">
+              <ActionKey icon="plus" label="Tambah transaksi" shortcut="N" tooltip="right" onClick={() => openQuickAdd('expense')} />
+              <NavLink to="/settings/profile" aria-label="Profil & akun" className="group relative rounded-2xl p-1 transition-colors hover:bg-surface-2">
+                <PixelAvatar name={profile?.display_name ?? user?.displayName ?? '?'} size={34} />
+                <RailTooltip label="Profil & akun" />
+              </NavLink>
             </div>
-            <NavLink to="/settings/profile" className="group flex items-center gap-2.5 rounded-2xl p-1.5 pr-3 transition-colors hover:bg-surface-2">
-              <PixelAvatar name={profile?.display_name ?? user?.displayName ?? '?'} size={34} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold">{profile?.display_name ?? user?.displayName}</span>
-                <span className="block truncate text-xs text-ink-muted">Profil & akun</span>
-              </span>
-              <span className="text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
-                <PixelChevron />
-              </span>
-            </NavLink>
-          </div>
+          ) : (
+            <div className="relative space-y-2.5 p-3">
+              <div className="relative overflow-hidden rounded-2xl border border-primary/40 bg-primary-soft p-3">
+                <span className="pixel-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_left,black,transparent_70%)]" aria-hidden />
+                <div className="relative flex items-center gap-2.5">
+                  <Mascot mood="happy" size={34} bubble={false} />
+                  <p className="min-w-0 flex-1 font-pixel text-sm leading-tight text-primary-strong">Ada jajan baru?<br />Catat yuk!</p>
+                  <ActionKey icon="plus" label="Tambah transaksi" shortcut="N" tooltip="top" onClick={() => openQuickAdd('expense')} />
+                </div>
+                <p className="relative mt-3 flex items-center justify-center gap-1.5 text-[11px] text-ink">
+                  <Kbd>N</Kbd> tambah <span className="mx-0.5 h-1 w-1 bg-ink/30" aria-hidden /> <Kbd>S</Kbd> scan <span className="mx-0.5 h-1 w-1 bg-ink/30" aria-hidden /> <Kbd>[</Kbd> sidebar
+                </p>
+              </div>
+              <NavLink to="/settings/profile" className="group flex items-center gap-2.5 rounded-2xl p-1.5 pr-3 transition-colors hover:bg-surface-2">
+                <PixelAvatar name={profile?.display_name ?? user?.displayName ?? '?'} size={34} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-semibold">{profile?.display_name ?? user?.displayName}</span>
+                  <span className="block truncate text-xs text-ink-muted">Profil & akun</span>
+                </span>
+                <span className="text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
+                  <PixelChevron />
+                </span>
+              </NavLink>
+            </div>
+          )}
         </div>
       </aside>
 
