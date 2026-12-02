@@ -14,16 +14,53 @@ import { QuickAddModal } from '@/features/transactions/QuickAddModal';
 import { useAlertWatcher } from '@/features/budgets/useAlertWatcher';
 import { useAchievementWatcher } from '@/features/achievements/useAchievementWatcher';
 import { Logo } from './Logo';
+import { Mascot } from '@/components/finance';
 
-const SIDEBAR = [
-  { to: '/', label: 'Dashboard', icon: 'home', end: true },
-  { to: '/transactions', label: 'Transaksi', icon: 'list' },
-  { to: '/budget', label: 'Budget', icon: 'target' },
-  { to: '/savings', label: 'Tabungan', icon: 'chest' },
-  { to: '/reports', label: 'Laporan', icon: 'chart' },
-  { to: '/achievements', label: 'Pencapaian', icon: 'trophy' },
-  { to: '/settings', label: 'Pengaturan', icon: 'gear' },
+/** Each item owns a pastel: its icon tile fills with it on hover and while active. */
+const TONE = {
+  lavender: 'bg-lavender', baby: 'bg-baby', pink: 'bg-pink', mint: 'bg-mint', peach: 'bg-peach', butter: 'bg-butter', coral: 'bg-coral',
+} as const;
+const TONE_HOVER: Record<keyof typeof TONE, string> = {
+  lavender: 'group-hover:bg-lavender', baby: 'group-hover:bg-baby', pink: 'group-hover:bg-pink', mint: 'group-hover:bg-mint',
+  peach: 'group-hover:bg-peach', butter: 'group-hover:bg-butter', coral: 'group-hover:bg-coral',
+};
+type NavItem = { to: string; label: string; icon: string; tone: keyof typeof TONE; end?: boolean };
+const SIDEBAR_SECTIONS: { title: string; items: NavItem[] }[] = [
+  {
+    title: 'Menu',
+    items: [
+      { to: '/', label: 'Dashboard', icon: 'home', tone: 'lavender', end: true },
+      { to: '/transactions', label: 'Transaksi', icon: 'list', tone: 'baby' },
+      { to: '/budget', label: 'Budget', icon: 'target', tone: 'pink' },
+      { to: '/savings', label: 'Tabungan', icon: 'chest', tone: 'mint' },
+      { to: '/reports', label: 'Laporan', icon: 'chart', tone: 'peach' },
+    ],
+  },
+  {
+    title: 'Lainnya',
+    items: [
+      { to: '/achievements', label: 'Pencapaian', icon: 'trophy', tone: 'butter' },
+      { to: '/settings', label: 'Pengaturan', icon: 'gear', tone: 'coral' },
+    ],
+  },
 ];
+
+/** Pixel chevron (▸) drawn on a 3×5 grid. */
+function PixelChevron() {
+  return (
+    <svg width="6" height="10" viewBox="0 0 3 5" shapeRendering="crispEdges" aria-hidden>
+      <path d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function Kbd({ children }: { children: string }) {
+  return (
+    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-border bg-raised px-1 font-sans text-[10px] font-bold text-ink shadow-key-soft">
+      {children}
+    </kbd>
+  );
+}
 
 const BOTTOM = [
   { to: '/', label: 'Beranda', icon: 'home', end: true },
@@ -89,35 +126,88 @@ export function AppShell() {
   const pillTransition = reduced ? { duration: 0 } : PILL_SPRING;
 
   return (
-    <div className="relative isolate min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
+    <div className="relative isolate min-h-dvh lg:grid lg:grid-cols-[272px_1fr]">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-action-ink">Lewati ke konten</a>
 
-      {/* Desktop sidebar (Windows): near-white panel, lavender active pill */}
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-1 border-r border-border bg-surface-2/60 px-4 py-5 lg:flex">
-        <Logo className="mb-6 px-2" />
-        <nav aria-label="Navigasi utama" className="flex flex-1 flex-col gap-0.5">
-          {SIDEBAR.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} className="group relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium">
-              {({ isActive }) => (
-                <>
-                  {isActive ? <motion.span layoutId="sidebar-pill" transition={pillTransition} className="absolute inset-0 rounded-xl bg-primary-soft ring-1 ring-primary/60" /> : null}
-                  <span className={cn('relative inline-flex transition-transform duration-200 ease-spring group-hover:scale-110', isActive ? 'text-primary-strong' : 'text-ink-subtle group-hover:text-ink')}>
-                    <PixelIcon name={item.icon} size={18} />
-                  </span>
-                  <span className={cn('relative transition-colors', isActive ? 'font-semibold text-ink' : 'text-ink-muted group-hover:text-ink')}>{item.label}</span>
-                </>
-              )}
+      {/* Desktop sidebar (Windows): a floating white panel with pastel icon tiles and a pixel chevron on the active item */}
+      <aside className="sticky top-0 hidden h-dvh p-3 pr-0 lg:block">
+        <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-card">
+          <span className="pixel-dots pointer-events-none absolute inset-x-0 top-0 h-28 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
+          <div className="relative px-5 pb-3 pt-5">
+            <Logo />
+          </div>
+
+          <nav aria-label="Navigasi utama" className="relative flex-1 overflow-y-auto px-3 py-2">
+            {SIDEBAR_SECTIONS.map((section, si) => (
+              <div key={section.title} className={cn(si > 0 && 'mt-4')}>
+                <p className="mb-1 flex items-center gap-2 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                  <span className="h-1 w-1 bg-primary-strong/60" aria-hidden />
+                  {section.title}
+                </p>
+                <ul className="flex flex-col gap-0.5">
+                  {section.items.map((item) => (
+                    <li key={item.to}>
+                      <NavLink to={item.to} end={item.end} className="group relative flex min-h-11 items-center rounded-2xl px-2 py-1 text-[15px] font-medium">
+                        {({ isActive }) => (
+                          <>
+                            {isActive ? <motion.span layoutId="sidebar-pill" transition={pillTransition} className="absolute inset-0 rounded-2xl bg-primary-soft ring-1 ring-primary/50" /> : null}
+                            <span className="relative flex flex-1 items-center gap-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5">
+                              <span
+                                className={cn(
+                                  'pixel-corners-sm flex h-9 w-9 shrink-0 items-center justify-center transition-[background-color,transform] duration-200 ease-spring',
+                                  isActive ? cn('on-pastel', TONE[item.tone]) : cn('text-ink-subtle group-hover:-rotate-6 group-hover:text-charcoal', TONE_HOVER[item.tone]),
+                                )}
+                              >
+                                <PixelIcon name={item.icon} size={16} />
+                              </span>
+                              <span className={cn('transition-colors', isActive ? 'font-semibold text-ink' : 'text-ink-muted group-hover:text-ink')}>{item.label}</span>
+                              {isActive ? (
+                                <motion.span
+                                  className="ml-auto mr-1.5 text-primary-strong"
+                                  initial={reduced ? false : { opacity: 0, x: -4 }}
+                                  animate={reduced ? undefined : { opacity: 1, x: [0, 2, 0] }}
+                                  transition={reduced ? { duration: 0 } : { opacity: { duration: 0.15 }, x: { duration: 1.6, repeat: Infinity, ease: 'easeInOut' } }}
+                                >
+                                  <PixelChevron />
+                                </motion.span>
+                              ) : null}
+                            </span>
+                          </>
+                        )}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+
+          <div className="relative space-y-2.5 p-3">
+            <div className="relative overflow-hidden rounded-2xl border border-primary/40 bg-primary-soft p-3">
+              <span className="pixel-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_left,black,transparent_70%)]" aria-hidden />
+              <div className="relative flex items-center gap-2">
+                <Mascot mood="happy" size={34} bubble={false} />
+                <p className="font-pixel text-sm leading-tight text-primary-strong">Ada jajan baru?<br />Catat yuk!</p>
+              </div>
+              <PixelButton block icon="plus" className="relative mt-3" onClick={() => openQuickAdd('expense')} title="Tambah transaksi (N)">
+                Tambah Transaksi
+              </PixelButton>
+              <p className="relative mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-ink">
+                <Kbd>N</Kbd> tambah <span className="mx-0.5 h-1 w-1 bg-ink/30" aria-hidden /> <Kbd>S</Kbd> scan
+              </p>
+            </div>
+            <NavLink to="/settings/profile" className="group flex items-center gap-2.5 rounded-2xl p-1.5 pr-3 transition-colors hover:bg-surface-2">
+              <PixelAvatar name={profile?.display_name ?? user?.displayName ?? '?'} size={34} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold">{profile?.display_name ?? user?.displayName}</span>
+                <span className="block truncate text-xs text-ink-muted">Profil & akun</span>
+              </span>
+              <span className="text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
+                <PixelChevron />
+              </span>
             </NavLink>
-          ))}
-        </nav>
-        <PixelButton block icon="plus" className="mb-2" onClick={() => openQuickAdd('expense')} title="Tambah transaksi (N)">
-          Tambah Transaksi
-        </PixelButton>
-        <p className="mb-3 text-center text-[11px] text-ink-subtle">Pintasan: N tambah · S scan</p>
-        <NavLink to="/settings/profile" className="flex items-center gap-2.5 rounded-xl p-1.5 pr-3 text-sm transition-colors hover:bg-surface-2">
-          <PixelAvatar name={profile?.display_name ?? user?.displayName ?? '?'} size={32} />
-          <span className="min-w-0 truncate font-medium">{profile?.display_name ?? user?.displayName}</span>
-        </NavLink>
+          </div>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-col">

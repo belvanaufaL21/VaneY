@@ -36,7 +36,7 @@ export function SavingsPage() {
         <h1 className="text-2xl font-bold tracking-tight">Tabungan</h1>
         <div className="flex gap-2">
           <PixelButton variant="primary" icon="plus" onClick={() => openQuickAdd('savings_allocation')}>Tabung</PixelButton>
-          <PixelButton variant="surface" onClick={() => openQuickAdd('savings_withdrawal')}>Ambil</PixelButton>
+          <PixelButton variant="secondary" icon="minus" onClick={() => openQuickAdd('savings_withdrawal')}>Ambil</PixelButton>
         </div>
       </div>
 

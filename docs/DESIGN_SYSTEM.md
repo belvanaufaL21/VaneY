@@ -113,13 +113,15 @@ Status backgrounds become deep tints with light pastel text. Fixed pastel fills 
 
 | Variant | Look |
 |---|---|
-| `primary` | Lavender, charcoal text, pixel press |
-| `secondary` | White with border |
+| `primary` | "Pixel key": lavender, charcoal text, a pixel glint at the top-left, the icon in a white pixel-corner chip, and a stepped drop shadow with a soft glow (`shadow-key`). Lifts 1px on hover, drops 3px on press. |
+| `secondary` | White keycap with a border, the icon in a lavender chip, and a 2px drop (`shadow-key-soft`) |
 | `soft` | primary-soft |
 | `surface` | |
 | `danger` | Coral bg, danger text |
 
 The legacy names `ink`, `gold`, `ghost` and `glass` are kept as aliases.
+
+**ActionTile** is a pastel quick-action key: a white pixel-corner icon box, a label and a short decorative hint, with a charcoal stepped drop (`shadow-tile`). The icon tilts on hover. Tones: baby (Scan Struk), butter (Laporan), mint (Tabung), peach (Ambil). The accessible name is the label only. Use it for secondary quick actions next to one primary key, never for the main action.
 
 **Other components:**
 - IconButton.
@@ -169,7 +171,10 @@ Expressions:
   - white top bar with a hairline
   - white bottom nav with a lavender active pill and a raised lavender "+" FAB
   - safe-area insets; touch targets ≥44 px
-- **Windows (≥1024 px):** 248 px `surface-2` sidebar with the lavender active pill, a "Tambah Transaksi" button, and N/S shortcuts; max content width 1200 px.
+- **Windows (≥1024 px):** a floating white sidebar panel (272 px column, `rounded-3xl`, pixel-dot texture behind the logo). Max content width 1200 px.
+  - Nav is grouped under "Menu" and "Lainnya". Each item has its own pastel icon tile, which fills on hover (the icon tilts) and while active.
+  - The active item gets a sliding lavender pill and an animated pixel chevron.
+  - At the bottom: a lavender card with Koin ("Catat yuk!"), the "Tambah Transaksi" key, N/S shortcuts shown as keycaps, and a profile row.
 - **Dashboard order:**
   1. Lavender hero: balance, health with Koin, budget progress, quick actions.
   2. Savings.

@@ -33,7 +33,16 @@ All notable changes to Vaney are documented here. Format: [Keep a Changelog](htt
 - Invalid `<a><button>` nesting was replaced by `PixelLinkButton`.
 - On mobile, the "siap digunakan offline" banner could permanently cover buttons on first visit. It now hides itself after 4 seconds.
 
-### Changed: "Elegant White & Pastel Pixel" redesign (2026-12-02, not yet deployed)
+### Changed: sidebar and action buttons (2026-12-03, not yet deployed)
+- Desktop sidebar is now a floating panel:
+  - nav grouped under "Menu" and "Lainnya"
+  - a pastel icon tile per item, a pixel chevron on the active item
+  - a Koin "Catat yuk!" card with the add button and N/S keycaps
+  - a profile row
+- Primary buttons are "pixel keys": an icon chip, a pixel glint, and a stepped drop with glow. Secondary buttons are keycaps with a 2px drop.
+- New `ActionTile` pastel quick actions: Scan Struk, Laporan, Tabung and Ambil on the dashboard.
+
+### Changed: "Elegant White & Pastel Pixel" redesign (2026-12-02, deployed 2026-12-02)
 - Palette "Lavender Bliss": a white foundation, lavender primary #CDB7F6, and pastel accents (mint, butter, peach, pink, baby blue, coral). Charcoal text on every pastel. The dark theme is muted charcoal with lavender.
 - Contrast is enforced by `tests/unit/contrast.test.ts`. The spec's danger text (#983B46) was darkened to #8A303C, and the progress fills were deepened so they read against the track.
 - Restyled surfaces and controls:

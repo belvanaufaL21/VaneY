@@ -53,6 +53,13 @@ export default {
         pixel: '0 3px 0 0 rgb(var(--primary-active))',
         'pixel-sm': '0 2px 0 0 rgb(var(--primary-active))',
         'pixel-outline': '0 3px 0 0 rgb(var(--border))',
+        // "Pixel key": top highlight + stepped drop + soft lavender glow. Collapses on press.
+        key: 'inset 0 1px 0 0 rgb(255 255 255 / 0.55), 0 3px 0 0 rgb(var(--primary-active)), 0 10px 18px -10px rgb(var(--primary-strong) / 0.6)',
+        'key-hover': 'inset 0 1px 0 0 rgb(255 255 255 / 0.55), 0 4px 0 0 rgb(var(--primary-active)), 0 14px 22px -10px rgb(var(--primary-strong) / 0.65)',
+        'key-soft': '0 2px 0 0 rgb(var(--border))',
+        // Quick-action tiles: charcoal-tinted stepped drop under a pastel fill.
+        tile: '0 3px 0 0 rgb(63 63 74 / 0.16)',
+        'tile-hover': '0 5px 0 0 rgb(63 63 74 / 0.16), 0 12px 20px -12px rgb(63 63 74 / 0.4)',
       },
       transitionTimingFunction: {
         spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',

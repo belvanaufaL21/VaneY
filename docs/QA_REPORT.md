@@ -14,6 +14,13 @@
 | CSP + on-device OCR (manual, TC-SEC-01) | `npm run preview` + browser | ✅ 0 CSP violations; synthetic receipt read in ~3–4 s, 94% confidence, total Rp36.300 correct (SUBTOTAL/TUNAI/KEMBALI ignored), amount/date/time/merchant pre-filled, nothing auto-saved |
 | Secrets in bundle (TC-SEC-02) | grep `dist` for `sb_secret_…` keys | ✅ none (only the public publishable key and the prefix check in code) |
 
+## Sidebar and action-button refresh (2026-12-03, local only)
+- `npm run check`: 0 lint problems, 0 type errors, 296 / 296 tests.
+- `npm run test:e2e`: 12 / 12.
+- `npm run screenshots`: dashboards reviewed on Android and Windows in light and dark.
+- Fixed during the review: action-tile hints were truncated on narrow tiles, so they were shortened.
+- Not executed: real devices; hover states were only checked through the code, not in a screenshot.
+
 ## "Elegant White & Pastel Pixel" redesign check (2026-12-02, local only, not deployed)
 | Suite | Result |
 |---|---|

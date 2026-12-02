@@ -13,16 +13,17 @@ import { playSfx } from '@/lib/sfx';
 // ───────────────────────── Button ─────────────────────────
 
 /**
- * primary   lavender fill, charcoal text, stepped pixel shadow that "presses" on click
- * secondary white with a neutral border (aliases: ghost, glass)
+ * primary   "pixel key": lavender fill, charcoal text, a pixel glint, the icon in a little chip,
+ *           and a stepped drop shadow that lifts on hover and collapses on press
+ * secondary white keycap with a neutral border and a 2px drop (aliases: ghost, glass)
  * soft      lavender-soft fill with brand text (alias: gold)
  * surface   secondary-surface fill
  * danger    soft coral with dark red text
  */
 type Variant = 'primary' | 'secondary' | 'soft' | 'surface' | 'danger' | 'ghost' | 'gold' | 'glass' | 'ink';
-const SECONDARY = 'bg-raised text-ink border border-border hover:border-primary hover:bg-primary-soft/40';
-const SOFT = 'bg-primary-soft text-primary-strong hover:bg-primary/40';
-const PRIMARY = 'bg-primary text-action-ink shadow-pixel hover:bg-primary-hover active:bg-primary-hover active:shadow-none active:translate-y-[3px]';
+const SECONDARY = 'bg-raised text-ink border border-border shadow-key-soft hover:-translate-y-px hover:border-primary hover:bg-primary-soft/40 active:translate-y-[2px] active:shadow-none';
+const SOFT = 'bg-primary-soft text-primary-strong hover:bg-primary/40 active:translate-y-px';
+const PRIMARY = 'border border-primary-strong/25 bg-primary text-action-ink shadow-key hover:-translate-y-px hover:bg-primary-hover hover:shadow-key-hover active:translate-y-[3px] active:bg-primary-hover active:shadow-none';
 const VARIANTS: Record<Variant, string> = {
   primary: PRIMARY,
   ink: PRIMARY,
@@ -31,9 +32,24 @@ const VARIANTS: Record<Variant, string> = {
   glass: SECONDARY,
   soft: SOFT,
   gold: SOFT,
-  surface: 'bg-surface-2 text-ink hover:bg-primary-soft',
-  danger: 'bg-danger-bg text-danger border border-danger/25 hover:border-danger/60',
+  surface: 'bg-surface-2 text-ink hover:bg-primary-soft active:translate-y-px',
+  danger: 'bg-danger-bg text-danger border border-danger/25 shadow-[0_2px_0_0_rgb(var(--danger)/0.25)] hover:-translate-y-px hover:border-danger/60 active:translate-y-[2px] active:shadow-none',
 };
+
+/** Background of the little pixel chip that holds a labelled button's icon. */
+const ICON_CHIP: Record<Variant, string> = {
+  primary: 'bg-white/55',
+  ink: 'bg-white/55',
+  secondary: 'bg-primary-soft text-primary-strong',
+  ghost: 'bg-primary-soft text-primary-strong',
+  glass: 'bg-primary-soft text-primary-strong',
+  soft: 'bg-raised/80',
+  gold: 'bg-raised/80',
+  surface: 'bg-raised',
+  danger: 'bg-white/50',
+};
+const CHIP_SIZE = { sm: 'h-6 w-6', md: 'h-7 w-7', lg: 'h-8 w-8' };
+const CHIP_PAD = { sm: 'pl-1.5', md: 'pl-2', lg: 'pl-2.5' };
 
 export interface PixelButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -48,8 +64,7 @@ const BTN_SIZES = { sm: 'min-h-9 px-3.5 text-sm gap-1.5', md: 'min-h-11 px-4 tex
 export function pixelButtonClass(variant: Variant = 'primary', size: 'sm' | 'md' | 'lg' = 'md', block?: boolean, className?: string) {
   return cn(
     'group relative inline-flex select-none items-center justify-center rounded-xl font-semibold',
-    'transition-[transform,box-shadow,background-color,border-color] duration-150 ease-out',
-    'active:translate-y-[2px] active:duration-75',
+    'transition-[transform,box-shadow,background-color,border-color] duration-150 ease-out active:duration-75',
     'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0',
     VARIANTS[variant],
     BTN_SIZES[size],
@@ -60,12 +75,31 @@ export function pixelButtonClass(variant: Variant = 'primary', size: 'sm' | 'md'
 
 const iconMotion = 'transition-transform duration-200 ease-spring group-hover:-translate-y-px group-hover:scale-110';
 
+/** Icon (in a chip when the button has a label), label, and the primary key's pixel glint. */
+function ButtonInner({ variant, size, icon, loading, children }: { variant: Variant; size: 'sm' | 'md' | 'lg'; icon?: string; loading?: boolean; children?: ReactNode }) {
+  const iconSize = size === 'sm' ? 13 : size === 'lg' ? 17 : 15;
+  const glyph = loading ? <PixelSpinner size={iconSize} /> : icon ? <PixelIcon name={icon} size={iconSize} className={iconMotion} /> : null;
+  return (
+    <>
+      {variant === 'primary' || variant === 'ink' ? (
+        <span aria-hidden className="pointer-events-none absolute left-2 top-[5px] flex gap-[2px]">
+          <span className="h-[3px] w-2.5 bg-white/70" />
+          <span className="h-[3px] w-[3px] bg-white/70" />
+        </span>
+      ) : null}
+      {glyph && children ? (
+        <span aria-hidden className={cn('pixel-corners-sm flex shrink-0 items-center justify-center', CHIP_SIZE[size], ICON_CHIP[variant])}>{glyph}</span>
+      ) : glyph}
+      {children ? <span className="truncate">{children}</span> : null}
+    </>
+  );
+}
+
 /** Navigation styled as a button (a real <a>, never a button nested in a link). */
 export function PixelLinkButton({ variant = 'primary', size = 'md', icon, block, className, children, ...rest }: LinkProps & { variant?: Variant; size?: 'sm' | 'md' | 'lg'; icon?: string; block?: boolean }) {
   return (
-    <Link className={pixelButtonClass(variant, size, block, className)} {...rest}>
-      {icon ? <PixelIcon name={icon} size={size === 'sm' ? 14 : 16} className={iconMotion} /> : null}
-      {children ? <span className="truncate">{children}</span> : null}
+    <Link className={pixelButtonClass(variant, size, block, cn(icon && children ? CHIP_PAD[size] : undefined, className))} {...rest}>
+      <ButtonInner variant={variant} size={size} icon={icon}>{children}</ButtonInner>
     </Link>
   );
 }
@@ -84,14 +118,48 @@ export const PixelButton = forwardRef<HTMLButtonElement, PixelButtonProps>(funct
         playSfx('click');
         onClick?.(e);
       }}
-      className={pixelButtonClass(variant, size, block, className)}
+      className={pixelButtonClass(variant, size, block, cn((icon || loading) && children ? CHIP_PAD[size] : undefined, className))}
       {...rest}
     >
-      {loading ? <PixelSpinner size={16} /> : icon ? <PixelIcon name={icon} size={size === 'sm' ? 14 : 16} className={iconMotion} /> : null}
-      {children ? <span className="truncate">{children}</span> : null}
+      <ButtonInner variant={variant} size={size} icon={icon} loading={loading}>{children}</ButtonInner>
     </button>
   );
 });
+
+// ───────────────────────── Quick-action tile ─────────────────────────
+
+const TILE_TONE = { lavender: 'bg-lavender', mint: 'bg-mint', butter: 'bg-butter', peach: 'bg-peach', pink: 'bg-pink', baby: 'bg-baby', coral: 'bg-coral' } as const;
+export type TileTone = keyof typeof TILE_TONE;
+
+/**
+ * A pastel "pixel key" for secondary quick actions (Scan Struk, Laporan, Tabung, Ambil).
+ * The accessible name is the label only; the hint is decorative.
+ */
+export function ActionTile({ icon, label, hint, tone = 'lavender', to, onClick, className, title }: { icon: string; label: string; hint?: string; tone?: TileTone; to?: string; onClick?: () => void; className?: string; title?: string }) {
+  const cls = cn(
+    'on-pastel group relative flex min-h-[52px] min-w-0 select-none items-center gap-2.5 rounded-2xl border border-charcoal/10 py-2 pl-2 pr-3.5 text-left',
+    'shadow-tile transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-tile-hover active:translate-y-[2px] active:shadow-none active:duration-75',
+    TILE_TONE[tone],
+    className,
+  );
+  const inner = (
+    <>
+      <span aria-hidden className="pixel-corners-sm flex h-9 w-9 shrink-0 items-center justify-center bg-white/70 transition-transform duration-200 ease-spring group-hover:-rotate-6 group-hover:scale-110">
+        <PixelIcon name={icon} size={16} />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-[15px] font-semibold leading-tight">{label}</span>
+        {hint ? <span aria-hidden className="block truncate text-xs leading-tight opacity-80">{hint}</span> : null}
+      </span>
+    </>
+  );
+  if (to) return <Link to={to} className={cls} title={title}>{inner}</Link>;
+  return (
+    <button type="button" className={cls} title={title} onClick={() => { playSfx('click'); onClick?.(); }}>
+      {inner}
+    </button>
+  );
+}
 
 export function IconButton({ icon, label, className, onClick, ...rest }: { icon: string; label: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (

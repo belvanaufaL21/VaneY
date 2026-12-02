@@ -13,7 +13,8 @@
 | Real Android install | ⏳ **Pending verification** |
 | Real Windows install | ⏳ **Pending verification** |
 | UI redesign v1 ("Cotton Candy") | ✅ Deployed (bb484ec, 74fc5e8) |
-| UI redesign v2 ("Elegant White & Pastel Pixel", Lavender Bliss, heart mascot Koin) | ✅ Implemented, 296 unit/integration + 12 e2e passing, screenshots in `docs/screenshots` · ⏳ **not pushed/deployed — awaiting owner approval** |
+| UI redesign v2 ("Elegant White & Pastel Pixel", Lavender Bliss, heart mascot Koin) | ✅ Deployed (24d8e0d) |
+| Sidebar + action-button refresh (floating sidebar, pixel-key buttons, ActionTile) | ✅ Implemented, 296 tests + 12 e2e passing, screenshots refreshed · ⏳ **not pushed — awaiting owner approval** |
 | Git | Initial commit pushed to `github.com/belvanaufaL21/VaneY` (`main`) |
 
 ## Blocked on the owner

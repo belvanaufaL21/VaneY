@@ -7,7 +7,7 @@ import { mascotMood } from '@/domain/finance/alerts';
 import { spendingByCategory } from '@/domain/finance/calculations';
 import { formatRupiah } from '@/domain/finance/money';
 import { jakartaGreeting, periodLabel } from '@/domain/finance/dates';
-import { CoinCounter, PixelButton, PixelLinkButton, PixelCard, PixelEmptyState, PixelIcon, PixelProgressBar, PixelSkeleton, SavingsChest, Stagger, StaggerItem, StatusBadge } from '@/components/pixel';
+import { ActionTile, CoinCounter, PixelButton, PixelLinkButton, PixelCard, PixelEmptyState, PixelIcon, PixelProgressBar, PixelSkeleton, SavingsChest, Stagger, StaggerItem, StatusBadge } from '@/components/pixel';
 import { BudgetWarningCard, FinancialHealthIndicator, NotAvailable, StatTile, TransactionCard } from '@/components/finance';
 import { useHideAmounts } from '@/hooks/usePreferences';
 import { useUiStore } from '@/stores/uiStore';
@@ -101,10 +101,12 @@ export function DashboardPage() {
               </div>
               <PixelProgressBar label="Pemakaian budget bulanan" value={summary?.expense ?? 0} max={period.spending_budget || 1} status={summary?.budgetStatus} />
             </div>
-            <div className="relative mt-6 flex flex-wrap gap-2.5">
-              <PixelButton variant="primary" icon="plus" onClick={() => openQuickAdd('expense')}>Tambah Transaksi</PixelButton>
-              <PixelLinkButton to="/scan" variant="secondary" icon="camera">Scan Struk</PixelLinkButton>
-              <PixelLinkButton to="/reports" variant="secondary" icon="chart">Laporan</PixelLinkButton>
+            <div className="relative mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
+              <PixelButton variant="primary" size="lg" icon="plus" className="min-h-[52px] sm:shrink-0" onClick={() => openQuickAdd('expense')}>Tambah Transaksi</PixelButton>
+              <div className="grid flex-1 grid-cols-2 gap-2.5">
+                <ActionTile to="/scan" tone="baby" icon="camera" label="Scan Struk" hint="Isi otomatis" />
+                <ActionTile to="/reports" tone="butter" icon="chart" label="Laporan" hint="Lihat grafik" />
+              </div>
             </div>
           </PixelCard>
         </StaggerItem>
@@ -129,9 +131,9 @@ export function DashboardPage() {
                 <PixelProgressBar label="Progres target tabungan" value={Math.max(0, summary?.netSavings ?? 0)} max={period.savings_target} showValue />
               </div>
             ) : null}
-            <div className="mt-4 flex gap-2">
-              <PixelButton size="sm" variant="primary" onClick={() => openQuickAdd('savings_allocation')}>Tabung</PixelButton>
-              <PixelButton size="sm" variant="secondary" onClick={() => openQuickAdd('savings_withdrawal')}>Ambil</PixelButton>
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <ActionTile tone="mint" icon="plus" label="Tabung" hint="Sisihkan" onClick={() => openQuickAdd('savings_allocation')} />
+              <ActionTile tone="peach" icon="minus" label="Ambil" hint="Tarik dana" onClick={() => openQuickAdd('savings_withdrawal')} />
             </div>
           </PixelCard>
         </StaggerItem>
