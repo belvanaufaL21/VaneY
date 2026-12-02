@@ -81,6 +81,9 @@
     color: transparent;
   }
   /* Sheen that sweeps across primary buttons and the hero card. */
+  [data-theme='dark'] .candy-text {
+    background-image: linear-gradient(90deg, #d3bceb, #f3bcc6 55%, #bbdff2);
+  }
   .sheen {
     position: relative;
     overflow: hidden;
