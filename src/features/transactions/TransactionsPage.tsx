@@ -80,8 +80,8 @@ export function TransactionsPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-pixel text-2xl font-bold">Transaksi</h1>
-        <PixelButton variant="gold" icon="plus" onClick={() => openQuickAdd('expense')}>Tambah</PixelButton>
+        <h1 className="text-2xl font-bold tracking-tight">Transaksi</h1>
+        <PixelButton variant="primary" icon="plus" onClick={() => openQuickAdd('expense')}>Tambah</PixelButton>
       </div>
 
       <PixelCard>
@@ -124,7 +124,7 @@ export function TransactionsPage() {
             icon="search"
             title={all && all.length ? 'Tidak ada hasil' : 'Belum ada transaksi'}
             body={all && all.length ? 'Coba ubah kata kunci atau filter.' : 'Catat pemasukan atau pengeluaran pertamamu.'}
-            action={<PixelButton variant="gold" icon="plus" onClick={() => openQuickAdd('expense')}>Tambah transaksi</PixelButton>}
+            action={<PixelButton variant="primary" icon="plus" onClick={() => openQuickAdd('expense')}>Tambah transaksi</PixelButton>}
           />
         ) : (
           <div className="space-y-4">
@@ -139,7 +139,7 @@ export function TransactionsPage() {
               </section>
             ))}
             {filtered.length > limit ? (
-              <div className="flex justify-center"><PixelButton variant="ghost" onClick={() => setLimit(limit + 60)}>Tampilkan lebih banyak</PixelButton></div>
+              <div className="flex justify-center"><PixelButton variant="secondary" onClick={() => setLimit(limit + 60)}>Tampilkan lebih banyak</PixelButton></div>
             ) : null}
           </div>
         )}

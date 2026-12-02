@@ -21,87 +21,75 @@
     overscroll-behavior-y: contain;
   }
   :focus-visible {
-    outline: 3px solid rgb(var(--focus));
-    outline-offset: 3px;
-    border-radius: 0.75rem;
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 2px;
+    border-radius: 0.5rem;
   }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
   ::selection {
-    background: #d3bceb;
-    color: #594760;
+    background: rgb(var(--primary));
+    color: #3f3f4a;
+  }
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'] {
+    accent-color: rgb(var(--primary-strong));
   }
 }
 
 @layer components {
   /*
-   * Soft "cotton candy" surfaces. The class names are kept from the pixel-frame era so every
-   * screen picks up the new look; --pb (outline colour) can still be overridden per element.
+   * Cards. Class names are kept from earlier designs so every screen picks up the look:
+   * white surface, 1px neutral border, a soft shadow, moderate radius, no decoration.
    */
   .pixel-box {
-    --pb: rgb(var(--border) / 0.45);
-    border-radius: 1.5rem;
-    background: rgb(var(--raised) / 0.78);
-    box-shadow: 0 0 0 1px var(--pb), 0 1px 2px rgb(var(--shadow) / 0.05), 0 12px 32px -16px rgb(var(--shadow) / 0.3);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    border-radius: 1rem;
+    background: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    box-shadow: 0 1px 2px rgb(var(--shadow) / 0.04), 0 4px 16px -8px rgb(var(--shadow) / 0.12);
   }
   .pixel-box-flat {
-    --pb: rgb(var(--border) / 0.45);
-    border-radius: 1.25rem;
-    box-shadow: 0 0 0 1px var(--pb);
+    border-radius: 1rem;
+    border: 1px solid rgb(var(--border));
   }
   .pixel-box-thin {
-    --pb: rgb(var(--border) / 0.6);
-    border-radius: 1rem;
-    box-shadow: 0 0 0 1.5px var(--pb);
+    border-radius: 0.75rem;
+    border: 1px solid rgb(var(--border));
   }
-  /* Soft section: no frame at all, just a gentle tint. Used to break up long pages without boxes. */
+  /* Frameless grouping on the secondary surface: groups content without another bordered box. */
   .soft-section {
-    border-radius: 1.75rem;
-    background: linear-gradient(160deg, rgb(var(--surface) / 0.75), rgb(var(--surface) / 0.35));
+    border-radius: 1rem;
+    background: rgb(var(--surface-2));
   }
-  .candy-gradient {
-    background-image: linear-gradient(135deg, #d3bceb 0%, #e9cdef 45%, #bbdff2 100%);
+  /* Stepped "pixel" corners, used sparingly (hero card, badges, mascot bubble). */
+  .pixel-corners {
+    clip-path: polygon(
+      0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+      calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+      100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+      8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+    );
   }
-  .candy-gradient-warm {
-    background-image: linear-gradient(135deg, #f3bcc6 0%, #f2def0 50%, #d3bceb 100%);
+  .pixel-corners-sm {
+    clip-path: polygon(
+      0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0,
+      calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px,
+      100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%,
+      4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)
+    );
   }
-  /* Fixed pastel fills keep plum text in both themes: re-point the ink tokens inside them. */
+  /* Fixed pastel fills keep charcoal text in both themes. */
   .on-pastel {
-    --ink: 89 71 96;
-    --ink-muted: 89 71 96;
+    --ink: 63 63 74;
+    --ink-muted: 63 63 74;
     color: rgb(var(--ink));
   }
-  .candy-text {
-    background-image: linear-gradient(90deg, #8c74a3, #594760 60%, #6f8fb0);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  /* Sheen that sweeps across primary buttons and the hero card. */
-  [data-theme='dark'] .candy-text {
-    background-image: linear-gradient(90deg, #d3bceb, #f3bcc6 55%, #bbdff2);
-  }
-  .sheen {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .sheen::after {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
-    transform: translateX(-120%) skewX(-20deg);
-    pointer-events: none;
-    z-index: 1;
-  }
-  .sheen:hover::after,
-  .sheen-auto::after {
-    animation: shine 3.2s ease-in-out infinite;
+  /* A faint pixel dot grid, used as decoration inside the hero card only. */
+  .pixel-dots {
+    background-image: radial-gradient(rgb(var(--primary-strong) / 0.14) 1px, transparent 1.5px);
+    background-size: 12px 12px;
   }
   .pixel-render {
     image-rendering: pixelated;
@@ -118,28 +106,12 @@
   }
   /* Skeleton shimmer (name kept for existing call sites). */
   .checker {
-    background-image: linear-gradient(90deg, rgb(var(--surface-2)) 0%, rgb(var(--raised) / 0.9) 50%, rgb(var(--surface-2)) 100%);
+    background-image: linear-gradient(90deg, rgb(var(--surface-2)) 0%, rgb(var(--primary-soft)) 50%, rgb(var(--surface-2)) 100%);
     background-size: 200% 100%;
     animation: shimmer 1.6s linear infinite;
   }
-  /* Ambient background: slow drifting pastel blobs behind the app. */
-  .ambient-blob {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(60px);
-    opacity: 0.55;
-    pointer-events: none;
-    will-change: transform;
-  }
-  [data-theme='dark'] .ambient-blob {
-    opacity: 0.16;
-  }
 }
 
-@keyframes shine {
-  0% { transform: translateX(-120%) skewX(-20deg); }
-  60%, 100% { transform: translateX(260%) skewX(-20deg); }
-}
 @keyframes shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }

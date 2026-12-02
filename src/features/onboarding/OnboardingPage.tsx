@@ -6,13 +6,13 @@ import { Mascot } from '@/components/finance';
 import { useProfile } from '@/data/hooks';
 import { updateRecord } from '@/data/repo';
 import { useAuthStore } from '@/stores/authStore';
-import type { MascotMood } from '@/domain/finance/alerts';
+import type { MascotExpression } from '@/assets/sprites/mascot';
 import { useMotionReduced } from '@/hooks/usePreferences';
 
-const STEPS: { title: string; body: string; icon: string; mood: MascotMood }[] = [
-  { title: 'Atur budget bulananmu', body: 'Tentukan saldo awal, budget pengeluaran, dan target tabungan untuk tiap bulan.', icon: 'target', mood: 'happy' },
+const STEPS: { title: string; body: string; icon: string; mood: MascotExpression }[] = [
+  { title: 'Atur budget bulananmu', body: 'Tentukan saldo awal, budget pengeluaran, dan target tabungan untuk tiap bulan.', icon: 'target', mood: 'excited' },
   { title: 'Catat transaksi harian', body: 'Tambah manual dalam hitungan detik, atau scan struk belanja dengan kamera.', icon: 'receipt', mood: 'happy' },
-  { title: 'Pantau kesehatan keuangan', body: 'Koin akan memberi tanda saat budget mulai menipis — tanpa menghakimi.', icon: 'chart', mood: 'concerned' },
+  { title: 'Pantau kesehatan keuangan', body: 'Koin akan memberi tanda saat budget mulai menipis — tanpa menghakimi.', icon: 'chart', mood: 'encouraging' },
   { title: 'Capai target tabunganmu', body: 'Isi peti harta sedikit demi sedikit dan rayakan setiap pencapaian.', icon: 'chest', mood: 'celebrate' },
 ];
 
@@ -31,8 +31,8 @@ export function OnboardingPage() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-bg px-4 py-10">
-      <div className="pixel-box w-full max-w-md bg-surface p-6 text-center">
-        <p className="mb-2 text-sm text-ink-muted">Halo, {profile?.display_name ?? user?.displayName}! Aku Koin.</p>
+      <div className="pixel-box w-full max-w-md p-6 text-center sm:p-8">
+        <p className="pixel-corners mx-auto mb-3 inline-block bg-primary-soft px-3 py-1.5 font-pixel text-sm text-primary-strong">Halo, {profile?.display_name ?? user?.displayName}! Aku Koin.</p>
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
@@ -42,20 +42,20 @@ export function OnboardingPage() {
             className="flex flex-col items-center gap-3"
           >
             <Mascot mood={s.mood} size={120} />
-            <span className="flex items-center gap-2 font-pixel text-sm text-ink-muted"><PixelIcon name={s.icon} size={14} /> Langkah {step + 1} dari {STEPS.length}</span>
-            <h1 className="font-pixel text-2xl font-bold">{s.title}</h1>
+            <span className="flex items-center gap-2 text-sm font-medium text-ink-muted"><PixelIcon name={s.icon} size={14} /> Langkah {step + 1} dari {STEPS.length}</span>
+            <h1 className="text-2xl font-bold tracking-tight">{s.title}</h1>
             <p className="text-ink-muted">{s.body}</p>
           </motion.div>
         </AnimatePresence>
         <div className="my-5 flex justify-center gap-2" aria-hidden>
-          {STEPS.map((_, i) => <span key={i} className={i === step ? 'h-2 w-6 bg-coin' : 'h-2 w-2 bg-ink/25'} />)}
+          {STEPS.map((_, i) => <span key={i} className={i === step ? 'h-2 w-6 bg-primary-strong transition-all duration-200' : 'h-2 w-2 bg-border transition-all duration-200'} />)}
         </div>
         <div className="flex justify-between gap-3">
-          <PixelButton variant="ghost" onClick={finish}>Lewati</PixelButton>
+          <PixelButton variant="secondary" onClick={finish}>Lewati</PixelButton>
           {step < STEPS.length - 1 ? (
-            <PixelButton variant="gold" icon="arrow-right" onClick={() => setStep(step + 1)}>Lanjut</PixelButton>
+            <PixelButton variant="primary" icon="arrow-right" onClick={() => setStep(step + 1)}>Lanjut</PixelButton>
           ) : (
-            <PixelButton variant="gold" icon="check" onClick={finish}>Mulai atur budget</PixelButton>
+            <PixelButton variant="primary" icon="check" onClick={finish}>Mulai atur budget</PixelButton>
           )}
         </div>
       </div>

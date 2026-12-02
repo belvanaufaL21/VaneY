@@ -33,9 +33,9 @@ export function SavingsPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-pixel text-2xl font-bold">Tabungan</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Tabungan</h1>
         <div className="flex gap-2">
-          <PixelButton variant="gold" icon="plus" onClick={() => openQuickAdd('savings_allocation')}>Tabung</PixelButton>
+          <PixelButton variant="primary" icon="plus" onClick={() => openQuickAdd('savings_allocation')}>Tabung</PixelButton>
           <PixelButton variant="surface" onClick={() => openQuickAdd('savings_withdrawal')}>Ambil</PixelButton>
         </div>
       </div>
@@ -46,7 +46,7 @@ export function SavingsPage() {
             <SavingsChest pct={null} size={88} />
             <div>
               <p className="text-sm font-medium">Total tabungan (semua periode)</p>
-              <p className="font-pixel text-3xl font-bold">{formatRupiah(total, { hidden })}</p>
+              <p className="text-3xl font-bold tabular tracking-tight">{formatRupiah(total, { hidden })}</p>
               <p className="text-xs">Hanya bertambah saat kamu mencatat alokasi tabungan.</p>
             </div>
           </div>
@@ -65,7 +65,7 @@ export function SavingsPage() {
 
       <PixelCard title="Target Pribadi" icon="chest" action={<PixelButton size="sm" variant="primary" icon="plus" onClick={() => setEditing('new')}>Target baru</PixelButton>}>
         {active.length === 0 ? (
-          <PixelEmptyState icon="chest" title="Belum ada target" body="Contoh: Dana darurat, laptop baru, liburan." action={<PixelButton variant="gold" icon="plus" onClick={() => setEditing('new')}>Buat target</PixelButton>} />
+          <PixelEmptyState icon="chest" title="Belum ada target" body="Contoh: Dana darurat, laptop baru, liburan." action={<PixelButton variant="primary" icon="plus" onClick={() => setEditing('new')}>Buat target</PixelButton>} />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {active.map((g) => <GoalCard key={g.id} goal={g} txs={txs} onEdit={() => setEditing(g)} onArchive={() => setArchiving(g)} />)}
@@ -119,9 +119,9 @@ function GoalCard({ goal, txs, onEdit, onArchive }: { goal: SavingsGoal; txs: Pa
         {MILESTONES.map((m) => <PixelBadge key={m} tone={p.pct != null && p.pct >= m ? 'gold' : 'muted'}>{m}%</PixelBadge>)}
       </div>
       <div className="flex flex-wrap gap-2">
-        <PixelButton size="sm" variant="gold" onClick={() => openQuickAdd('savings_allocation')}>Tabung</PixelButton>
-        <PixelButton size="sm" variant="ghost" onClick={onEdit}>Ubah</PixelButton>
-        <PixelButton size="sm" variant="ghost" onClick={onArchive}>Arsip</PixelButton>
+        <PixelButton size="sm" variant="primary" onClick={() => openQuickAdd('savings_allocation')}>Tabung</PixelButton>
+        <PixelButton size="sm" variant="secondary" onClick={onEdit}>Ubah</PixelButton>
+        <PixelButton size="sm" variant="secondary" onClick={onArchive}>Arsip</PixelButton>
       </div>
     </div>
   );
@@ -148,7 +148,7 @@ function GoalModal({ goal, onClose }: { goal: SavingsGoal | 'new' | null; onClos
           <PixelInput label="Tenggat (opsional)" type="date" {...register('deadline', { setValueAs: (v) => v || null })} />
           <div className="flex flex-wrap justify-between gap-2">
             {existing ? <PixelButton variant="danger" size="sm" icon="trash" onClick={() => setConfirmDelete(true)}>Hapus</PixelButton> : <span />}
-            <PixelButton type="submit" variant="gold" icon="check" loading={isSubmitting}>Simpan</PixelButton>
+            <PixelButton type="submit" variant="primary" icon="check" loading={isSubmitting}>Simpan</PixelButton>
           </div>
         </form>
       </PixelModal>

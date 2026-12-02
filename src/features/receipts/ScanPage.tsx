@@ -141,7 +141,7 @@ export function ScanPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex items-center gap-2">
-        <h1 className="font-pixel text-2xl font-bold">Scan Struk</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Scan Struk</h1>
         <PixelBadge tone="muted" icon="lock">Diproses di perangkat</PixelBadge>
       </div>
 
@@ -151,17 +151,17 @@ export function ScanPage() {
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={(e) => { e.preventDefault(); setDragOver(false); void handleFile(e.dataTransfer.files?.[0]); }}
-            className={`flex flex-col items-center gap-4 rounded-[1.75rem] border-2 border-dashed p-6 text-center transition-[background-color,border-color,transform] duration-300 ease-spring ${dragOver ? 'scale-[1.01] border-moss bg-lavender/30' : 'border-border/60 bg-raised/40'}`}
+            className={`flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed p-6 text-center transition-[background-color,border-color] duration-150 ${dragOver ? 'border-primary-strong bg-primary-soft' : 'border-border bg-surface-2/60'}`}
           >
-            <Mascot mood="happy" size={72} />
+            <Mascot mood="idle" size={72} />
             <p className="max-w-md text-sm text-ink-muted">
               Foto struk dengan kamera, pilih dari galeri, atau seret gambar ke sini (JPG, PNG, WebP, maks 10 MB). Teks dibaca di perangkatmu — tidak dikirim ke layanan AI.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <PixelButton variant="gold" icon="camera" onClick={() => cameraInput.current?.click()}>Ambil foto</PixelButton>
+              <PixelButton variant="primary" icon="camera" onClick={() => cameraInput.current?.click()}>Ambil foto</PixelButton>
               <PixelButton variant="surface" icon="upload" onClick={() => fileInput.current?.click()}>Pilih gambar</PixelButton>
               {'mediaDevices' in navigator ? (
-                <PixelButton variant="ghost" icon="camera" className="hidden lg:inline-flex" onClick={() => setWebcam(true)}>Webcam</PixelButton>
+                <PixelButton variant="secondary" icon="camera" className="hidden lg:inline-flex" onClick={() => setWebcam(true)}>Webcam</PixelButton>
               ) : null}
             </div>
             <p className="hidden text-xs text-ink-muted lg:block">Tips: seret & lepas file struk dari File Explorer.</p>
@@ -171,7 +171,7 @@ export function ScanPage() {
           </div>
           {error ? <p role="alert" className="mt-3 text-sm font-semibold text-danger">{error}</p> : null}
           <div className="mt-4 text-center">
-            <PixelButton variant="ghost" size="sm" onClick={() => { setParsed(null); setStage('review'); }}>Isi manual tanpa scan</PixelButton>
+            <PixelButton variant="secondary" size="sm" onClick={() => { setParsed(null); setStage('review'); }}>Isi manual tanpa scan</PixelButton>
           </div>
         </PixelCard>
       ) : null}
@@ -185,7 +185,7 @@ export function ScanPage() {
               <img src={previewUrl} alt="Pratinjau struk" className="max-h-[60vh] object-contain" />
               {stage === 'scanning' && !reduced ? (
                 <motion.div
-                  className="absolute inset-x-0 h-1 bg-coin shadow-[0_0_12px_4px_rgba(244,209,122,0.8)]"
+                  className="absolute inset-x-0 h-1 bg-primary-strong shadow-[0_0_12px_4px_rgb(var(--primary)/0.8)]"
                   initial={{ top: '0%' }}
                   animate={{ top: `${Math.max(2, Math.round(progress.progress * 100))}%` }}
                   transition={{ duration: 0.3, ease: 'linear' }}
@@ -204,20 +204,20 @@ export function ScanPage() {
                   {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
                     <label key={side} className="flex flex-col">
                       <span className="text-xs text-ink-muted">{{ top: 'Atas', bottom: 'Bawah', left: 'Kiri', right: 'Kanan' }[side]} {crop[side]}%</span>
-                      <input type="range" min={0} max={45} value={crop[side]} onChange={(e) => setCrop((c) => ({ ...c, [side]: Number(e.target.value) }))} className="accent-[#8C74A3]" />
+                      <input type="range" min={0} max={45} value={crop[side]} onChange={(e) => setCrop((c) => ({ ...c, [side]: Number(e.target.value) }))} className="" />
                     </label>
                   ))}
                 </fieldset>
                 <div className="flex flex-wrap justify-between gap-2">
-                  <PixelButton variant="ghost" onClick={reset}>Ganti gambar</PixelButton>
-                  <PixelButton variant="gold" icon="search" onClick={runOcr}>Baca struk</PixelButton>
+                  <PixelButton variant="secondary" onClick={reset}>Ganti gambar</PixelButton>
+                  <PixelButton variant="primary" icon="search" onClick={runOcr}>Baca struk</PixelButton>
                 </div>
               </div>
             ) : null}
             {stage === 'scanning' ? (
               <div className="mt-4 space-y-2" aria-live="polite">
-                <p className="flex items-center gap-2 text-sm font-semibold"><Mascot mood="happy" size={28} /> {progress.status}… {Math.round(progress.progress * 100)}%</p>
-                <div className="h-3 bg-surface-2"><div className="h-full bg-coin transition-all" style={{ width: `${Math.round(progress.progress * 100)}%` }} /></div>
+                <p className="flex items-center gap-2 text-sm font-semibold"><Mascot mood="excited" size={28} bubble={false} /> {progress.status}… {Math.round(progress.progress * 100)}%</p>
+                <div className="pixel-corners-sm h-3 bg-surface-2"><div className="h-full bg-bar-healthy transition-all" style={{ width: `${Math.round(progress.progress * 100)}%` }} /></div>
                 <p className="text-xs text-ink-muted">Pemindaian pertama memuat mesin OCR (±8 MB) lalu disimpan untuk penggunaan offline.</p>
               </div>
             ) : null}
@@ -226,7 +226,7 @@ export function ScanPage() {
                 <p role="alert" className="text-sm font-semibold text-danger">{error}</p>
                 <div className="flex flex-wrap gap-2">
                   <PixelButton variant="surface" icon="sync" onClick={() => setStage('adjust')}>Coba lagi</PixelButton>
-                  <PixelButton variant="gold" onClick={() => setStage('review')}>Isi manual</PixelButton>
+                  <PixelButton variant="primary" onClick={() => setStage('review')}>Isi manual</PixelButton>
                 </div>
               </div>
             ) : null}

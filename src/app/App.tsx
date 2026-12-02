@@ -39,14 +39,14 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, ref
 function FullScreenLoader({ label = 'Memuat Vaney…' }: { label?: string }) {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-bg" role="status">
-      <Mascot mood="happy" size={72} />
+      <Mascot mood="idle" size={72} />
       <p className="font-pixel text-lg">{label}</p>
     </div>
   );
 }
 
 function PageFallback() {
-  return <div className="flex justify-center py-16" role="status"><Mascot mood="happy" size={48} /></div>;
+  return <div className="flex justify-center py-16" role="status"><Mascot mood="idle" size={48} /></div>;
 }
 
 /** Redirects unauthenticated users to /login; first-time users to onboarding. */
@@ -80,13 +80,13 @@ function Root() {
 }
 
 function NotFound() {
-  return <PixelEmptyState icon="search" title="Halaman tidak ditemukan" body="Mungkin tautannya salah." action={<a href="/"><PixelButton variant="gold">Ke beranda</PixelButton></a>} />;
+  return <PixelEmptyState icon="search" title="Halaman tidak ditemukan" body="Mungkin tautannya salah." action={<a href="/"><PixelButton variant="primary">Ke beranda</PixelButton></a>} />;
 }
 
 function RouteError() {
   return (
     <div className="flex min-h-dvh items-center justify-center p-4">
-      <PixelEmptyState icon="warning" title="Ups, terjadi kesalahan" body="Halaman gagal dimuat. Jika kamu offline, bagian ini mungkin belum tersimpan untuk offline." action={<PixelButton variant="gold" onClick={() => window.location.reload()}>Muat ulang</PixelButton>} />
+      <PixelEmptyState icon="warning" title="Ups, terjadi kesalahan" body="Halaman gagal dimuat. Jika kamu offline, bagian ini mungkin belum tersimpan untuk offline." action={<PixelButton variant="primary" onClick={() => window.location.reload()}>Muat ulang</PixelButton>} />
     </div>
   );
 }

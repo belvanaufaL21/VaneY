@@ -31,7 +31,7 @@ Vaney is a pixel-art personal finance PWA targeting **Android mobile and Windows
 - Percentages with a zero denominator return `null`, which renders as "—" or "tidak tersedia", never NaN or Infinity.
 - UI primitives live in `src/components/pixel` (PixelButton, PixelLinkButton for links, PixelCard, …). Never nest a `<button>` inside a `<Link>`.
 - Status is never conveyed by color alone; badges carry text labels.
-- Look and feel: "Cotton Candy" (docs/DESIGN_SYSTEM.md). Use rounded glass cards, pills and gradients; avoid adding new framed boxes. Pastels (`lavender`, `sky`, `rose`, `peach`) are fills only, so put `on-pastel` on the element to keep plum text in dark mode. The legacy names `forest`/`coin`/`leaf`/`alert` map to plum/lavender/sky/rose and must not be used as text colors.
+- Look and feel: "Elegant White & Pastel Pixel" (docs/DESIGN_SYSTEM.md). Use white cards with hairline borders, a lavender `primary` and sparing pastels; pixel art only for mascot, icons and decorations. Use theme tokens (`bg-primary`, `text-ink`, `bg-success-bg text-success`, …) and `src/styles/palette.ts` for hex; never hard-code colors. Pastels (`mint`, `butter`, `peach`, `pink`, `baby`, `coral`, `lavender`) are fills only with charcoal text, so put `on-pastel` on the element in dark mode. Keep `tests/unit/contrast.test.ts` passing.
 - Respect reduced motion through `useMotionReduced()`.
 
 ## Where things are

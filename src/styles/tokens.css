@@ -1,52 +1,86 @@
 /*
- * Vaney semantic design tokens (RGB triplets for Tailwind alpha support).
- * Palette "Cotton Candy":
- *   Background #FFF7FC · Surface #F2DEF0 · Primary #D3BCEB · Accent #BBDFF2 · Alert #F3BCC6 · Text #594760
- * Contrast (WCAG): ink on bg 8.0:1, on surface 6.6:1; ink-muted ≥ 4.5:1 on both; ink on primary 4.9:1,
- * on accent 6.0:1, on alert 5.1:1. Status text colours (success/warning/danger) ≥ 4.5:1 on bg and surface.
- * Pastels are used as fills only; text on them is always ink.
+ * Vaney design tokens — "Elegant White & Pastel Pixel" (Lavender Bliss).
+ * Values are RGB triplets so Tailwind can apply alpha (`bg-primary/40`).
+ * Rule of thumb: ~70 % white/neutral, ~20 % lavender, ~10 % pastel accents.
+ * Pastel backgrounds always carry dark text (the *-fg tokens or --ink), never white.
+ * Contrast is checked by tests/unit/contrast.test.ts.
  */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: 255 247 252; /* #FFF7FC */
-  --surface: 242 222 240; /* #F2DEF0 */
-  --surface-2: 233 207 231; /* deeper surface for hovers/insets */
-  --raised: 255 255 255; /* inputs, sheets, floating bars */
-  --border: 211 188 235; /* primary, used as soft outline */
-  --shadow: 89 71 96; /* plum, always used with low alpha */
-  --ink: 89 71 96; /* #594760 */
-  --ink-muted: 114 94 123;
-  --action: 211 188 235; /* #D3BCEB */
-  --action-2: 187 223 242; /* gradient partner (#BBDFF2) */
-  --action-ink: 89 71 96;
-  --accent: 187 223 242; /* #BBDFF2 */
-  --alert: 243 188 198; /* #F3BCC6 */
-  --success: 39 106 122;
-  --warning: 138 90 31;
-  --danger: 163 57 86;
-  --danger-ink: 255 255 255;
-  --focus: 155 123 196;
+  /* Foundation */
+  --bg: 255 255 255; /* #FFFFFF */
+  --surface: 255 255 255; /* cards */
+  --surface-2: 248 247 252; /* #F8F7FC secondary surface, tracks, hovers */
+  --raised: 255 255 255; /* inputs, sheets, nav */
+  --border: 232 228 240; /* #E8E4F0 */
+  --shadow: 92 83 108; /* pixel outline, used at low alpha for shadows */
+  --outline: 92 83 108; /* #5C536C pixel outline */
+  --ink: 63 63 74; /* #3F3F4A primary text */
+  --ink-muted: 110 110 122; /* #6E6E7A secondary text */
+  --ink-subtle: 133 131 145; /* #858391 muted text (large/secondary only) */
+
+  /* Brand */
+  --primary: 205 183 246; /* #CDB7F6 */
+  --primary-hover: 191 163 238; /* #BFA3EE */
+  --primary-active: 171 141 223; /* #AB8DDF */
+  --primary-soft: 240 233 252; /* #F0E9FC */
+  --primary-strong: 121 89 173; /* #7959AD — text/icons in brand colour */
+  --action-ink: 63 63 74; /* text on primary */
+
+  /* Semantic status (bg = pastel fill, fg = text on that fill and on white) */
+  --success-bg: 213 239 217; /* #D5EFD9 */
+  --success: 50 100 67; /* #326443 */
+  --warning-bg: 247 231 168; /* #F7E7A8 */
+  --warning: 121 91 24; /* #795B18 */
+  --danger-bg: 243 191 194; /* #F3BFC2 */
+  --danger: 138 48 60; /* #8A303C (spec #983B46 darkened: 4.28:1 → ≥4.5:1 on #F3BFC2) */
+  --info-bg: 207 227 248; /* #CFE3F8 */
+  --info: 53 92 136; /* #355C88 */
+
+  /* Progress fills: deeper than the pastels so bars read on the light track */
+  --bar-healthy: 146 115 208; /* #9273D0 */
+  --bar-attention: 168 132 42; /* #A8842A */
+  --bar-warning: 200 112 63; /* #C8703F */
+  --bar-over: 201 84 102; /* #C95466 */
+
+  --focus: 121 89 173;
 }
 
+/* Dark: muted charcoal with controlled lavender, not an inversion of light mode. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: 36 27 42; /* #241B2A, deep plum */
-  --surface: 52 39 60;
-  --surface-2: 68 52 78;
-  --raised: 61 46 70;
-  --border: 211 188 235;
+  --bg: 24 24 30; /* #18181E */
+  --surface: 33 32 41; /* #212029 */
+  --surface-2: 42 40 52; /* #2A2834 */
+  --raised: 38 37 48; /* #262530 */
+  --border: 58 55 72; /* #3A3748 */
   --shadow: 0 0 0;
-  --ink: 255 247 252;
-  --ink-muted: 214 196 220;
-  --action: 211 188 235;
-  --action-2: 187 223 242;
-  --action-ink: 89 71 96;
-  --accent: 187 223 242;
-  --alert: 243 188 198;
-  --success: 187 223 242;
-  --warning: 246 214 160;
-  --danger: 243 188 198;
-  --danger-ink: 89 71 96;
-  --focus: 211 188 235;
+  --outline: 20 18 26;
+  --ink: 240 238 246; /* #F0EEF6 */
+  --ink-muted: 184 180 198; /* #B8B4C6 */
+  --ink-subtle: 150 146 166; /* #9692A6 */
+
+  --primary: 205 183 246;
+  --primary-hover: 216 199 249;
+  --primary-active: 191 163 238;
+  --primary-soft: 50 43 70; /* #322B46 dim lavender */
+  --primary-strong: 205 183 246; /* lavender reads as the brand on charcoal */
+  --action-ink: 40 33 56; /* #282138 */
+
+  --success-bg: 36 62 45;
+  --success: 168 222 180;
+  --warning-bg: 66 55 22;
+  --warning: 240 214 140;
+  --danger-bg: 78 36 44;
+  --danger: 245 178 186;
+  --info-bg: 32 52 78;
+  --info: 170 204 240;
+
+  --bar-healthy: 205 183 246;
+  --bar-attention: 240 214 140;
+  --bar-warning: 248 180 140;
+  --bar-over: 245 150 162;
+
+  --focus: 205 183 246;
 }

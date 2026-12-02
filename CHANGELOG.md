@@ -33,6 +33,20 @@ All notable changes to Vaney are documented here. Format: [Keep a Changelog](htt
 - Invalid `<a><button>` nesting was replaced by `PixelLinkButton`.
 - On mobile, the "siap digunakan offline" banner could permanently cover buttons on first visit. It now hides itself after 4 seconds.
 
+### Changed: "Elegant White & Pastel Pixel" redesign (2026-12-02, not yet deployed)
+- Palette "Lavender Bliss": a white foundation, lavender primary #CDB7F6, and pastel accents (mint, butter, peach, pink, baby blue, coral). Charcoal text on every pastel. The dark theme is muted charcoal with lavender.
+- Contrast is enforced by `tests/unit/contrast.test.ts`. The spec's danger text (#983B46) was darkened to #8A303C, and the progress fills were deepened so they read against the track.
+- Restyled surfaces and controls:
+  - White cards with hairline borders and soft shadows. The glass, gradients and ambient blobs were removed.
+  - Lavender primary buttons with a pixel "press"; white secondary buttons; coral destructive buttons.
+  - Inputs with a lavender focus ring.
+  - Navigation: white, with a lavender active pill.
+- Typography: Pixelify is kept only for the logo, greeting, mascot speech and celebrations. Page titles, amounts, inputs and charts use Inter.
+- Mascot Koin redrawn as a lavender pixel heart (pink cheeks, mint hands, heart speech bubble), with 7 expressions (idle, happy, excited, concerned, encouraging, celebrate, sleeping) and blinking. App icons and logo regenerated from it.
+- New default category colours follow the pastel mapping. Categories that already exist keep their stored colours.
+- Report charts use pastel fills with outlines and readable legends in both themes.
+- `npm run screenshots` captures light and dark screenshots on emulated Android and Windows.
+
 ### Changed: "Cotton Candy" redesign (2026-12-02, not yet deployed)
 - New palette: background #FFF7FC, surface #F2DEF0, primary #D3BCEB, accent #BBDFF2, alert #F3BCC6, text #594760. The light and dark themes are contrast-checked. App icons, theme colour, category colours and chart colours were updated to match.
 - The boxy pixel frames are replaced by rounded glass cards, pill buttons and chips, rounded inputs with a focus glow, and smooth gradient progress bars.

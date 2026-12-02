@@ -1,4 +1,4 @@
-// Generates Vaney's original pixel-art app icon (wallet + gold coin) as PNG and SVG.
+// Generates Vaney's original pixel-art app icon (Koin, the lavender heart mascot) as PNG and SVG.
 // Pure Node (zlib) PNG encoder — no image dependencies. Output: public/icons/*
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -9,48 +9,32 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'public', 'icons');
 mkdirSync(outDir, { recursive: true });
 
+const fromHex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16), 255];
 const C = {
-  // Cotton Candy: lavender tile, deep-lavender wallet, sky strap; the coin stays gold.
-  bg: [211, 188, 235, 255],
-  wallet: [126, 102, 144, 255],
-  walletDark: [89, 71, 96, 255],
-  leaf: [187, 223, 242, 255],
-  gold: [244, 209, 122, 255],
-  goldDark: [201, 150, 46, 255],
-  goldLight: [255, 244, 196, 255],
-  outline: [89, 71, 96, 255],
-  cream: [255, 247, 252, 255],
+  // "Elegant White & Pastel Pixel": soft lavender tile with Koin, the lavender heart mascot.
+  bg: fromHex('#F0E9FC'),
 };
+// Mirrors MASCOT_PALETTE in src/assets/sprites/mascot.ts.
+const PALETTE = {
+  o: fromHex('#5C536C'), l: fromHex('#CDB7F6'), h: fromHex('#F0E9FC'), d: fromHex('#B79CEB'), e: fromHex('#3F3F4A'),
+  p: fromHex('#F4B6CC'), g: fromHex('#C8EBCF'), G: fromHex('#8DC79C'), w: fromHex('#FFFFFF'),
+};
+// mascotGrid('happy') rows 1–16 (the blank top row and ground shadow are dropped to fit 16×16).
+const KOIN = [
+  '..oooo....oooo..', '.ohhllo..ollllo.', 'ohhlllloollllllo', 'ohlllllllllllldo',
+  'ollllllllllllldo', 'ollllellllellldo', 'olllelellelelldo', 'ollppllllllppldo',
+  'olllllellelllldo', '.ollllleelllldo.', '..ollllllllldo..', '.ggollllllldogg.',
+  '.GG.ollllldo.GG.', '.....ollldo.....', '......oldo......', '.......oo.......',
+];
 
-/** 32×32 content grid (null = transparent). */
+/** 32×32 content grid (null = transparent): the 16×16 mascot at 2×. */
 function drawContent() {
   const g = Array.from({ length: 32 }, () => Array(32).fill(null));
-  const set = (x, y, c) => { if (x >= 0 && y >= 0 && x < 32 && y < 32) g[y][x] = c; };
-  const rect = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, c); };
-  // Coin (behind wallet)
-  const cx = 15.5, cy = 10.5;
-  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-    const d = Math.hypot(x - cx, y - cy);
-    if (d <= 7.2) set(x, y, C.outline);
-    if (d <= 6.2) set(x, y, C.gold);
-    if (d <= 6.2 && d > 5.0 && x + y > cx + cy + 2) set(x, y, C.goldDark);
-    if (d <= 4.0 && d > 3.0) set(x, y, C.goldDark);
-  }
-  rect(15, 7, 16, 14, C.goldDark); // coin mark
-  set(12, 6, C.goldLight); set(11, 7, C.goldLight); set(11, 8, C.goldLight); set(13, 5, C.goldLight);
-  // Wallet body
-  rect(3, 14, 28, 28, C.outline);
-  rect(4, 15, 27, 27, C.wallet);
-  rect(4, 15, 27, 16, C.leaf); // flap highlight
-  rect(4, 26, 27, 27, C.walletDark);
-  // Stitching
-  for (let x = 6; x <= 25; x += 2) set(x, 18, C.walletDark);
-  // Clasp
-  rect(20, 19, 28, 24, C.outline);
-  rect(21, 20, 27, 23, C.leaf);
-  rect(23, 21, 24, 22, C.gold);
-  // Sparkles
-  for (const [x, y] of [[5, 6], [26, 4]]) { set(x, y, C.cream); set(x - 1, y, C.cream); set(x + 1, y, C.cream); set(x, y - 1, C.cream); set(x, y + 1, C.cream); }
+  KOIN.forEach((row, y) => [...row].forEach((ch, x) => {
+    const c = PALETTE[ch];
+    if (!c) return;
+    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) g[y * 2 + dy][x * 2 + dx] = c;
+  }));
   return g;
 }
 

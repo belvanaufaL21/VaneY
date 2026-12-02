@@ -106,7 +106,7 @@ export function RecapPage() {
         ) : (
           <div className="space-y-3 text-sm">
             <p>Siapkan {periodLabel(nm.year, nm.month)}. Kamu bisa memilih membawa sisa saldo ({formatRupiah(carryOverAmount(s))}) dan memakai ulang budget kategori — hanya jika kamu konfirmasi.</p>
-            <PixelLinkButton to={`/periods/new?from=${period.id}`} variant="gold" icon="plus">Buat periode {periodLabel(nm.year, nm.month)}</PixelLinkButton>
+            <PixelLinkButton to={`/periods/new?from=${period.id}`} variant="primary" icon="plus">Buat periode {periodLabel(nm.year, nm.month)}</PixelLinkButton>
           </div>
         )}
       </PixelCard>

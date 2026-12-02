@@ -25,7 +25,7 @@ function AuthLayout({ title, children, mood = 'happy' }: { title: string; childr
             <span className="lg:hidden"><Mascot mood={mood} size={48} /></span>
           </div>
           <PixelCard>
-            <h1 className="mb-4 font-pixel text-2xl font-bold">{title}</h1>
+            <h1 className="mb-4 text-2xl font-bold tracking-tight">{title}</h1>
             {children}
           </PixelCard>
         </div>
@@ -37,7 +37,7 @@ function AuthLayout({ title, children, mood = 'happy' }: { title: string; childr
 function ConfigNotice() {
   if (isSupabaseConfigured) return null;
   return (
-    <div className="mb-4 flex gap-2 bg-coin/60 p-3 text-sm text-forest" role="note">
+    <div className="mb-4 flex gap-2 rounded-xl bg-info-bg p-3 text-sm text-info" role="note">
       <PixelIcon name="info" size={14} className="mt-0.5 shrink-0" />
       <p>
         <strong>Supabase belum dikonfigurasi.</strong> Login cloud & sinkronisasi antar perangkat tidak tersedia. Gunakan
@@ -91,7 +91,7 @@ export function LoginPage() {
           <PixelInput label="Email" type="email" autoComplete="email" inputMode="email" error={errors.email?.message} {...register('email')} />
           <PixelInput label="Kata sandi" type="password" autoComplete="current-password" error={errors.password?.message} {...register('password')} />
           {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
-          <PixelButton type="submit" variant="gold" block loading={isSubmitting}>Masuk</PixelButton>
+          <PixelButton type="submit" variant="primary" block loading={isSubmitting}>Masuk</PixelButton>
           {googleAuthEnabled ? (
             <PixelButton variant="surface" block onClick={() => google().catch((e) => setError(authErrorMessage(e)))}>Masuk dengan Google</PixelButton>
           ) : null}
@@ -138,7 +138,7 @@ export function RegisterPage() {
           <PixelInput label="Kata sandi" type="password" autoComplete="new-password" hint="Minimal 8 karakter" error={errors.password?.message} {...register('password')} />
           <PixelInput label="Ulangi kata sandi" type="password" autoComplete="new-password" error={errors.confirm?.message} {...register('confirm')} />
           {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
-          <PixelButton type="submit" variant="gold" block loading={isSubmitting}>Daftar</PixelButton>
+          <PixelButton type="submit" variant="primary" block loading={isSubmitting}>Daftar</PixelButton>
           <p className="text-sm">Sudah punya akun? <Link to="/login" className="font-semibold underline">Masuk</Link></p>
         </form>
       )}
@@ -163,7 +163,7 @@ export function ForgotPasswordPage() {
         })}>
           <PixelInput label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
           {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
-          <PixelButton type="submit" variant="gold" block loading={isSubmitting}>Kirim tautan</PixelButton>
+          <PixelButton type="submit" variant="primary" block loading={isSubmitting}>Kirim tautan</PixelButton>
           <Link to="/login" className="text-sm font-semibold underline">Kembali ke halaman masuk</Link>
         </form>
       )}
@@ -190,7 +190,7 @@ export function ResetPasswordPage() {
           <PixelInput label="Kata sandi baru" type="password" autoComplete="new-password" error={errors.password?.message} {...register('password')} />
           <PixelInput label="Ulangi kata sandi" type="password" autoComplete="new-password" error={errors.confirm?.message} {...register('confirm')} />
           {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
-          <PixelButton type="submit" variant="gold" block loading={isSubmitting}>Simpan kata sandi</PixelButton>
+          <PixelButton type="submit" variant="primary" block loading={isSubmitting}>Simpan kata sandi</PixelButton>
         </form>
       )}
     </AuthLayout>

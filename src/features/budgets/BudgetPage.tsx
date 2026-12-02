@@ -9,6 +9,7 @@ import { BudgetWarningCard, StatTile } from '@/components/finance';
 import { useActiveAlerts } from './useAlertWatcher';
 import { useUiStore } from '@/stores/uiStore';
 import { useToday } from '@/hooks/useToday';
+import { PASTEL } from '@/styles/palette';
 import { useHideAmounts } from '@/hooks/usePreferences';
 
 export function BudgetPage() {
@@ -26,16 +27,16 @@ export function BudgetPage() {
 
   if (periods === undefined) return <PixelSkeleton className="h-96" />;
   if (!period) {
-    return <PixelCard><PixelEmptyState icon="target" title="Belum ada periode" action={<PixelLinkButton to="/periods/new" variant="gold" icon="plus">Buat periode</PixelLinkButton>} /></PixelCard>;
+    return <PixelCard><PixelEmptyState icon="target" title="Belum ada periode" action={<PixelLinkButton to="/periods/new" variant="primary" icon="plus">Buat periode</PixelLinkButton>} /></PixelCard>;
   }
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-pixel text-2xl font-bold">Budget · {periodLabel(period.year, period.month)}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Budget · {periodLabel(period.year, period.month)}</h1>
         <div className="flex gap-2">
           <PixelLinkButton to={`/periods/${period.id}/edit`} variant="surface" icon="edit">Ubah rencana</PixelLinkButton>
-          <PixelLinkButton to="/periods/new" variant="gold" icon="plus">Periode baru</PixelLinkButton>
+          <PixelLinkButton to="/periods/new" variant="primary" icon="plus">Periode baru</PixelLinkButton>
         </div>
       </div>
 
@@ -64,7 +65,7 @@ export function BudgetPage() {
                 <li key={c.categoryId ?? 'none'} className="space-y-1">
                   <div className="flex items-center justify-between gap-2 text-sm">
                     <span className="flex min-w-0 items-center gap-1.5 font-semibold">
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-forest" style={{ background: cat?.color ?? '#999' }}><PixelIcon name={cat?.icon ?? 'dots'} size={12} /></span>
+                      <span className="on-pastel pixel-corners-sm inline-flex h-5 w-5 shrink-0 items-center justify-center" style={{ background: cat?.color ?? PASTEL.neutral }}><PixelIcon name={cat?.icon ?? 'dots'} size={12} /></span>
                       <span className="truncate">{cat?.name ?? 'Tanpa kategori'}</span>
                     </span>
                     {c.budget != null ? <StatusBadge status={c.status} /> : <span className="text-xs text-ink-muted">tanpa budget</span>}
@@ -92,8 +93,8 @@ export function BudgetPage() {
                 </div>
                 <div className="flex gap-2">
                   {s ? <StatusBadge status={s.budgetStatus} /> : null}
-                  <PixelButton size="sm" variant="ghost" onClick={() => setSelected(p.id)}>Buka</PixelButton>
-                  <PixelLinkButton to={`/recap/${p.id}`} size="sm" variant="ghost">Rekap</PixelLinkButton>
+                  <PixelButton size="sm" variant="secondary" onClick={() => setSelected(p.id)}>Buka</PixelButton>
+                  <PixelLinkButton to={`/recap/${p.id}`} size="sm" variant="secondary">Rekap</PixelLinkButton>
                 </div>
               </li>
             );

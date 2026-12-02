@@ -14,6 +14,24 @@
 | CSP + on-device OCR (manual, TC-SEC-01) | `npm run preview` + browser | ✅ 0 CSP violations; synthetic receipt read in ~3–4 s, 94% confidence, total Rp36.300 correct (SUBTOTAL/TUNAI/KEMBALI ignored), amount/date/time/merchant pre-filled, nothing auto-saved |
 | Secrets in bundle (TC-SEC-02) | grep `dist` for `sb_secret_…` keys | ✅ none (only the public publishable key and the prefix check in code) |
 
+## "Elegant White & Pastel Pixel" redesign check (2026-12-02, local only, not deployed)
+| Suite | Result |
+|---|---|
+| `npm run check` (ESLint, tsc, Vitest) | ✅ 0 lint problems, 0 type errors, **296 / 296** tests in 13 files. Includes the new `contrast.test.ts` (71 WCAG checks, both themes) and 83 sprite tests. |
+| `npm run build` | ✅ PWA precache 68 entries (1,947 KiB) |
+| `npm run test:e2e` | ✅ **12 / 12** (android-mobile + windows-desktop) |
+| `npm run screenshots` | ✅ 40 screenshots captured: dashboard, onboarding, transaction form, scanner, savings, budget, reports, settings, transactions, achievements × Android/Windows × light/dark. Reviewed visually. |
+
+- **Defects found and fixed:**
+  - Four contrast failures in the requested palette (danger text, three progress fills).
+  - Charcoal text on the pressed lavender was only 3.8:1, so the pressed state now keeps the hover fill.
+  - Report bars and the legend were nearly invisible in dark mode.
+- **Not executed:**
+  - real Android or Windows devices
+  - a Lighthouse rerun
+  - the production URL (the redesign has not been deployed)
+  - OCR with a real camera; the scanner screen was only rendered
+
 ## Cotton Candy redesign check (2026-12-02, local only)
 - Lint, typecheck, 213 tests, build and e2e 12/12 all green after the redesign.
 - Visual check in Mode Lokal (dev server, built-in browser):

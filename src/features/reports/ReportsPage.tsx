@@ -8,6 +8,7 @@ import { StatTile } from '@/components/finance';
 import { CategoryDonut, IncomeExpenseBars, SpendingPaceLine } from './charts';
 import { useToday } from '@/hooks/useToday';
 import { useHideAmounts } from '@/hooks/usePreferences';
+import { PASTEL } from '@/styles/palette';
 import { exportCsv, exportJsonBackup } from '@/features/settings/exporters';
 
 type Range = 'daily' | 'weekly' | 'monthly';
@@ -84,11 +85,11 @@ export function ReportsPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-pixel text-2xl font-bold">Laporan</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Laporan</h1>
         <div className="flex flex-wrap gap-2">
           <PixelButton size="sm" variant="surface" icon="download" onClick={() => void exportCsv(txs ?? [], lookup, `vaney-${period.year}-${String(period.month).padStart(2, '0')}.csv`)}>CSV</PixelButton>
           <PixelButton size="sm" variant="surface" icon="download" onClick={() => void exportJsonBackup()}>Backup JSON</PixelButton>
-          <PixelLinkButton to={`/recap/${period.id}`} size="sm" variant="gold" icon="trophy">Rekap bulanan</PixelLinkButton>
+          <PixelLinkButton to={`/recap/${period.id}`} size="sm" variant="primary" icon="trophy">Rekap bulanan</PixelLinkButton>
         </div>
       </div>
 
@@ -158,8 +159,8 @@ export function ReportsPage() {
               const cat = c.categoryId ? lookup?.get(c.categoryId) : undefined;
               return (
                 <li key={c.categoryId ?? 'none'} className="flex items-center gap-2 text-sm">
-                  <span className="w-5 font-pixel font-bold">{i + 1}.</span>
-                  <span className="inline-flex h-5 w-5 items-center justify-center text-forest" style={{ background: cat?.color ?? '#999' }}><PixelIcon name={cat?.icon ?? 'dots'} size={12} /></span>
+                  <span className="w-5 font-semibold tabular text-ink-muted">{i + 1}.</span>
+                  <span className="on-pastel pixel-corners-sm inline-flex h-5 w-5 items-center justify-center" style={{ background: cat?.color ?? PASTEL.neutral }}><PixelIcon name={cat?.icon ?? 'dots'} size={12} /></span>
                   <span className="flex-1 truncate">{cat?.name ?? 'Tanpa kategori'}</span>
                   <span className="tabular font-semibold">{formatRupiah(c.spent, { hidden })}</span>
                 </li>

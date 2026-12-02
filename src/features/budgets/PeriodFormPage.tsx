@@ -108,7 +108,7 @@ function PeriodForm({ existing, periods }: { existing: FinancialPeriod | null; p
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="flex items-center gap-2 font-pixel text-2xl font-bold">
+      <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
         <PixelIcon name="scroll" size={22} /> {existing ? `Ubah Rencana ${periodLabel(existing.year, existing.month)}` : 'Rencana Bulan Baru'}
       </h1>
       <form noValidate onSubmit={onSubmit} className="space-y-4">
@@ -134,7 +134,7 @@ function PeriodForm({ existing, periods }: { existing: FinancialPeriod | null; p
                   <p>Saldo {periodLabel(fromPeriod.year, fromPeriod.month)} sudah pernah dibawa ke periode lain.</p>
                 ) : (
                   <label className="flex items-start gap-2">
-                    <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[#8C74A3]" checked={useCarry} onChange={(e) => setUseCarry(e.target.checked)} />
+                    <input type="checkbox" className="mt-0.5 h-5 w-5" checked={useCarry} onChange={(e) => setUseCarry(e.target.checked)} />
                     <span>Bawa sisa saldo {periodLabel(fromPeriod.year, fromPeriod.month)} sebesar <strong>{formatRupiah(carryAmount)}</strong> sebagai saldo awal. (Tidak dipindahkan otomatis tanpa persetujuanmu.)</span>
                   </label>
                 )}
@@ -162,7 +162,7 @@ function PeriodForm({ existing, periods }: { existing: FinancialPeriod | null; p
         <PixelCard title="Budget per Kategori (opsional)" icon="target">
           {!existing && periods.length > 0 ? (
             <label className="mb-3 flex items-center gap-2 text-sm">
-              <input type="checkbox" className="h-5 w-5 accent-[#8C74A3]" checked={reuseBudgets} onChange={(e) => { setReuseBudgets(e.target.checked); setBudgetsInit(false); if (!e.target.checked) setCatBudgets({}); }} />
+              <input type="checkbox" className="h-5 w-5" checked={reuseBudgets} onChange={(e) => { setReuseBudgets(e.target.checked); setBudgetsInit(false); if (!e.target.checked) setCatBudgets({}); }} />
               Gunakan budget kategori dari periode sebelumnya
             </label>
           ) : null}
@@ -179,8 +179,8 @@ function PeriodForm({ existing, periods }: { existing: FinancialPeriod | null; p
 
         {error ? <p role="alert" className="font-semibold text-danger">{error}</p> : null}
         <div className="flex justify-end gap-3">
-          <PixelButton variant="ghost" onClick={() => navigate(-1)}>Batal</PixelButton>
-          <PixelButton type="submit" variant="gold" icon="check" loading={isSubmitting} disabled={duplicate}>
+          <PixelButton variant="secondary" onClick={() => navigate(-1)}>Batal</PixelButton>
+          <PixelButton type="submit" variant="primary" icon="check" loading={isSubmitting} disabled={duplicate}>
             {existing ? 'Simpan rencana' : 'Buat periode'}
           </PixelButton>
         </div>

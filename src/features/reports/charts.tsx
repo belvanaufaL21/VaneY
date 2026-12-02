@@ -1,12 +1,16 @@
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+
+/** Legend text in theme ink (recharts otherwise tints it with the series colour, unreadable for pastels). */
+const legendLabel = (value: string) => <span style={{ color: 'rgb(var(--ink-muted))' }}>{value}</span>;
 import type { Category } from '@/types/models';
 import type { CategorySpending } from '@/domain/finance/calculations';
 import { formatRupiah, formatRupiahCompact } from '@/domain/finance/money';
 import { useMotionReduced } from '@/hooks/usePreferences';
+import { CHART } from '@/styles/palette';
 
 const AXIS = { fontSize: 11, fill: 'rgb(var(--ink-muted))', fontFamily: 'Inter, sans-serif' };
 const tooltipStyle = {
-  contentStyle: { background: 'rgb(var(--raised))', border: 'none', borderRadius: 16, boxShadow: '0 12px 28px -12px rgb(var(--shadow) / 0.35)', fontSize: 12, color: 'rgb(var(--ink))' },
+  contentStyle: { background: 'rgb(var(--raised))', border: '1px solid rgb(var(--border))', borderRadius: 12, boxShadow: '0 12px 28px -12px rgb(var(--shadow) / 0.25)', fontSize: 12, color: 'rgb(var(--ink))' },
   labelStyle: { fontWeight: 700 },
 };
 const money = (v: unknown) => formatRupiah(Number(v));
@@ -17,14 +21,14 @@ export function CategoryDonut({ data, lookup, height = 220 }: { data: CategorySp
     .filter((d) => d.spent > 0)
     .map((d) => {
       const c = d.categoryId ? lookup?.get(d.categoryId) : undefined;
-      return { name: c?.name ?? 'Tanpa kategori', value: d.spent, color: c?.color ?? '#DCD3E0' };
+      return { name: c?.name ?? 'Tanpa kategori', value: d.spent, color: c?.color ?? CHART.neutral };
     });
   const total = rows.reduce((s, r) => s + r.value, 0);
   return (
     <figure className="relative" aria-label={`Diagram donat pengeluaran per kategori, total ${formatRupiah(total)}`}>
       <ResponsiveContainer width="100%" height={height}>
         <PieChart>
-          <Pie data={rows} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="88%" stroke="rgb(var(--bg))" strokeWidth={3} paddingAngle={2} cornerRadius={6} isAnimationActive={!reduced}>
+          <Pie data={rows} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="88%" stroke="rgb(var(--surface))" strokeWidth={2} paddingAngle={2} cornerRadius={3} isAnimationActive={!reduced}>
             {rows.map((r) => <Cell key={r.name} fill={r.color} />)}
           </Pie>
           <Tooltip formatter={money} {...tooltipStyle} />
@@ -47,10 +51,10 @@ export function IncomeExpenseBars({ data, height = 260 }: { data: { label: strin
         <XAxis dataKey="label" tick={AXIS} interval="preserveStartEnd" />
         <YAxis tick={AXIS} tickFormatter={(v) => formatRupiahCompact(v)} width={64} />
         <Tooltip formatter={money} {...tooltipStyle} cursor={{ fill: 'rgb(var(--surface-2))' }} />
-        <Legend wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="income" name="Pemasukan" fill="#BBDFF2" stroke="#594760" strokeWidth={1} radius={[8, 8, 0, 0]} isAnimationActive={!reduced} />
-        <Bar dataKey="expense" name="Pengeluaran" fill="#F3BCC6" stroke="#594760" strokeWidth={1} radius={[8, 8, 0, 0]} isAnimationActive={!reduced} />
-        {data.some((d) => d.savings) ? <Bar dataKey="savings" name="Tabungan" fill="#D3BCEB" stroke="#594760" strokeWidth={1} radius={[8, 8, 0, 0]} isAnimationActive={!reduced} /> : null}
+        <Legend wrapperStyle={{ fontSize: 12 }} formatter={legendLabel} />
+        <Bar dataKey="income" name="Pemasukan" fill={CHART.income} stroke={CHART.stroke} strokeWidth={1} radius={[4, 4, 0, 0]} isAnimationActive={!reduced} />
+        <Bar dataKey="expense" name="Pengeluaran" fill={CHART.expense} stroke={CHART.stroke} strokeWidth={1} radius={[4, 4, 0, 0]} isAnimationActive={!reduced} />
+        {data.some((d) => d.savings) ? <Bar dataKey="savings" name="Tabungan" fill={CHART.savings} stroke={CHART.stroke} strokeWidth={1} radius={[4, 4, 0, 0]} isAnimationActive={!reduced} /> : null}
       </BarChart>
     </ResponsiveContainer>
   );
@@ -65,9 +69,9 @@ export function SpendingPaceLine({ data, height = 260 }: { data: { label: string
         <XAxis dataKey="label" tick={AXIS} interval="preserveStartEnd" />
         <YAxis tick={AXIS} tickFormatter={(v) => formatRupiahCompact(v)} width={64} />
         <Tooltip formatter={money} {...tooltipStyle} />
-        <Legend wrapperStyle={{ fontSize: 12 }} />
-        <Line type="monotone" dataKey="ideal" name="Batas ideal" stroke="#8C74A3" strokeDasharray="6 4" strokeWidth={2} dot={false} isAnimationActive={!reduced} />
-        <Line type="monotone" dataKey="actual" name="Pengeluaran kumulatif" stroke="#C2577A" strokeWidth={3} dot={false} connectNulls={false} isAnimationActive={!reduced} />
+        <Legend wrapperStyle={{ fontSize: 12 }} formatter={legendLabel} />
+        <Line type="monotone" dataKey="ideal" name="Batas ideal" stroke={CHART.ideal} strokeDasharray="6 4" strokeWidth={2} dot={false} isAnimationActive={!reduced} />
+        <Line type="monotone" dataKey="actual" name="Pengeluaran kumulatif" stroke={CHART.actual} strokeWidth={3} dot={false} connectNulls={false} isAnimationActive={!reduced} />
       </LineChart>
     </ResponsiveContainer>
   );

@@ -12,15 +12,27 @@ import { playSfx } from '@/lib/sfx';
 
 // ───────────────────────── Button ─────────────────────────
 
-type Variant = 'primary' | 'gold' | 'ghost' | 'danger' | 'surface' | 'ink' | 'glass';
+/**
+ * primary   lavender fill, charcoal text, stepped pixel shadow that "presses" on click
+ * secondary white with a neutral border (aliases: ghost, glass)
+ * soft      lavender-soft fill with brand text (alias: gold)
+ * surface   secondary-surface fill
+ * danger    soft coral with dark red text
+ */
+type Variant = 'primary' | 'secondary' | 'soft' | 'surface' | 'danger' | 'ghost' | 'gold' | 'glass' | 'ink';
+const SECONDARY = 'bg-raised text-ink border border-border hover:border-primary hover:bg-primary-soft/40';
+const SOFT = 'bg-primary-soft text-primary-strong hover:bg-primary/40';
+const PRIMARY = 'bg-primary text-action-ink shadow-pixel hover:bg-primary-hover active:bg-primary-hover active:shadow-none active:translate-y-[3px]';
 const VARIANTS: Record<Variant, string> = {
-  ink: 'bg-plum text-cream shadow-soft hover:shadow-lift sheen',
-  glass: 'bg-white/55 on-pastel ring-1 ring-white/70 backdrop-blur hover:bg-white/80',
-  primary: 'candy-gradient on-pastel sheen shadow-glow hover:shadow-lift',
-  gold: 'candy-gradient-warm on-pastel sheen shadow-soft hover:shadow-lift',
-  ghost: 'bg-transparent text-ink ring-1 ring-border/70 hover:bg-surface/70',
-  danger: 'bg-danger text-danger-ink shadow-soft hover:shadow-lift',
-  surface: 'bg-surface text-ink hover:bg-surface-2',
+  primary: PRIMARY,
+  ink: PRIMARY,
+  secondary: SECONDARY,
+  ghost: SECONDARY,
+  glass: SECONDARY,
+  soft: SOFT,
+  gold: SOFT,
+  surface: 'bg-surface-2 text-ink hover:bg-primary-soft',
+  danger: 'bg-danger-bg text-danger border border-danger/25 hover:border-danger/60',
 };
 
 export interface PixelButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -31,14 +43,14 @@ export interface PixelButtonProps extends ButtonHTMLAttributes<HTMLButtonElement
   block?: boolean;
 }
 
-const BTN_SIZES = { sm: 'min-h-9 px-4 text-sm gap-1.5', md: 'min-h-11 px-5 text-[15px] gap-2', lg: 'min-h-12 px-6 text-base gap-2' };
+const BTN_SIZES = { sm: 'min-h-9 px-3.5 text-sm gap-1.5', md: 'min-h-11 px-4 text-[15px] gap-2', lg: 'min-h-12 px-5 text-base gap-2' };
 
 export function pixelButtonClass(variant: Variant = 'primary', size: 'sm' | 'md' | 'lg' = 'md', block?: boolean, className?: string) {
   return cn(
-    'group relative inline-flex select-none items-center justify-center rounded-full font-semibold',
-    'transition-[transform,box-shadow,background-color] duration-300 ease-spring',
-    'hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.96] active:duration-100',
-    'disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0 disabled:active:scale-100',
+    'group relative inline-flex select-none items-center justify-center rounded-xl font-semibold',
+    'transition-[transform,box-shadow,background-color,border-color] duration-150 ease-out',
+    'active:translate-y-[2px] active:duration-75',
+    'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0',
     VARIANTS[variant],
     BTN_SIZES[size],
     block && 'w-full',
@@ -46,12 +58,14 @@ export function pixelButtonClass(variant: Variant = 'primary', size: 'sm' | 'md'
   );
 }
 
+const iconMotion = 'transition-transform duration-200 ease-spring group-hover:-translate-y-px group-hover:scale-110';
+
 /** Navigation styled as a button (a real <a>, never a button nested in a link). */
 export function PixelLinkButton({ variant = 'primary', size = 'md', icon, block, className, children, ...rest }: LinkProps & { variant?: Variant; size?: 'sm' | 'md' | 'lg'; icon?: string; block?: boolean }) {
   return (
     <Link className={pixelButtonClass(variant, size, block, className)} {...rest}>
-      {icon ? <PixelIcon name={icon} size={size === 'sm' ? 14 : 16} className="transition-transform duration-300 ease-spring group-hover:-rotate-12 group-hover:scale-110" /> : null}
-      {children ? <span className="relative truncate">{children}</span> : null}
+      {icon ? <PixelIcon name={icon} size={size === 'sm' ? 14 : 16} className={iconMotion} /> : null}
+      {children ? <span className="truncate">{children}</span> : null}
     </Link>
   );
 }
@@ -73,12 +87,8 @@ export const PixelButton = forwardRef<HTMLButtonElement, PixelButtonProps>(funct
       className={pixelButtonClass(variant, size, block, className)}
       {...rest}
     >
-      {loading ? (
-        <PixelSpinner size={16} />
-      ) : icon ? (
-        <PixelIcon name={icon} size={size === 'sm' ? 14 : 16} className="transition-transform duration-300 ease-spring group-hover:-rotate-12 group-hover:scale-110" />
-      ) : null}
-      {children ? <span className="relative truncate">{children}</span> : null}
+      {loading ? <PixelSpinner size={16} /> : icon ? <PixelIcon name={icon} size={size === 'sm' ? 14 : 16} className={iconMotion} /> : null}
+      {children ? <span className="truncate">{children}</span> : null}
     </button>
   );
 });
@@ -91,7 +101,7 @@ export function IconButton({ icon, label, className, onClick, ...rest }: { icon:
       title={label}
       onClick={(e) => { playSfx('click'); onClick?.(e); }}
       className={cn(
-        'inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-[transform,background-color] duration-200 ease-spring hover:bg-surface-2 active:scale-90',
+        'inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink-muted transition-[transform,background-color,color] duration-150 hover:bg-surface-2 hover:text-ink active:scale-90',
         className,
       )}
       {...rest}
@@ -109,18 +119,18 @@ export function PixelCard({ children, className, title, icon, action, tone = 'su
   const tones = {
     surface: 'pixel-box',
     plain: 'soft-section',
-    forest: 'candy-gradient on-pastel rounded-[1.75rem] shadow-glow',
-    gold: 'bg-lavender/85 on-pastel rounded-[1.5rem] shadow-soft',
-    leaf: 'bg-sky/85 on-pastel rounded-[1.5rem] shadow-soft',
+    forest: 'rounded-2xl border border-primary/50 bg-primary-soft',
+    gold: 'rounded-2xl bg-primary-soft',
+    leaf: 'rounded-2xl bg-success-bg',
   };
   return (
     <section className={cn('p-5', tones[tone], className)} {...rest}>
       {title ? (
-        <header className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 font-pixel text-lg font-bold leading-tight">
+        <header className="mb-4 flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2.5 text-base font-semibold leading-tight">
             {icon ? (
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-lavender/60 on-pastel" aria-hidden>
-                <PixelIcon name={icon} size={16} />
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-strong" aria-hidden>
+                <PixelIcon name={icon} size={15} />
               </span>
             ) : null}
             {title}
@@ -135,13 +145,13 @@ export function PixelCard({ children, className, title, icon, action, tone = 'su
 
 // ───────────────────────── Entrance animation helpers ─────────────────────────
 
-const staggerParent: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.04 } } };
+const staggerParent: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.02 } } };
 const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 14, scale: 0.98 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 380, damping: 30 } },
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } },
 };
 
-/** Container whose <StaggerItem> children float in one after another. Static when motion is reduced. */
+/** Container whose <StaggerItem> children fade up one after another. Static when motion is reduced. */
 export function Stagger({ children, className, as = 'div' }: { children: ReactNode; className?: string; as?: 'div' | 'ul' }) {
   const reduced = useMotionReduced();
   const Comp = as === 'ul' ? motion.ul : motion.div;
@@ -171,9 +181,10 @@ interface FieldProps {
 }
 
 export function Field({ label, error, hint, required, htmlFor, children }: FieldProps & { htmlFor: string; children: ReactNode }) {
+  const reduced = useMotionReduced();
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="block pl-1 text-sm font-semibold">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-ink">
         {label}
         {required ? <span className="text-danger" aria-hidden> *</span> : null}
       </label>
@@ -183,16 +194,16 @@ export function Field({ label, error, hint, required, htmlFor, children }: Field
           <motion.p
             key="err"
             role="alert"
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: [0, -4, 4, -2, 0] }}
+            initial={{ opacity: 0, y: -2 }}
+            animate={reduced ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, x: [0, -3, 3, -2, 0] }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="flex items-center gap-1 pl-1 text-sm font-medium text-danger"
+            transition={{ duration: 0.25 }}
+            className="flex items-center gap-1.5 text-sm font-medium text-danger"
           >
             <PixelIcon name="warning" size={12} /> {error}
           </motion.p>
         ) : hint ? (
-          <p className="pl-1 text-xs text-ink-muted">{hint}</p>
+          <p className="text-xs text-ink-muted">{hint}</p>
         ) : null}
       </AnimatePresence>
     </div>
@@ -200,10 +211,10 @@ export function Field({ label, error, hint, required, htmlFor, children }: Field
 }
 
 const inputBase = cn(
-  'w-full rounded-2xl bg-raised px-4 py-3 text-[16px] text-ink ring-1 ring-border/70 placeholder:text-ink-muted/70',
-  'transition-[box-shadow,background-color] duration-200 hover:ring-border',
-  'focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-[rgb(var(--focus))] focus:shadow-glow',
-  'aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger disabled:opacity-60',
+  'w-full rounded-xl border border-border bg-raised px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-subtle',
+  'transition-[border-color,box-shadow] duration-150 hover:border-primary',
+  'focus:outline-none focus-visible:outline-none focus:border-primary-strong focus:ring-4 focus:ring-primary/30',
+  'aria-[invalid=true]:border-danger aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-danger-bg/70 disabled:opacity-60',
 );
 
 export const PixelInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & FieldProps>(function PixelInput(
@@ -244,7 +255,7 @@ export const PixelSelect = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HT
         <select ref={ref} id={fid} aria-invalid={!!error} className={cn(inputBase, 'appearance-none pr-10', className)} {...rest}>
           {children}
         </select>
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rotate-90 text-ink-muted" aria-hidden>
+        <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 rotate-90 text-ink-muted" aria-hidden>
           <PixelIcon name="arrow-right" size={12} />
         </span>
       </div>
@@ -265,7 +276,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, FieldProps & {
   return (
     <Field label={label} error={error} hint={hint} required={required} htmlFor={fid}>
       <div className="relative">
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-semibold text-ink-muted">Rp</span>
+        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-semibold text-ink-muted">Rp</span>
         <input
           ref={ref}
           id={fid}
@@ -291,19 +302,19 @@ export const MoneyInput = forwardRef<HTMLInputElement, FieldProps & {
 
 // Every status carries a text label and an icon; colour is only a secondary cue.
 const STATUS_STYLE: Record<BudgetStatus, string> = {
-  none: 'bg-surface-2 text-ink',
-  healthy: 'bg-sky on-pastel',
-  attention: 'bg-lavender on-pastel',
-  warning: 'bg-peach on-pastel',
-  limit: 'bg-rose on-pastel ring-1 ring-danger/60',
-  over: 'bg-danger text-danger-ink',
+  none: 'bg-surface-2 text-ink-muted',
+  healthy: 'bg-success-bg text-success',
+  attention: 'bg-info-bg text-info',
+  warning: 'bg-warning-bg text-warning',
+  limit: 'bg-danger-bg text-danger',
+  over: 'bg-danger-bg text-danger ring-1 ring-danger/40',
 };
 const STATUS_ICON: Record<BudgetStatus, string> = { none: 'info', healthy: 'check', attention: 'info', warning: 'warning', limit: 'warning', over: 'x' };
 
 export function PixelBadge({ children, tone = 'none', icon, className }: { children: ReactNode; tone?: BudgetStatus | 'gold' | 'muted'; icon?: string; className?: string }) {
-  const style = tone === 'gold' ? 'bg-lavender on-pastel' : tone === 'muted' ? 'bg-surface-2 text-ink-muted' : STATUS_STYLE[tone];
+  const style = tone === 'gold' ? 'bg-primary-soft text-primary-strong' : tone === 'muted' ? 'bg-surface-2 text-ink-muted' : STATUS_STYLE[tone];
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold', style, className)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold', style, className)}>
       {icon || (tone !== 'gold' && tone !== 'muted') ? <PixelIcon name={icon ?? STATUS_ICON[tone as BudgetStatus]} size={10} /> : null}
       {children}
     </span>
@@ -320,16 +331,16 @@ export function CategoryChip({ name, icon, color, selected, onClick, size = 'md'
   const reduced = useMotionReduced();
   const content = (
     <>
-      <span className="on-pastel flex h-7 w-7 shrink-0 items-center justify-center rounded-full" style={{ background: color }} aria-hidden>
+      <span className="on-pastel pixel-corners-sm flex h-7 w-7 shrink-0 items-center justify-center" style={{ background: color }} aria-hidden>
         <PixelIcon name={icon} size={14} />
       </span>
-      <span className={cn('truncate', size === 'sm' ? 'text-xs' : 'text-sm', 'font-semibold')}>{name}</span>
+      <span className={cn('truncate', size === 'sm' ? 'text-xs' : 'text-sm', 'font-medium')}>{name}</span>
       {archived ? <span className="text-[10px] text-ink-muted">(arsip)</span> : null}
-      {selected ? <PixelIcon name="check" size={12} className="shrink-0" /> : null}
+      {selected ? <PixelIcon name="check" size={12} className="shrink-0 text-primary-strong" /> : null}
     </>
   );
   if (!onClick) {
-    return <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-full bg-surface/80 py-0.5 pl-0.5 pr-2.5', size === 'sm' && 'py-0')}>{content}</span>;
+    return <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-lg bg-surface-2 py-0.5 pl-0.5 pr-2.5', size === 'sm' && 'py-0')}>{content}</span>;
   }
   return (
     <motion.button
@@ -337,13 +348,12 @@ export function CategoryChip({ name, icon, color, selected, onClick, size = 'md'
       role="radio"
       aria-checked={!!selected}
       onClick={() => { playSfx('click'); onClick(); }}
-      whileHover={reduced ? undefined : { y: -2 }}
-      whileTap={reduced ? undefined : { scale: 0.92 }}
-      animate={selected && !reduced ? { scale: [1, 1.08, 1] } : { scale: 1 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 22 }}
+      whileTap={reduced ? undefined : { scale: 0.95 }}
+      animate={selected && !reduced ? { scale: [1, 1.05, 1] } : { scale: 1 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
       className={cn(
-        'inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full py-1 pl-1 pr-3 text-left transition-colors',
-        selected ? 'bg-lavender on-pastel shadow-glow ring-2 ring-moss' : 'bg-raised/80 text-ink ring-1 ring-border/50 hover:bg-surface',
+        'inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border py-1 pl-1.5 pr-3 text-left transition-colors duration-150',
+        selected ? 'border-primary-strong bg-primary-soft text-ink' : 'border-border bg-raised text-ink hover:border-primary',
       )}
     >
       {content}
@@ -359,13 +369,7 @@ export function PixelProgressBar({ value, max = 100, status, label, showValue }:
   const reduced = useMotionReduced();
   const pct = value == null || max <= 0 ? 0 : Math.max(0, Math.min(100, (value / max) * 100));
   const fill =
-    status === 'over' || status === 'limit'
-      ? 'bg-gradient-to-r from-rose to-berry'
-      : status === 'warning'
-        ? 'bg-gradient-to-r from-peach to-rose'
-        : status === 'attention'
-          ? 'bg-gradient-to-r from-lavender to-moss/70'
-          : 'bg-gradient-to-r from-sky to-lavender';
+    status === 'over' || status === 'limit' ? 'bg-bar-over' : status === 'warning' ? 'bg-bar-warning' : status === 'attention' ? 'bg-bar-attention' : 'bg-bar-healthy';
   return (
     <div className="w-full">
       <div
@@ -374,15 +378,15 @@ export function PixelProgressBar({ value, max = 100, status, label, showValue }:
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(pct)}
-        className={cn('relative h-3 overflow-hidden rounded-full bg-surface-2/80', status === 'over' && 'animate-pulse-warn')}
+        className={cn('pixel-corners-sm relative h-3 overflow-hidden bg-surface-2 ring-1 ring-inset ring-border', status === 'over' && 'animate-pulse-warn')}
       >
         <motion.span
-          className={cn('absolute inset-y-0 left-0 block rounded-full', fill)}
+          className={cn('pixel-corners-sm absolute inset-y-0 left-0 block', fill)}
           initial={reduced ? false : { width: 0 }}
           animate={{ width: `${pct}%` }}
-          transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20 }}
+          transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 140, damping: 22 }}
         >
-          <span className="absolute inset-x-1 top-0.5 block h-1 rounded-full bg-white/45" aria-hidden />
+          <span className="absolute inset-x-1 top-[2px] block h-[2px] bg-white/45" aria-hidden />
         </motion.span>
       </div>
       {showValue && value != null ? <p className="mt-1 text-right text-xs tabular text-ink-muted">{Math.round((value / max) * 1000) / 10}%</p> : null}
@@ -392,15 +396,17 @@ export function PixelProgressBar({ value, max = 100, status, label, showValue }:
 
 // ───────────────────────── Feedback ─────────────────────────
 
+/** Pixel loading dots (three hopping squares). */
 export function PixelSpinner({ size = 20 }: { size?: number }) {
+  const reduced = useMotionReduced();
   return (
     <span className="inline-flex items-center gap-[3px]" role="status" aria-label="Memuat">
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="block rounded-full bg-current"
+          className="block bg-current"
           style={{ width: size / 4, height: size / 4 }}
-          animate={{ y: [0, -size / 4, 0], opacity: [0.5, 1, 0.5] }}
+          animate={reduced ? undefined : { y: [0, -size / 4, 0], opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 0.7, repeat: Infinity, delay: i * 0.12, ease: 'easeInOut' }}
         />
       ))}
@@ -409,21 +415,24 @@ export function PixelSpinner({ size = 20 }: { size?: number }) {
 }
 
 export function PixelSkeleton({ className }: { className?: string }) {
-  return <div className={cn('checker rounded-2xl', className)} aria-hidden />;
+  return <div className={cn('checker rounded-xl', className)} aria-hidden />;
 }
 
 export function PixelEmptyState({ icon = 'chest', title, body, action }: { icon?: string; title: string; body?: ReactNode; action?: ReactNode }) {
   const reduced = useMotionReduced();
   return (
     <div className="flex flex-col items-center gap-3 px-4 py-8 text-center">
-      <motion.div
-        className="candy-gradient on-pastel flex h-20 w-20 items-center justify-center rounded-full shadow-glow"
-        animate={reduced ? undefined : { y: [0, -6, 0], rotate: [0, -3, 3, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <PixelIcon name={icon} size={36} />
-      </motion.div>
-      <h3 className="font-pixel text-lg font-bold">{title}</h3>
+      <div className="relative">
+        <motion.div
+          className="pixel-corners flex h-16 w-16 items-center justify-center bg-primary-soft text-primary-strong"
+          animate={reduced ? undefined : { y: [0, -4, 0] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <PixelIcon name={icon} size={30} />
+        </motion.div>
+        <span className="absolute -right-2 -top-1 text-butter animate-twinkle" aria-hidden><PixelIcon name="sparkle" size={12} /></span>
+      </div>
+      <h3 className="text-base font-semibold">{title}</h3>
       {body ? <p className="max-w-sm text-sm text-ink-muted">{body}</p> : null}
       {action}
     </div>
@@ -447,7 +456,7 @@ export function PixelTooltip({ label, children }: { label: string; children: Rea
       {children}
       <span
         role="tooltip"
-        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-xl bg-plum px-2.5 py-1 text-xs font-medium text-cream opacity-0 shadow-soft transition-[opacity,transform] duration-200 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
+        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-medium text-bg opacity-0 shadow-card transition-[opacity,transform] duration-150 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
       >
         {label}
       </span>
@@ -488,30 +497,30 @@ export function PixelModal({ open, onClose, title, children, footer, wide }: {
   return (
     <AnimatePresence>
       {open ? (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center lg:items-center lg:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-plum/35 backdrop-blur-sm" onClick={onClose} aria-hidden />
+        <motion.div className="fixed inset-0 z-50 flex items-end justify-center lg:items-center lg:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+          <div className="absolute inset-0 bg-charcoal/30 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
           <motion.div
             ref={ref}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            initial={reduced ? { opacity: 0 } : { y: 80, opacity: 0, scale: 0.97 }}
-            animate={reduced ? { opacity: 1 } : { y: 0, opacity: 1, scale: 1 }}
-            exit={reduced ? { opacity: 0 } : { y: 80, opacity: 0, scale: 0.97 }}
-            transition={reduced ? { duration: 0.12 } : { type: 'spring', stiffness: 420, damping: 34 }}
+            initial={reduced ? { opacity: 0 } : { y: 48, opacity: 0 }}
+            animate={reduced ? { opacity: 1 } : { y: 0, opacity: 1 }}
+            exit={reduced ? { opacity: 0 } : { y: 48, opacity: 0 }}
+            transition={reduced ? { duration: 0.12 } : { type: 'spring', stiffness: 520, damping: 40 }}
             className={cn(
-              'relative flex max-h-[92dvh] w-full flex-col rounded-t-[2rem] bg-raised shadow-lift ring-1 ring-border/40 lg:max-h-[86vh] lg:rounded-[2rem]',
+              'relative flex max-h-[92dvh] w-full flex-col rounded-t-3xl border border-border bg-raised shadow-lift lg:max-h-[86vh] lg:rounded-2xl',
               wide ? 'lg:max-w-3xl' : 'lg:max-w-lg',
             )}
           >
-            <div className="mx-auto mt-2.5 h-1.5 w-12 rounded-full bg-ink/20 lg:hidden" aria-hidden />
+            <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-border lg:hidden" aria-hidden />
             <header className="flex items-center justify-between gap-2 px-5 pb-1 pt-3">
-              <h2 id={titleId} className="font-pixel text-xl font-bold">{title}</h2>
+              <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
               <IconButton icon="x" label="Tutup" onClick={onClose} data-close />
             </header>
             <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-            {footer ? <footer className="safe-bottom flex flex-wrap justify-end gap-3 border-t border-border/30 px-5 py-3">{footer}</footer> : null}
+            {footer ? <footer className="safe-bottom flex flex-wrap justify-end gap-3 border-t border-border px-5 py-3">{footer}</footer> : null}
           </motion.div>
         </motion.div>
       ) : null}
@@ -530,7 +539,7 @@ export function PixelDialog({ open, title, body, confirmLabel = 'Ya', cancelLabe
       title={title}
       footer={
         <>
-          <PixelButton variant="ghost" onClick={onCancel}>{cancelLabel}</PixelButton>
+          <PixelButton variant="secondary" onClick={onCancel}>{cancelLabel}</PixelButton>
           <PixelButton variant={danger ? 'danger' : 'primary'} onClick={onConfirm} loading={loading}>{confirmLabel}</PixelButton>
         </>
       }
@@ -546,7 +555,7 @@ export function PixelAvatar({ name, size = 40 }: { name: string; size?: number }
   const initial = (name.trim()[0] ?? '?').toUpperCase();
   return (
     <span
-      className="candy-gradient on-pastel inline-flex items-center justify-center rounded-full font-pixel font-bold shadow-soft ring-2 ring-white/70"
+      className="pixel-corners-sm inline-flex items-center justify-center bg-primary-soft font-pixel font-bold text-primary-strong"
       style={{ width: size, height: size, fontSize: size * 0.45 }}
       aria-hidden
     >
@@ -569,7 +578,7 @@ export function CoinCounter({ value, className, hidden, signed }: { value: numbe
   const [initial] = useState(value);
   useEffect(() => {
     if (reduced) { mv.set(value); return; }
-    const controls = animate(mv, value, { duration: 0.8, ease: [0.22, 1, 0.36, 1] });
+    const controls = animate(mv, value, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [value, reduced, mv]);
   void initial;
@@ -587,7 +596,6 @@ export function SavingsChest({ pct, size = 64, celebrate }: { pct: number | null
     <motion.div
       className="relative inline-flex"
       animate={celebrate && !reduced ? { rotate: [0, -6, 6, -4, 4, 0], y: [0, -6, 0] } : undefined}
-      whileHover={reduced ? undefined : { rotate: [0, -5, 5, 0], transition: { duration: 0.5 } }}
       transition={{ duration: 0.7 }}
     >
       <PixelSprite grid={open ? CHEST_OPEN : CHEST_CLOSED} palette={CHEST_PALETTE} size={size} title={open ? 'Peti harta terbuka' : 'Peti harta'} />

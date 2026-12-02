@@ -1,99 +1,193 @@
-# Design System — "Cotton Candy Pixel"
+# Design System: "Elegant White & Pastel Pixel"
 
-Soft, rounded and playful. Pastel glass surfaces, pill buttons and springy motion carry the look. Pixel art is used as an accent only: the mascot Koin, the icons, the chest and coin sprites, and the Pixelify headings. Body text and numbers stay in a clean sans font for legibility. (Redesigned 2026-12-02. This replaces the earlier boxy "Cozy Pixel Ledger" frames.)
+Vaney's look is clean white space with a calm lavender brand colour. Pastel accents are used sparingly, and pixel art appears only where it adds charm.
 
-## Color
-Palette "Cotton Candy":
+- **Pixel art is for character:** the mascot Koin, the logo, icons, badges, coins, the chest, progress, empty states, loading and celebrations.
+- **The UI chrome stays quiet:** white cards, hairline borders and soft shadows. There are no thick dark frames.
 
-| Name (Tailwind) | Hex | Use |
+History: this replaces "Cotton Candy" (glass and gradients), which replaced the earlier boxy "Cozy Pixel Ledger". It was redesigned on 2026-12-02.
+
+## Palette: "Lavender Bliss"
+Distribution: about 70 % white and neutrals, 20 % lavender, 10 % pastel accents.
+
+**Where the colours live:**
+- Tokens are RGB triplets in `src/styles/tokens.css`, consumed by Tailwind as `bg-primary`, `text-ink`, `bg-primary/40` and so on.
+- Hex mirrors for places that cannot use CSS variables live in `src/styles/palette.ts`: stored category colours, `<meta theme-color>`, confetti and charts.
+- **Never hard-code a colour in a component.**
+
+### Foundation (light)
+| Token | Hex | Use |
 |---|---|---|
-| `cream` | #FFF7FC | Background (light) |
-| `blush` / `surface` token | #F2DEF0 | Soft sections, tracks, inputs on hover |
-| `lavender` (legacy alias `coin`) | #D3BCEB | Primary: gradients, active nav pill, selected chips |
-| `sky` (legacy alias `leaf`) | #BBDFF2 | Accent: gradient partner, healthy status |
-| `rose` (legacy alias `alert`) | #F3BCC6 | Alert fills, danger toasts |
-| `plum` (legacy alias `forest`) | #594760 | Text, ink button, tooltips |
-| `moss` | #8C74A3 | Deep lavender: selected rings, checkbox accent, chart "ideal" line |
-| `peach` | #F8D3B8 | Warning (Waspada) fill |
-| `berry` | #EE9DB2 | Progress fill at the limit or over budget (never behind text) |
+| `bg`, `surface`, `raised` | #FFFFFF | Page, cards, inputs, sheets, nav |
+| `surface-2` | #F8F7FC | Secondary surface, tracks, hover rows, sidebar |
+| `border` | #E8E4F0 | Hairline borders and dividers |
+| `ink` | #3F3F4A | Primary text (charcoal) |
+| `ink-muted` | #6E6E7A | Secondary text |
+| `ink-subtle` | #858391 | Muted, large or non-essential text only |
+| `outline` | #5C536C | Pixel-art outline; chart strokes at low alpha |
 
-Semantic tokens live in `src/styles/tokens.css`: `--bg`, `--surface`, `--surface-2`, `--raised`, `--ink`, `--ink-muted`, `--border`, `--shadow`, `--action`, `--action-2`, `--accent`, `--alert`, `--success`, `--warning`, `--danger`, `--focus`. Dark mode (deep plum `#241B2A`) swaps them under `[data-theme="dark"]`. The theme can be system, light or dark.
+### Brand
+| Token | Hex | Use |
+|---|---|---|
+| `primary` | #CDB7F6 | Primary buttons, FAB, celebration label |
+| `primary-hover` | #BFA3EE | Hover and pressed fill |
+| `primary-active` | #AB8DDF | Pixel "drop" shadow under primary buttons (never behind text) |
+| `primary-soft` | #F0E9FC | Hero card, active nav pill, selected chips, icon tiles |
+| `primary-strong` | #7959AD | Brand-coloured text and icons, focus ring, links |
+| `action-ink` | #3F3F4A | Text on primary (charcoal, never white) |
 
-Contrast rules:
-- Pastels are fills only. Text on them is always plum. The `.on-pastel` class re-points `--ink`/`--ink-muted` to plum so this holds in dark mode too.
-- Plum is 8.0:1 on the background, 4.9:1 on lavender, 6.0:1 on sky, and 5.1:1 on rose.
-- Status text colours (`--success`, `--warning`, `--danger`) are at least 4.5:1 on bg and surface in both themes.
+### Pastels (fills only, always with charcoal text)
+Mint #D5EFD9 · Butter #F7E7A8 · Peach #F8D8C6 · Cotton Pink #F4D2E1 · Baby Blue #CFE3F8 · Soft Coral #F3BFC2.
+
+Category chips use them:
+
+| Category | Pastel |
+|---|---|
+| Makanan & Minuman | Peach |
+| Transportasi | Baby Blue |
+| Tabungan | Mint |
+| Belanja | Cotton Pink |
+| Hiburan | Lavender |
+| Tagihan | Butter |
+| Kesehatan | Coral |
+
+The other defaults use neighbouring tints; see `src/domain/categories/defaults.ts`.
+
+### Status
+| Status | Background | Text | Note |
+|---|---|---|---|
+| Success | #D5EFD9 | #326443 | |
+| Warning | #F7E7A8 | #795B18 | |
+| Danger | #F3BFC2 | **#8A303C** | Spec #983B46 is 4.28:1 on #F3BFC2, so it was darkened to pass 4.5:1 |
+| Info | #CFE3F8 | #355C88 | |
+
+Progress bars use deeper fills (`bar-healthy` #9273D0, `bar-attention` #A8842A, `bar-warning` #C8703F, `bar-over` #C95466), so the bar reads at ≥3:1 against its #F8F7FC track.
+
+### Dark mode
+Dark mode uses muted charcoal with controlled lavender. It is not an inversion of the light theme.
+
+| Role | Hex |
+|---|---|
+| bg | #18181E |
+| surface | #212029 |
+| surface-2 | #2A2834 |
+| border | #3A3748 |
+| ink | #F0EEF6 |
+| primary (unchanged) | #CDB7F6 |
+| text on primary | #282138 |
+
+Status backgrounds become deep tints with light pastel text. Fixed pastel fills (category chips, chart bars) keep charcoal text through `.on-pastel`, which re-points `--ink` locally.
+
+### Contrast (enforced by `tests/unit/contrast.test.ts`)
+- **Both themes, ≥4.5:1:**
+  - every text/background token pair: ink, ink-muted and primary-strong on bg/surface/surface-2/primary-soft
+  - action-ink on primary and primary-hover
+  - each status text on its own background and on surface
+- **≥3:1:** ink-subtle, the focus ring, and progress fills against their track.
+- **Charcoal ≥4.5:1** on every pastel and every default category colour.
+- Never white text on a pastel.
 
 ## Typography
-- **Pixelify Sans** (`font-pixel`) for headings, card titles, the greeting and the logo. The logo uses the `candy-text` gradient.
-- **Inter** (`font-sans`) for body text and **all monetary amounts**. Pixel digits made 5 and S ambiguous, and money must be unambiguous.
-- Amounts use `tabular-nums` (`.tabular`).
+- **Inter** (`font-sans`) for all UI, including headings (`text-2xl font-bold tracking-tight`), amounts, inputs, tables, chart labels and errors.
+- **Pixelify Sans** (`font-pixel`) only for:
+  - the logo wordmark
+  - the dashboard greeting name and tagline
+  - mascot speech
+  - achievement titles
+  - celebration messages
+  - occasional decorative headings
+- Money always uses `.tabular` (tabular numbers).
 
 ## Shape and depth
-- `.pixel-box`: a 1.5rem-radius frosted card, `raised` at 78% with a 14px backdrop blur, a 1px lavender hairline and a soft plum shadow. The class name was kept so every screen picked up the new look. `-flat` and `-thin` are lighter variants (rings only).
-- `.soft-section` (`PixelCard tone="plain"`): no frame at all, just a gentle gradient tint. Use it to group content without adding another box.
-- `.candy-gradient` (lavender → pink → sky) and `.candy-gradient-warm` (rose → blush → lavender) for hero cards, primary buttons, the FAB and active pills.
-- Shadows: `shadow-soft`, `shadow-lift`, and `shadow-glow` (lavender halo).
-- Everything interactive is a pill (`rounded-full`). Cards are 1.5–2rem; inputs, icon bubbles and list rows are `rounded-2xl`.
-- The ambient background is three blurred pastel blobs drifting slowly behind the app (dimmed in dark mode).
+- **`.pixel-box`:** white card, 1px `border`, 1rem radius, soft shadow (`shadow-card`). `shadow-lift` on hover.
+  - `-flat` and `-thin` are lighter variants.
+  - `.soft-section` is a borderless `surface-2` group.
+- **Hero** (`PixelCard tone="forest"`): `primary-soft` fill, lavender border, and a faint pixel-dot texture.
+- **Pixel accents:**
+  - `.pixel-corners` and `.pixel-corners-sm` give stepped corners for icon tiles, the progress track and chips.
+  - `shadow-pixel` is the 3px lavender "drop" under primary buttons, which collapses on press.
+- **Radii:** buttons and inputs `rounded-xl`; cards `rounded-2xl`; bottom sheet `rounded-t-3xl`.
 
 ## Components (`src/components/pixel`, `src/components/finance`)
-PixelButton / PixelLinkButton (variants: `primary` gradient, `gold` warm gradient, `ink` plum, `glass` for use on gradients, `ghost`, `surface`, `danger`) · IconButton · PixelCard (tones: `surface` glass, `plain` frameless, `forest` hero gradient, `gold`, `leaf`) · **Stagger / StaggerItem** (staggered entrance) · Field, PixelInput, PixelTextarea, PixelSelect, **MoneyInput** (id-ID grouping, numeric keypad) · PixelBadge / StatusBadge (pills) · CategoryChip (radio, round icon bubble) · PixelProgressBar (smooth spring fill with a gloss highlight, `role=progressbar`) · PixelSpinner (round dots) · PixelSkeleton (shimmer) · PixelEmptyState (floating gradient bubble), ErrorState · PixelTooltip · PixelModal (spring bottom sheet on mobile, dialog on desktop, blurred backdrop) / PixelDialog · PixelAvatar (gradient circle) · CoinSprite, CoinCounter · SavingsChest · Mascot · FinancialHealthIndicator · TransactionCard · BudgetWarningCard · StatTile (frameless, pastel icon bubble).
+**PixelButton / PixelLinkButton**
+
+| Variant | Look |
+|---|---|
+| `primary` | Lavender, charcoal text, pixel press |
+| `secondary` | White with border |
+| `soft` | primary-soft |
+| `surface` | |
+| `danger` | Coral bg, danger text |
+
+The legacy names `ink`, `gold`, `ghost` and `glass` are kept as aliases.
+
+**Other components:**
+- IconButton.
+- PixelCard, with a sans card title and a primary-soft icon tile.
+- Field, PixelInput, PixelSelect, PixelTextarea and MoneyInput: white, with a lavender focus ring.
+- StatusBadge: semantic bg/fg pairs, always with text and an icon.
+- CategoryChip: pastel pixel-corner icon tile; selected state shown with a primary-strong border.
+- PixelProgressBar: stepped track plus a spring fill.
+- PixelSpinner: square dots.
+- PixelSkeleton.
+- PixelEmptyState: pixel tile plus a twinkle.
+- PixelModal: bottom sheet on mobile, dialog on desktop.
+- StatTile: white card with a pastel icon tile.
+- TransactionCard, BudgetWarningCard, Mascot, SavingsChest, CoinSprite.
 
 ## Mascot "Koin"
-A 16×18 original sprite with four moods:
-- **happy:** healthy budget
-- **concerned:** attention or warning
-- **serious:** over budget
-- **celebrate:** milestones and ranks
+Koin is a lavender pixel heart with pink cheeks, little mint hands and feet, and a heart speech bubble (`src/assets/sprites/mascot.ts`, 16×18).
 
-Mood is always paired with a text message.
+Expressions:
 
-## Status language (never color-only)
-Every badge has a text label and an icon.
+| Expression | Used for |
+|---|---|
+| idle | Loading, scanner waiting |
+| happy | Healthy budget |
+| excited | Onboarding, OCR running |
+| concerned | Attention or warning |
+| encouraging | Over budget; supportive, never scolding (`serious` is an alias) |
+| celebrate | Milestones and ranks |
+| sleeping | Night or empty states |
 
-| Status | Label | Badge |
-|---|---|---|
-| none | Belum ada budget | surface-2 |
-| healthy | Sehat | sky |
-| attention | Perhatian | lavender |
-| warning | Waspada | peach |
-| limit | Batas Tercapai | rose with a danger ring |
-| over | Melebihi Budget | solid danger with white text, plus a pulse (static under reduced motion) |
+- **Bubble:** the heart bubble pops in for happy, excited and celebrate.
+- **Motion:** Koin blinks every 3–5 s and gently bobs.
+- **Rule:** mood is always paired with a text message, and Koin never shames the user.
 
-## Motion and interaction
-- **Pages** enter with a spring (fade + rise + slight scale). Dashboard sections **stagger** in one after another.
-- **Navigation:** the active item has a gradient pill that slides between items (`layoutId`), on both the sidebar and the mobile dock. The active dock icon hops.
-- **Buttons** lift on hover and squish on press (spring easing). Icons tilt on hover. Gradient buttons have a sheen sweep. The FAB rotates on tap.
-- **Feedback:**
-  - Chips pop when selected.
-  - Field errors shake once.
-  - Toasts spring in and slide out.
-  - The notification bell wiggles while there is unread mail.
-  - The balance counts up.
-  - Progress fills grow with a spring.
-  - Skeletons shimmer.
-- **Celebrations:** round and pill-shaped candy confetti that sways while it falls, coin bursts, the chest opening, and a screen shake when the budget is crossed.
-- `useMotionReduced()` combines the OS setting with the in-app override. Under reduced motion, every animation becomes instant: the CSS rule zeroes durations, and the components skip their Framer animations.
+## Motion
+- Micro-interactions run 120–250 ms:
+  - button press: drop collapses, 3px translate
+  - hover lift on cards
+  - chip select
+  - 0.2 s page fade/rise
+  - nav pill slides via `layoutId`
+- Animations never block input; sheets and toasts are interactive while animating.
+- `useMotionReduced()` combines the OS setting and the in-app setting. Under reduced motion, the CSS zeroes durations and components skip Framer animations.
 
 ## Layout
-- **Android (<1024px):**
-  - A translucent sticky top bar with no border.
-  - Content opens with a time-of-day greeting (`jakartaGreeting`, Asia/Jakarta).
-  - A floating glass dock at the bottom with a raised gradient "+" FAB.
-  - Safe-area insets. Touch targets ≥44px.
-- **Windows (≥1024px):**
-  - A floating glass sidebar (264px column) with the "Tambah Transaksi" gradient button. N/S shortcuts.
-  - Max content width 1200px. Supports Window Controls Overlay.
-- **Fewer boxes:**
-  - Stats are frameless tiles.
-  - "Peringatan" and "Transaksi Terbaru" are frameless soft sections.
-  - Lists use hairline dividers or none, never thick rules.
+- **Android (<1024 px):**
+  - white top bar with a hairline
+  - white bottom nav with a lavender active pill and a raised lavender "+" FAB
+  - safe-area insets; touch targets ≥44 px
+- **Windows (≥1024 px):** 248 px `surface-2` sidebar with the lavender active pill, a "Tambah Transaksi" button, and N/S shortcuts; max content width 1200 px.
+- **Dashboard order:**
+  1. Lavender hero: balance, health with Koin, budget progress, quick actions.
+  2. Savings.
+  3. Income/expense stats.
+  4. Alerts and category chart.
+  5. Recent transactions.
+
+## Assets
+- `scripts/generate-icons.mjs` draws Koin (happy) on a #F0E9FC tile for every PWA icon and the favicon.
+- Theme colour is #FFFFFF (light) / #18181E (dark).
+
+## Screenshots
+Run `npm run screenshots` (Playwright, Local Mode, emulated Pixel 7 and 1366×768). It writes `docs/screenshots/{android,windows}-<screen>-{light,dark}.png`. These are emulated viewports, not real devices.
 
 ## Accessibility checklist
-- Visible focus: a 3px `--focus` ring, rounded. Inputs show a focus ring plus a glow.
+- Visible 2px focus outline in `--focus`.
 - Labels on all inputs.
-- `aria-live` toasts; `role=alert` on form errors.
-- Keyboard shortcuts (N = new transaction, S = scan) are disabled while typing.
-- `lang="id"`.
+- `aria-live` toasts and `role=alert` errors.
 - Status is never conveyed by colour alone.
+- Keyboard shortcuts are disabled while typing.
+- `lang="id"`.

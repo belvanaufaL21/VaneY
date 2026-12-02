@@ -33,7 +33,7 @@ function SettingsLayout({ title, children, back = true }: { title: string; child
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-center gap-2">
         {back ? <Link to="/settings" aria-label="Kembali ke pengaturan" className="inline-flex h-11 w-11 items-center justify-center hover:bg-surface-2"><PixelIcon name="arrow-left" size={16} /></Link> : null}
-        <h1 className="font-pixel text-2xl font-bold">{title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
       </div>
       {children}
     </div>
@@ -57,7 +57,7 @@ export function SettingsHubPage() {
       </PixelCard>
       <nav className="grid gap-3 sm:grid-cols-2" aria-label="Menu pengaturan">
         {[...LINKS, { to: '/savings', label: 'Tabungan', icon: 'chest', desc: 'Target & peti harta' }, { to: '/achievements', label: 'Pencapaian', icon: 'trophy', desc: 'Koleksi lencana' }, { to: '/budget', label: 'Budget & periode', icon: 'target', desc: 'Rencana bulanan & riwayat' }].map((l) => (
-          <Link key={l.to} to={l.to} className={cn('group flex items-center gap-3 rounded-2xl bg-raised/70 p-3 ring-1 ring-border/40 transition-[transform,background-color] duration-300 ease-spring hover:-translate-y-0.5 hover:bg-surface', ['/savings', '/achievements', '/budget'].includes(l.to) && 'lg:hidden')}>
+          <Link key={l.to} to={l.to} className={cn('group flex items-center gap-3 rounded-xl border border-border bg-surface p-3 transition-[border-color,background-color] duration-150 hover:border-primary hover:bg-primary-soft/40', ['/savings', '/achievements', '/budget'].includes(l.to) && 'lg:hidden')}>
             <PixelIcon name={l.icon} size={20} />
             <span className="min-w-0"><span className="block font-semibold">{l.label}</span><span className="block truncate text-xs text-ink-muted">{l.desc}</span></span>
           </Link>
@@ -84,7 +84,7 @@ export function ProfileSettingsPage() {
           setSaved(true);
         }}>
           <PixelInput label="Nama tampilan" value={value} maxLength={40} onChange={(e) => { setName(e.target.value); setSaved(false); }} error={!value.trim() ? 'Nama wajib diisi' : undefined} />
-          <div className="flex items-center gap-3"><PixelButton type="submit" variant="gold">Simpan</PixelButton>{saved ? <span className="text-sm text-success">Tersimpan</span> : null}</div>
+          <div className="flex items-center gap-3"><PixelButton type="submit" variant="primary">Simpan</PixelButton>{saved ? <span className="text-sm text-success">Tersimpan</span> : null}</div>
         </form>
       </PixelCard>
     </SettingsLayout>
@@ -96,8 +96,8 @@ function Toggle({ label, desc, checked, onChange }: { label: string; desc?: stri
     <label className="flex cursor-pointer items-center justify-between gap-4 py-3">
       <span><span className="block font-semibold">{label}</span>{desc ? <span className="block text-xs text-ink-muted">{desc}</span> : null}</span>
       <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-      <span aria-hidden className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300 peer-focus-visible:outline peer-focus-visible:outline-[3px]', checked ? 'candy-gradient' : 'bg-surface-2 ring-1 ring-border')}>
-        <span className={cn('absolute top-1 h-5 w-5 rounded-full bg-white shadow-soft ring-1 ring-plum/30 transition-all duration-300 ease-spring', checked ? 'left-6' : 'left-1')} />
+      <span aria-hidden className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[rgb(var(--focus))]', checked ? 'bg-primary-strong' : 'bg-surface-2 ring-1 ring-inset ring-border')}>
+        <span className={cn('absolute top-1 h-5 w-5 rounded-full bg-white shadow-card ring-1 ring-black/10 transition-all duration-200 ease-spring', checked ? 'left-6' : 'left-1')} />
       </span>
     </label>
   );
@@ -177,7 +177,7 @@ export function CategoriesPage() {
             <CategoryChip name={c.name} icon={c.icon} color={c.color} archived={c.archived} />
             <span className="flex items-center gap-2">
               <span className="text-xs text-ink-muted">{usage.get(c.id) ?? 0} trx</span>
-              <PixelButton size="sm" variant="ghost" onClick={() => setEditing(c)}>Ubah</PixelButton>
+              <PixelButton size="sm" variant="secondary" onClick={() => setEditing(c)}>Ubah</PixelButton>
             </span>
           </li>
         ))}
@@ -214,7 +214,7 @@ function CategoryModal({ value, onClose }: { value: Category | 'new-expense' | '
           <legend className="mb-1.5 text-sm font-semibold">Ikon</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup">
             {CATEGORY_ICON_CHOICES.map((i) => (
-              <button key={i} type="button" role="radio" aria-checked={icon === i} aria-label={i} onClick={() => setValue('icon', i)} className={cn('flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-200 ease-spring hover:scale-110', icon === i ? 'bg-lavender on-pastel ring-2 ring-moss' : 'bg-surface')}>
+              <button key={i} type="button" role="radio" aria-checked={icon === i} aria-label={i} onClick={() => setValue('icon', i)} className={cn('flex h-11 w-11 items-center justify-center rounded-xl border transition-[transform,border-color] duration-150 hover:-translate-y-0.5', icon === i ? 'border-primary-strong bg-primary-soft text-primary-strong' : 'border-border bg-raised hover:border-primary')}>
                 <PixelIcon name={i} size={18} />
               </button>
             ))}
@@ -224,17 +224,17 @@ function CategoryModal({ value, onClose }: { value: Category | 'new-expense' | '
           <legend className="mb-1.5 text-sm font-semibold">Warna</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup">
             {CATEGORY_COLOR_CHOICES.map((c) => (
-              <button key={c} type="button" role="radio" aria-checked={color === c} aria-label={`Warna ${c}`} onClick={() => setValue('color', c)} className={cn('h-9 w-9 rounded-full ring-1 ring-plum/20 transition-transform duration-200 ease-spring hover:scale-110', color === c && 'scale-110 outline outline-[3px] outline-offset-2 outline-[rgb(var(--focus))]')} style={{ background: c }} />
+              <button key={c} type="button" role="radio" aria-checked={color === c} aria-label={`Warna ${c}`} onClick={() => setValue('color', c)} className={cn('pixel-corners-sm h-9 w-9 ring-1 ring-inset ring-black/10 transition-transform duration-150 hover:-translate-y-0.5', color === c && 'scale-110 outline outline-[3px] outline-offset-2 outline-[rgb(var(--focus))]')} style={{ background: c }} />
             ))}
           </div>
         </fieldset>
         <div className="flex flex-wrap justify-between gap-2">
           {existing ? (
-            <PixelButton variant="ghost" size="sm" onClick={async () => { await updateRecord('categories', existing.id, { archived: !existing.archived }); onClose(); }}>
+            <PixelButton variant="secondary" size="sm" onClick={async () => { await updateRecord('categories', existing.id, { archived: !existing.archived }); onClose(); }}>
               {existing.archived ? 'Aktifkan kembali' : 'Arsipkan'}
             </PixelButton>
           ) : <span />}
-          <PixelButton type="submit" variant="gold" loading={isSubmitting}>Simpan</PixelButton>
+          <PixelButton type="submit" variant="primary" loading={isSubmitting}>Simpan</PixelButton>
         </div>
       </form>
     </PixelModal>
@@ -263,7 +263,7 @@ export function MerchantRulesPage() {
             <option value="">Pilih…</option>
             {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </PixelSelect>
-          <PixelButton type="submit" variant="gold" disabled={!pattern.trim() || !cat}>Tambah</PixelButton>
+          <PixelButton type="submit" variant="primary" disabled={!pattern.trim() || !cat}>Tambah</PixelButton>
         </form>
       </PixelCard>
       <PixelCard title="Aturan tersimpan" icon="list">
@@ -274,7 +274,7 @@ export function MerchantRulesPage() {
               return (
                 <li key={r.id} className="flex items-center justify-between gap-2 py-2">
                   <span className="min-w-0 text-sm">“<strong>{r.pattern}</strong>” → {c ? `${c.name}${c.archived ? ' (arsip)' : ''}` : 'Kategori terhapus'}</span>
-                  <PixelButton size="sm" variant="ghost" icon="trash" aria-label={`Hapus aturan ${r.pattern}`} onClick={() => void deleteRecord('merchant_category_rules', r.id)} />
+                  <PixelButton size="sm" variant="secondary" icon="trash" aria-label={`Hapus aturan ${r.pattern}`} onClick={() => void deleteRecord('merchant_category_rules', r.id)} />
                 </li>
               );
             })}
@@ -427,7 +427,7 @@ export function InstallPage() {
         ) : canPrompt ? (
           <div className="space-y-3">
             <p>Pasang Vaney agar terbuka di jendela sendiri, tampil di {platform === 'android' ? 'layar utama' : 'Start Menu'}, dan bisa dipakai offline.</p>
-            <PixelButton variant="gold" icon="download" onClick={() => void install()}>Pasang Vaney</PixelButton>
+            <PixelButton variant="primary" icon="download" onClick={() => void install()}>Pasang Vaney</PixelButton>
           </div>
         ) : (
           <p className="text-sm">Tombol pasang otomatis belum tersedia di browser ini. Ikuti langkah manual di bawah.</p>

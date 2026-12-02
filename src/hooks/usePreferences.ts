@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { usePrefs } from '@/data/hooks';
+import { THEME_COLOR } from '@/styles/palette';
 import { useReducedMotion } from 'framer-motion';
 
 /** Applies theme preference to <html data-theme>. */
@@ -12,7 +13,7 @@ export function useApplyTheme(): void {
     const apply = () => {
       const dark = theme === 'dark' || (theme === 'system' && mq.matches);
       root.dataset.theme = dark ? 'dark' : 'light';
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#182820' : '#F6EFDA');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? THEME_COLOR.dark : THEME_COLOR.light);
     };
     apply();
     mq.addEventListener('change', apply);

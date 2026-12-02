@@ -5,14 +5,15 @@
 | Area | State |
 |---|---|
 | Features (FR-01…FR-16) | ✅ Implemented |
-| Lint / typecheck / 213 unit+integration tests / build / 12 e2e | ✅ Passing locally (see QA_REPORT) |
+| Lint / typecheck / 296 unit+integration tests / build / 12 e2e | ✅ Passing locally (see QA_REPORT) |
 | Supabase schema + RLS + storage | ✅ Applied to project VaneY (3 migrations) · ✅ pgTAP 14/14 · ✅ advisors reviewed |
 | Live sync with Supabase | ✅ `npm run test:live` 21/21 (2 runs): auth, CRUD, offline/conflict/tombstone/duplicate-month sync, realtime, RLS, storage · ⏳ email-auth UAT pending |
 | Vercel deployment | ✅ https://vaney.vercel.app, deployed by the owner from GitHub `main`; env vars set; headers/CSP, Supabase connectivity, service worker and Lighthouse verified (QA_REPORT) |
 | CI | ✅ Workflow written · ⏳ First run triggered by the initial push; result not yet checked here (no `gh` CLI) |
 | Real Android install | ⏳ **Pending verification** |
 | Real Windows install | ⏳ **Pending verification** |
-| UI redesign ("Cotton Candy": pastel palette, rounded glass UI, motion) | ✅ Implemented and tested locally · ⏳ not deployed (push to `main` deploys) |
+| UI redesign v1 ("Cotton Candy") | ✅ Deployed (bb484ec, 74fc5e8) |
+| UI redesign v2 ("Elegant White & Pastel Pixel", Lavender Bliss, heart mascot Koin) | ✅ Implemented, 296 unit/integration + 12 e2e passing, screenshots in `docs/screenshots` · ⏳ **not pushed/deployed — awaiting owner approval** |
 | Git | Initial commit pushed to `github.com/belvanaufaL21/VaneY` (`main`) |
 
 ## Blocked on the owner

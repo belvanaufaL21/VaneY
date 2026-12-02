@@ -31,8 +31,8 @@ export function WebcamCapture({ onCapture, onClose }: { onCapture: (b: Blob) => 
   };
 
   return (
-    <PixelModal open onClose={onClose} title="Ambil dari webcam" wide footer={<><PixelButton variant="ghost" onClick={onClose}>Batal</PixelButton><PixelButton variant="gold" icon="camera" onClick={capture} disabled={!!error}>Ambil</PixelButton></>}>
-      {error ? <p role="alert" className="text-danger">{error}</p> : <video ref={video} playsInline muted className="w-full rounded-3xl bg-plum" aria-label="Pratinjau kamera" />}
+    <PixelModal open onClose={onClose} title="Ambil dari webcam" wide footer={<><PixelButton variant="secondary" onClick={onClose}>Batal</PixelButton><PixelButton variant="primary" icon="camera" onClick={capture} disabled={!!error}>Ambil</PixelButton></>}>
+      {error ? <p role="alert" className="text-danger">{error}</p> : <video ref={video} playsInline muted className="w-full rounded-2xl bg-charcoal" aria-label="Pratinjau kamera" />}
     </PixelModal>
   );
 }

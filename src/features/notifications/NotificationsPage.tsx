@@ -11,9 +11,9 @@ export function NotificationsPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-pixel text-2xl font-bold">Notifikasi</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Notifikasi</h1>
         {unread.length ? (
-          <PixelButton size="sm" variant="ghost" icon="check" onClick={async () => { const t = new Date().toISOString(); for (const n of unread) await updateRecord('notifications', n.id, { read_at: t }); }}>
+          <PixelButton size="sm" variant="secondary" icon="check" onClick={async () => { const t = new Date().toISOString(); for (const n of unread) await updateRecord('notifications', n.id, { read_at: t }); }}>
             Tandai semua dibaca
           </PixelButton>
         ) : null}
@@ -26,7 +26,7 @@ export function NotificationsPage() {
             {notifs.map((n) => (
               <li key={n.id}>
                 <button
-                  className={cn('flex w-full items-start gap-3 p-3 text-left hover:bg-surface-2', !n.read_at && 'bg-coin/15')}
+                  className={cn('flex w-full items-start gap-3 p-3 text-left hover:bg-surface-2', !n.read_at && 'bg-primary-soft/60')}
                   onClick={() => { if (!n.read_at) void updateRecord('notifications', n.id, { read_at: new Date().toISOString() }); }}
                 >
                   <PixelIcon name={n.level === 'danger' || n.level === 'warning' ? 'warning' : 'info'} size={16} className={n.level === 'danger' ? 'mt-0.5 text-danger' : 'mt-0.5'} />
@@ -35,7 +35,7 @@ export function NotificationsPage() {
                     <span className="block text-sm text-ink-muted">{n.body}</span>
                     <span className="block text-xs text-ink-muted">{formatDateId(toJakartaDate(n.created_at), { short: true })} {jakartaTimeString(n.created_at)}</span>
                   </span>
-                  {!n.read_at ? <span className="mt-1 h-2 w-2 shrink-0 bg-alert" aria-label="Belum dibaca" /> : null}
+                  {!n.read_at ? <span className="mt-1.5 h-2 w-2 shrink-0 bg-primary-strong" aria-label="Belum dibaca" /> : null}
                 </button>
               </li>
             ))}

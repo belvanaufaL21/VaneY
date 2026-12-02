@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ICONS } from '@/assets/sprites/icons';
-import { CHEST_CLOSED, CHEST_OPEN, CHEST_PALETTE, COIN, COIN_PALETTE, MASCOT_PALETTE, mascotGrid } from '@/assets/sprites/mascot';
+import { BUBBLE_PALETTE, CHEST_CLOSED, CHEST_OPEN, CHEST_PALETTE, COIN, COIN_PALETTE, HEART_BUBBLE, MASCOT_EXPRESSIONS, MASCOT_PALETTE, canBlink, mascotGrid } from '@/assets/sprites/mascot';
 
 function assertGrid(grid: string[], palette: Record<string, string> | null, w: number, h: number) {
   expect(grid).toHaveLength(h);
@@ -26,6 +26,24 @@ describe('pixel sprites', () => {
   it('moods are visually distinct', () => {
     const grids = (['happy', 'concerned', 'serious', 'celebrate'] as const).map((m) => mascotGrid(m).join(''));
     expect(new Set(grids).size).toBe(4);
+  });
+
+  it.each(MASCOT_EXPRESSIONS)('expression %s uses the palette on the 16x18 grid', (mood) => {
+    assertGrid(mascotGrid(mood), MASCOT_PALETTE, 16, 18);
+  });
+
+  it('all seven expressions are visually distinct', () => {
+    expect(new Set(MASCOT_EXPRESSIONS.map((m) => mascotGrid(m).join(''))).size).toBe(7);
+  });
+
+  it.each(MASCOT_EXPRESSIONS.filter(canBlink))('blink frame for %s differs but keeps the grid valid', (mood) => {
+    const blink = mascotGrid(mood, { blink: true });
+    assertGrid(blink, MASCOT_PALETTE, 16, 18);
+    expect(blink.join('')).not.toBe(mascotGrid(mood).join(''));
+  });
+
+  it('heart speech bubble uses its palette', () => {
+    assertGrid(HEART_BUBBLE, BUBBLE_PALETTE, 9, HEART_BUBBLE.length);
   });
 
   it('chest and coin sprites are consistent', () => {
