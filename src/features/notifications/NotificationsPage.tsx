@@ -13,7 +13,7 @@ export function NotificationsPage() {
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Notifikasi</h1>
         {unread.length ? (
-          <ActionKey tone="neutral" icon="check" label="Tandai semua dibaca" tooltip="bottom" onClick={async () => { const t = new Date().toISOString(); for (const n of unread) await updateRecord('notifications', n.id, { read_at: t }); }} />
+          <ActionKey tone="neutral" icon="check" label="Tandai semua dibaca" tooltip="bottom-end" onClick={async () => { const t = new Date().toISOString(); for (const n of unread) await updateRecord('notifications', n.id, { read_at: t }); }} />
         ) : null}
       </div>
       <PixelCard>

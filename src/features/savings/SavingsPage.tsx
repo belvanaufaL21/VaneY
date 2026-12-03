@@ -34,9 +34,9 @@ export function SavingsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Tabungan</h1>
-        <div className="flex gap-2">
+        <div className="ml-auto flex gap-2">
           <ActionKey tone="mint" icon="piggy" label="Tabung" onClick={() => openQuickAdd('savings_allocation')} />
-          <ActionKey tone="peach" icon="wallet" label="Ambil dari tabungan" onClick={() => openQuickAdd('savings_withdrawal')} />
+          <ActionKey tone="peach" icon="wallet" label="Ambil dari tabungan" tooltip="top-end" onClick={() => openQuickAdd('savings_withdrawal')} />
         </div>
       </div>
 
@@ -63,7 +63,7 @@ export function SavingsPage() {
         </PixelCard>
       </div>
 
-      <PixelCard title="Target Pribadi" icon="chest" action={<ActionKey size="sm" icon="plus" label="Target baru" onClick={() => setEditing('new')} />}>
+      <PixelCard title="Target Pribadi" icon="chest" action={<ActionKey size="sm" icon="plus" label="Target baru" tooltip="top-end" onClick={() => setEditing('new')} />}>
         {active.length === 0 ? (
           <PixelEmptyState icon="chest" title="Belum ada target" body="Contoh: Dana darurat, laptop baru, liburan." action={<PixelButton variant="primary" icon="plus" onClick={() => setEditing('new')}>Buat target</PixelButton>} />
         ) : (
@@ -119,7 +119,7 @@ function GoalCard({ goal, txs, onEdit, onArchive }: { goal: SavingsGoal; txs: Pa
         {MILESTONES.map((m) => <PixelBadge key={m} tone={p.pct != null && p.pct >= m ? 'gold' : 'muted'}>{m}%</PixelBadge>)}
       </div>
       <div className="flex flex-wrap gap-2">
-        <ActionKey size="sm" tone="mint" icon="piggy" label="Tabung" onClick={() => openQuickAdd('savings_allocation')} />
+        <ActionKey size="sm" tone="mint" icon="piggy" label="Tabung" tooltip="top-start" onClick={() => openQuickAdd('savings_allocation')} />
         <ActionKey size="sm" tone="neutral" icon="edit" label="Ubah target" onClick={onEdit} />
         <ActionKey size="sm" tone="neutral" icon="archive" label="Arsipkan target" onClick={onArchive} />
       </div>

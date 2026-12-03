@@ -81,7 +81,7 @@ export function TransactionsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Transaksi</h1>
-        <ActionKey icon="plus" label="Tambah transaksi" shortcut="N" onClick={() => openQuickAdd('expense')} />
+        <ActionKey icon="plus" label="Tambah transaksi" shortcut="N" tooltip="top-end" onClick={() => openQuickAdd('expense')} />
       </div>
 
       <PixelCard>

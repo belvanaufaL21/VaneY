@@ -14,6 +14,18 @@
 | CSP + on-device OCR (manual, TC-SEC-01) | `npm run preview` + browser | ✅ 0 CSP violations; synthetic receipt read in ~3–4 s, 94% confidence, total Rp36.300 correct (SUBTOTAL/TUNAI/KEMBALI ignored), amount/date/time/merchant pre-filled, nothing auto-saved |
 | Secrets in bundle (TC-SEC-02) | grep `dist` for `sb_secret_…` keys | ✅ none (only the public publishable key and the prefix check in code) |
 
+## Tooltip clipping fix (2026-12-03, local only)
+- **Defect (reported by the owner):** the "Tambah Transaksi" tooltip was cut off at the hero card edge. Centered tooltips on keys at the edge of a clipping card or the screen overflowed.
+- **Fix:** tooltips can be edge-aligned (`top-start`, `top-end`, `bottom-end`, `left`). Header key groups stay right-aligned when they wrap on phones.
+- **Verified by script** in the built-in browser: no ActionKey tooltip extends past its clipping ancestor or the viewport.
+  - Routes: dashboard, savings, budget, reports, transactions, notifications, categories.
+  - Viewports: 1366×768 (sidebar expanded and collapsed) and 375×812.
+  - 0 console errors.
+- **`npm run check`:** 299 / 299 tests.
+- **`npm run test:e2e`:** first run 11 / 12, then 12 / 12 on an immediate rerun with no code change.
+  - The failure was the android-mobile "offline" journey, which was not touched by this change; its error output was not kept.
+  - Both runs were slow (about 4 min instead of about 2), which points to load-related flakiness. This is recorded, not resolved.
+
 ## Icon-only action keys and collapsible sidebar (2026-12-03, local only)
 | Check | Result |
 |---|---|

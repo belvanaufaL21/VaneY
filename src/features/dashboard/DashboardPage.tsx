@@ -102,7 +102,7 @@ export function DashboardPage() {
               <PixelProgressBar label="Pemakaian budget bulanan" value={summary?.expense ?? 0} max={period.spending_budget || 1} status={summary?.budgetStatus} />
             </div>
             <div className="relative mt-6 flex items-center gap-3">
-              <ActionKey size="lg" icon="plus" label="Tambah Transaksi" shortcut="N" onClick={() => openQuickAdd('expense')} />
+              <ActionKey size="lg" icon="plus" label="Tambah Transaksi" shortcut="N" tooltip="top-start" onClick={() => openQuickAdd('expense')} />
               <ActionKey size="lg" tone="baby" icon="camera" label="Scan Struk" shortcut="S" to="/scan" />
               <ActionKey size="lg" tone="butter" icon="chart" label="Laporan" to="/reports" />
             </div>
@@ -130,7 +130,7 @@ export function DashboardPage() {
               </div>
             ) : null}
             <div className="mt-4 flex items-center gap-3">
-              <ActionKey tone="mint" icon="piggy" label="Tabung" onClick={() => openQuickAdd('savings_allocation')} />
+              <ActionKey tone="mint" icon="piggy" label="Tabung" tooltip="top-start" onClick={() => openQuickAdd('savings_allocation')} />
               <ActionKey tone="peach" icon="wallet" label="Ambil dari tabungan" onClick={() => openQuickAdd('savings_withdrawal')} />
             </div>
           </PixelCard>

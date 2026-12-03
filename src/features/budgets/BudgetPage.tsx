@@ -34,9 +34,9 @@ export function BudgetPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Budget · {periodLabel(period.year, period.month)}</h1>
-        <div className="flex gap-2">
-          <ActionKey tone="neutral" icon="edit" label="Ubah rencana" to={`/periods/${period.id}/edit`} />
-          <ActionKey icon="calendar" label="Periode baru" to="/periods/new" />
+        <div className="ml-auto flex gap-2">
+          <ActionKey tone="neutral" icon="edit" label="Ubah rencana" tooltip="top-end" to={`/periods/${period.id}/edit`} />
+          <ActionKey icon="calendar" label="Periode baru" tooltip="top-end" to="/periods/new" />
         </div>
       </div>
 
@@ -94,7 +94,7 @@ export function BudgetPage() {
                 <div className="flex items-center gap-2">
                   {s ? <StatusBadge status={s.budgetStatus} /> : null}
                   <ActionKey size="sm" tone="neutral" icon="eye" label="Buka periode" onClick={() => setSelected(p.id)} />
-                  <ActionKey size="sm" tone="neutral" icon="trophy" label="Rekap" to={`/recap/${p.id}`} />
+                  <ActionKey size="sm" tone="neutral" icon="trophy" label="Rekap" tooltip="top-end" to={`/recap/${p.id}`} />
                 </div>
               </li>
             );

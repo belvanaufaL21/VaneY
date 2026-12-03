@@ -86,10 +86,10 @@ export function ReportsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Laporan</h1>
-        <div className="flex flex-wrap gap-2">
+        <div className="ml-auto flex flex-wrap gap-2">
           <ActionKey tone="neutral" icon="download" label="Ekspor CSV" onClick={() => void exportCsv(txs ?? [], lookup, `vaney-${period.year}-${String(period.month).padStart(2, '0')}.csv`)} />
           <ActionKey tone="neutral" icon="shield" label="Backup JSON" onClick={() => void exportJsonBackup()} />
-          <ActionKey icon="trophy" label="Rekap bulanan" to={`/recap/${period.id}`} />
+          <ActionKey icon="trophy" label="Rekap bulanan" tooltip="top-end" to={`/recap/${period.id}`} />
         </div>
       </div>
 

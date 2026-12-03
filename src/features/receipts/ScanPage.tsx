@@ -196,7 +196,7 @@ export function ScanPage() {
             {stage === 'adjust' ? (
               <div className="mt-4 space-y-3">
                 <div className="flex flex-wrap gap-2">
-                  <ActionKey size="sm" tone="neutral" icon="rotate" mirror label="Putar kiri" onClick={() => setRotation((r) => r - 90)} />
+                  <ActionKey size="sm" tone="neutral" icon="rotate" mirror label="Putar kiri" tooltip="top-start" onClick={() => setRotation((r) => r - 90)} />
                   <ActionKey size="sm" tone="neutral" icon="rotate" label="Putar kanan" onClick={() => setRotation((r) => r + 90)} />
                 </div>
                 <fieldset className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">

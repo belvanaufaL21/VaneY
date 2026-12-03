@@ -139,8 +139,13 @@ const KEY_ICON = { sm: 14, md: 18, lg: 22 };
 const KEY_PRIMARY = 'border border-primary-strong/25 bg-primary text-action-ink shadow-key hover:-translate-y-px hover:bg-primary-hover hover:shadow-key-hover active:translate-y-[3px] active:shadow-none';
 const KEY_NEUTRAL = 'border border-border bg-raised text-ink shadow-key-soft hover:-translate-y-px hover:border-primary hover:text-primary-strong active:translate-y-[2px] active:shadow-none';
 const KEY_PASTEL = 'on-pastel border border-charcoal/10 shadow-tile hover:-translate-y-0.5 hover:shadow-tile-hover active:translate-y-[2px] active:shadow-none';
+/** Tooltip placement. Use *-start / *-end for keys at the left / right edge of a clipping card or the page. */
 const TOOLTIP_SIDE = {
   top: 'bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0',
+  'top-start': 'bottom-full left-0 mb-2 translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0',
+  'top-end': 'bottom-full right-0 mb-2 translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0',
+  'bottom-end': 'top-full right-0 mt-2 -translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0',
+  left: 'right-full top-1/2 mr-3 -translate-y-1/2 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0',
   bottom: 'top-full left-1/2 mt-2 -translate-x-1/2 -translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0',
   right: 'left-full top-1/2 ml-3 -translate-y-1/2 -translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0',
 };

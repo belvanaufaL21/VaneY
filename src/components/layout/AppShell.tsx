@@ -156,7 +156,7 @@ export function AppShell() {
               icon={collapsed ? 'panel-open' : 'panel-close'}
               label={collapsed ? 'Buka sidebar' : 'Tutup sidebar'}
               shortcut="["
-              tooltip={collapsed ? 'right' : 'bottom'}
+              tooltip={collapsed ? 'right' : 'bottom-end'}
               onClick={toggleSidebar}
             />
           </div>
@@ -226,7 +226,7 @@ export function AppShell() {
                 <div className="relative flex items-center gap-2.5">
                   <Mascot mood="happy" size={34} bubble={false} />
                   <p className="min-w-0 flex-1 font-pixel text-sm leading-tight text-primary-strong">Ada jajan baru?<br />Catat yuk!</p>
-                  <ActionKey icon="plus" label="Tambah transaksi" shortcut="N" tooltip="top" onClick={() => openQuickAdd('expense')} />
+                  <ActionKey icon="plus" label="Tambah transaksi" shortcut="N" tooltip="left" onClick={() => openQuickAdd('expense')} />
                 </div>
                 <p className="relative mt-3 flex items-center justify-center gap-1.5 text-[11px] text-ink">
                   <Kbd>N</Kbd> tambah <span className="mx-0.5 h-1 w-1 bg-ink/30" aria-hidden /> <Kbd>S</Kbd> scan <span className="mx-0.5 h-1 w-1 bg-ink/30" aria-hidden /> <Kbd>[</Kbd> sidebar

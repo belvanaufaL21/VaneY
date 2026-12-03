@@ -170,14 +170,14 @@ export function CategoriesPage() {
   const usage = new Map<string, number>();
   for (const t of txs ?? []) if (t.category_id) usage.set(t.category_id, (usage.get(t.category_id) ?? 0) + 1);
   const section = (kind: 'expense' | 'income', title: string) => (
-    <PixelCard title={title} icon={kind === 'expense' ? 'minus' : 'plus'} action={<ActionKey size="sm" icon="plus" label={kind === 'expense' ? 'Kategori pengeluaran baru' : 'Kategori pemasukan baru'} onClick={() => setEditing(kind === 'expense' ? 'new-expense' : 'new-income')} />}>
+    <PixelCard title={title} icon={kind === 'expense' ? 'minus' : 'plus'} action={<ActionKey size="sm" icon="plus" tooltip="top-end" label={kind === 'expense' ? 'Kategori pengeluaran baru' : 'Kategori pemasukan baru'} onClick={() => setEditing(kind === 'expense' ? 'new-expense' : 'new-income')} />}>
       <ul className="divide-y divide-border/25">
         {categories.filter((c) => c.kind === kind).map((c) => (
           <li key={c.id} className="flex items-center justify-between gap-2 py-2">
             <CategoryChip name={c.name} icon={c.icon} color={c.color} archived={c.archived} />
             <span className="flex items-center gap-2">
               <span className="text-xs text-ink-muted">{usage.get(c.id) ?? 0} trx</span>
-              <ActionKey size="sm" tone="neutral" icon="edit" label={`Ubah ${c.name}`} onClick={() => setEditing(c)} />
+              <ActionKey size="sm" tone="neutral" icon="edit" tooltip="top-end" label={`Ubah ${c.name}`} onClick={() => setEditing(c)} />
             </span>
           </li>
         ))}
